@@ -3,7 +3,9 @@
 Given a US ZIP code and an amount, return the state, county, city and
 special-district rates, the combined rate, and the tax.
 
-Rates come from the client's Avalara ZIP5 rate tables (one CSV per state).
+Rates come from each state's own source where it has one (Washington: the
+Department of Revenue, see taxengine/states/washington/), otherwise from the
+ZIP5 rate tables in data/ (one CSV per state).
 No platform code lives here. Checkout or billing systems connect through
 adapters outside this package that call TaxEngine.calculate().
 """
@@ -48,6 +50,8 @@ class RateRow:
     # Where the rate came from: "zip5" for the ZIP5 tables, or an address source
     # such as "dor-address". Address sources give one combined local rate.
     source: str = "zip5"
+    # The rate files used, e.g. "dor-20261001"; empty means the engine's ZIP5 tables.
+    version: str = ""
 
 
 @dataclass(frozen=True)
@@ -199,12 +203,18 @@ class TaxEngine:
     def rate_for(self, zip_code, state=None, address=None):
         """The rate row for an address: by street address when a resolver for its
         state gives one, otherwise by ZIP5."""
+        if address is None and state and state.upper() in self.resolvers:
+            address = Address("", "", state.upper(), str(zip_code))     # ZIP only: the state's own files
         if address is not None:
             resolver = self.resolvers.get((state or address.state or "").upper())
             if resolver:
                 row = resolver.resolve(address)
                 if row is not None:
                     return row
+                if getattr(resolver, "strict", False):
+                    # This state's rates come only from its own official source.
+                    raise UnknownZipError(f"{address.state.upper() or state} has no official rate for ZIP "
+                                          f"{normalize_zip(zip_code)}")
         return self.find_rate(zip_code, state)
 
     def calculate(self, zip_code, amount, state=None, address=None):
@@ -237,7 +247,7 @@ class TaxEngine:
             combined_rate=row.combined,
             total_tax=money(amount * row.combined),
             layers=layers,
-            rate_version=self.rate_version,
+            rate_version=row.version or self.rate_version,
             source=row.source,
         )
 

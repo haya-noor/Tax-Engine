@@ -187,6 +187,7 @@ def record_for(line_taxes, lines, rate_version=""):
         if not t.taxable:
             continue
         jurisdiction, source = t.tax.region, t.tax.source
+        rate_version = t.tax.rate_version or rate_version
         for a in tax_amounts_for(t.tax):
             if a["tax_rate_data"]["jurisdiction_level"] == "state":
                 state += a["amount"]
