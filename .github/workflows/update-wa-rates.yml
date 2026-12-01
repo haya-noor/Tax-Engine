@@ -1,0 +1,66 @@
+# Keeps Washington's sales tax rates current.
+#
+# Once a month this downloads the Department of Revenue's rate files for this
+# quarter and the next (DOR posts them about 30 days before each quarter starts)
+# and, if anything changed, opens a pull request listing the rate changes.
+# Merge it and Vercel deploys the new rates; the engine switches to next
+# quarter's files on the day they take effect.
+#
+# Run it by hand any time: Actions -> Update WA rates -> Run workflow.
+# The repository must allow Actions to open pull requests:
+# Settings -> Actions -> General -> "Allow GitHub Actions to create and approve pull requests".
+
+name: Update WA rates
+
+on:
+  schedule:
+    - cron: "0 14 3 * *"     # the 3rd of every month, 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Download DOR files
+        run: |
+          set -o pipefail
+          python -m taxengine.states.washington.dor_update | tee "$RUNNER_TEMP/summary.txt"
+
+      - name: Run the tests
+        run: python -m unittest discover -s tests -t .
+
+      - name: Write the pull request text
+        run: |
+          {
+            echo "New Washington sales tax rate files from the Department of Revenue:"
+            echo "https://dor.wa.gov/taxes-rates/sales-use-tax-rates/downloadable-database"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/summary.txt"
+            echo '```'
+            echo
+            echo "Each quarter's files apply from the day that quarter starts, so this is safe to merge early."
+          } > "$RUNNER_TEMP/body.md"
+
+      - name: Open a pull request if anything changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automated/update-wa-rates
+          commit-message: Update Washington rate files from DOR
+          title: Update Washington sales tax rates (DOR)
+          body-path: ${{ runner.temp }}/body.md
+          add-paths: taxengine/states/washington/dor-files/
+          delete-branch: true
