@@ -29,15 +29,15 @@ tax logic.
 ## Use it from code
 
 ```python
-from taxengine import TaxEngine
+from taxengine import TaxEngine, address_resolvers
 
-engine = TaxEngine(collect_in={"IL"})          # omit collect_in to tax every state
-result = engine.calculate("60601", "100.00", state="IL")
+engine = TaxEngine(collect_in={"WA"}, resolvers=address_resolvers())
+result = engine.calculate("98101", "100.00", state="WA")
 
-result.total_tax       # Decimal("10.50")
-result.combined_rate   # Decimal("0.105")
-result.layers          # tax per layer: state, county, city, special
-result.rate_version    # "avalara-2026-10"
+result.total_tax       # Decimal("10.55")
+result.combined_rate   # Decimal("0.10550")
+result.layers          # tax per layer: state, local
+result.rate_version    # "dor-20261001", the DOR quarter used
 ```
 
 **Input:** ZIP code, amount, and the address's state. The state is needed for
@@ -143,10 +143,12 @@ Check the figures before filing.
 
 ## Rate data
 
-Rates come from monthly ZIP-code rate tables, one CSV per state, in
-`data/<source>-<yyyy-mm>/` (default `data/avalara-2026-10/`). A new month is a
-new folder; nothing else changes. Set `TAXENGINE_RATES_DIR` or pass
-`--rates-dir` to use another folder. See `data/README.md`.
+Washington rates come only from the Department of Revenue's quarterly files in
+`taxengine/states/washington/dor-files/`, kept up to date by a monthly GitHub
+Action (see the next section). There is no other rate table in the repo. For
+other states, put ZIP-code rate tables (one `TAXRATES_ZIP5_<STATE>*.csv` per
+state) in `data/zip5/`, or point `TAXENGINE_RATES_DIR` / `--rates-dir` at
+another folder. See `data/README.md`.
 
 Things to know about the data:
 
@@ -220,7 +222,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
     stripe-app/               the Stripe App: manifest, permissions, settings page
     supabase/migrations/      the database tables, as SQL to run in Supabase
     docs/                     hosting, Supabase, the Stripe App, product categories
-    data/                     ZIP-code rate tables for all states (see data/README.md)
+    data/                     optional ZIP-code rate tables for other states (see data/README.md)
     tests/                    shared tests; tests/washington/ for WA; samples in fixtures/
 
 To add a state: copy the shape of `taxengine/states/washington/` (at least a

@@ -20,11 +20,14 @@ from .product_taxability import load_taxability
 
 CENT = Decimal("0.01")
 
-# Default data folder: <repo>/data/avalara-2026-10, or set TAXENGINE_RATES_DIR.
+# Optional ZIP5 rate tables (TAXRATES_ZIP5_*.csv) for states with no official source
+# of their own yet: <repo>/data/zip5, or set TAXENGINE_RATES_DIR. Washington doesn't
+# use them (its rates come from taxengine/states/washington/), so the folder may be
+# absent.
 DEFAULT_RATES_DIR = Path(
     os.environ.get(
         "TAXENGINE_RATES_DIR",
-        Path(__file__).resolve().parents[2] / "data" / "avalara-2026-10",
+        Path(__file__).resolve().parents[2] / "data" / "zip5",
     )
 )
 
@@ -79,7 +82,7 @@ class TaxResult:
     combined_rate: Decimal
     total_tax: Decimal
     layers: list
-    rate_version: str = ""    # the rate table folder used, e.g. "avalara-2026-10"
+    rate_version: str = ""    # the rate files used, e.g. "dor-20261001"
     source: str = "zip5"      # "zip5", or the address source used, e.g. "dor-address"
 
     def balanced_layers(self):
@@ -137,6 +140,8 @@ def load_rates(rates_dir, states=None):
     With states (e.g. {"IL"}), only those states' files are read.
     """
     rates = {}
+    if rates_dir == DEFAULT_RATES_DIR and not Path(rates_dir).is_dir():
+        return rates     # no shared tables installed: only states with their own source
     files = sorted(Path(rates_dir).glob("TAXRATES_ZIP5_*.csv"))
     if states:
         # File names look like TAXRATES_ZIP5_CA202610.csv: the state follows "ZIP5_".
@@ -177,7 +182,7 @@ class TaxEngine:
         self.resolvers = {k.upper(): v for k, v in (resolvers or {}).items()}
         self.collect_in = {s.upper() for s in collect_in} if collect_in else None
         self.rates = load_rates(rates_dir, self.collect_in)
-        self.rate_version = Path(rates_dir).name
+        self.rate_version = Path(rates_dir).name if self.rates else ""
         if taxability_files is None:
             from ..states import taxability_files as state_files   # states build on shared, not the other way
             taxability_files = state_files()

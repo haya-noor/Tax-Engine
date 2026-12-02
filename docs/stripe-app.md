@@ -5,7 +5,7 @@ The app is what a business installs from the Stripe Marketplace. It lives in
 
 - **`stripe-app.json`**, the manifest: the app's name, its icon, and the
   permissions it asks for. It asks to read events, read and write invoices, and
-  read customers and products.
+  read products. The customer's address comes from the invoice itself.
 - **`src/views/AppSettings.tsx`**, the app's settings page in the business's
   Stripe Dashboard. The business ticks the states it collects sales tax in
   (Washington for now). The page saves that setting on our server, through
