@@ -179,8 +179,12 @@ def _effective(path, kind):
     """The first day a DOR file applies, as 'YYYYMMDD' ('' if the file doesn't say)."""
     columns = {"rates": RATES_COLUMNS, "zip4": ZIP4_COLUMNS, "zip5": ZIP5_COLUMNS}[kind]
     key = "EFFECTIVE DATE" if kind == "rates" else "EFF_START"
+    # By position, not name: DOR renames headers between quarters (the 27Q1 rates
+    # file calls this column LOCRTSMR_EFCTV_SQLDTS), but the order stays the same.
     for rec in _rows(path, columns):
-        return (rec.get(key) or "").strip()
+        values = list(rec.values())
+        position = columns.index(key)
+        return values[position].strip() if len(values) > position else ""
     return ""
 
 
