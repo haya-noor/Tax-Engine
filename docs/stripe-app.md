@@ -91,3 +91,25 @@ In the developer sandbox, the **Connected accounts** webhook from
 
 If something fails, send me the line from Vercel's Logs or the error shown on
 the settings page.
+
+## Marketplace listing pages
+
+Stripe's listing needs a privacy policy URL and a support channel, and takes an
+optional terms of service URL. The server serves them:
+
+- https://tax-engine-titu.vercel.app/privacy
+- https://tax-engine-titu.vercel.app/terms
+- https://tax-engine-titu.vercel.app/support
+
+The text is in `site/*.html`. Fill in the business details with these Vercel
+environment variables (then Redeploy):
+
+| Variable | Example |
+|---|---|
+| `TAXENGINE_COMPANY` | the legal name of the US company that publishes the app |
+| `TAXENGINE_SUPPORT_EMAIL` | support@yourdomain.com |
+| `TAXENGINE_RESPONSE_TIME` | 2 business days (the default) |
+| `TAXENGINE_PRICING` | one sentence on the price, once it is decided |
+
+Have the privacy policy and terms reviewed by the business (ideally a lawyer)
+before submitting the listing.

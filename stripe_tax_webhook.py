@@ -38,6 +38,7 @@ import stripe
 
 from adapters.stripe_invoice_tax import EVENTS
 from backend.account_store import SupabaseStore
+from backend.site_pages import render as render_page
 from backend.event_router import INSTALL_EVENTS, UNINSTALL_EVENTS, EventRouter
 from backend.settings_api import SETTINGS_PATHS, handle_settings
 from taxengine import TaxEngine, address_resolvers
@@ -67,6 +68,9 @@ def make_handler(router, webhook_secrets, app_secret=None):
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
+            page = render_page(self.path.split("?")[0])
+            if page:
+                return self.reply(page[0], page[1], "text/html; charset=utf-8")
             # Health check for the hosting service: "is the server up?"
             self.reply(200, "tax engine webhook: ok")
 

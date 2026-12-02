@@ -1,0 +1,25 @@
+<h1>Support</h1>
+
+<p>Questions or problems with Tax Engine? Email {{SUPPORT_EMAIL}} and we will reply within {{RESPONSE_TIME}}. Please include your Stripe account ID (it starts with <code>acct_</code>) and, for a specific invoice, its invoice ID.</p>
+
+<h2>Getting started</h2>
+<ol>
+  <li>Install Tax Engine from the Stripe App Marketplace.</li>
+  <li>The settings page opens. Tick the states where you are registered to collect sales tax, and click <strong>Save changes</strong>.</li>
+  <li>Give each product a tax category: set a Stripe tax code on the product, or add the metadata key <code>tax_category</code> (for example <code>clothing</code> or <code>food_and_food_ingredients</code>). Products without one are taxed as general goods.</li>
+  <li>Create a draft invoice for a customer with a full address. Tax Engine adds the state and local tax lines within a few seconds; refresh the invoice to see them.</li>
+</ol>
+
+<h2>Common questions</h2>
+<h3>No tax appeared on my invoice</h3>
+<ul>
+  <li>Tax is added to <strong>draft</strong> invoices only. Invoices that are already finalized or sent are not changed.</li>
+  <li>Turn off Stripe's own automatic tax on the invoice; Tax Engine leaves invoices that use it alone.</li>
+  <li>Check that the customer's address is in a state you ticked in the settings and has a ZIP code.</li>
+</ul>
+<h3>Where do the rates come from?</h3>
+<p>From each state's own official source. For Washington that is the Department of Revenue: the exact street address when possible, otherwise its ZIP code files. New rates are added each quarter before they take effect.</p>
+<h3>How do I uninstall?</h3>
+<p>In your Stripe Dashboard, go to Apps → Installed → Tax Engine, open the ⋯ menu and choose Uninstall. The app stops straight away.</p>
+
+<p>More: <a href="/privacy">Privacy policy</a> · <a href="/terms">Terms of service</a></p>

@@ -1,0 +1,42 @@
+<h1>Privacy policy</h1>
+<p class="meta">Last updated: {{UPDATED}}</p>
+
+<p>This policy explains what information Tax Engine (the "app"), provided by {{COMPANY}}, collects when a business installs it in Stripe, how it is used, and the choices you have. It covers both the app and {{COMPANY}}.</p>
+
+<h2>What the app does</h2>
+<p>Tax Engine adds US sales tax to draft invoices in your Stripe account. When a draft invoice is created or changed, the app reads the invoice, the customer's address and each product's tax category, calculates the tax, and writes the tax lines back onto the invoice.</p>
+
+<h2>Information we access in your Stripe account</h2>
+<p>Through the permissions you approve when installing, the app reads:</p>
+<ul>
+  <li><strong>Events</strong>: notices that an invoice or invoice item was created or changed.</li>
+  <li><strong>Invoices and invoice items</strong>: line amounts, discounts and their metadata.</li>
+  <li><strong>Customers</strong>: the shipping or billing address used to find the tax rate.</li>
+  <li><strong>Products</strong>: each product's Stripe tax code and its <code>tax_category</code> metadata.</li>
+</ul>
+<p>The app writes to draft invoices only: the sales tax on each line, and a short summary in the invoice's metadata (keys starting with <code>tax_engine_</code>: the location code, the taxable amount and the tax split between state and local) used for your tax reports.</p>
+
+<h2>Information we store</h2>
+<p>On our servers we keep one record per Stripe account that installs the app: the Stripe account ID, the installation ID, whether it is a test or live installation, the states you chose to collect tax in, and the dates the record was created and last changed. We do not store your invoices, your customers, their addresses or any payment details. Our servers keep short technical logs (for example an invoice ID and the tax added, or an error message) to run and fix the service.</p>
+
+<h2>Who we share information with</h2>
+<ul>
+  <li><strong>Washington State Department of Revenue.</strong> To find the exact rate for a Washington address, the app sends the street, city and ZIP code (no name, email or amounts) to the Department of Revenue's public rate lookup service.</li>
+  <li><strong>Service providers</strong> that host the app for us: Vercel (servers and logs) and Supabase (the account record above), both in the United States.</li>
+</ul>
+<p>We do not sell, rent or publish your data or your customers' data, and we do not use it for advertising.</p>
+
+<h2>How long we keep it</h2>
+<p>When you uninstall the app, it stops reading your account straight away and your record is marked as uninstalled, so your settings come back if you reinstall. You can ask us to delete the record at any time. Logs are kept for a short period by our hosting provider and then deleted.</p>
+
+<h2>Security</h2>
+<p>Requests from Stripe are checked against Stripe's signatures before the app acts on them. Access keys are kept only in our servers' protected settings, and the account record can only be read by our servers.</p>
+
+<h2>Your choices</h2>
+<p>You can uninstall the app at any time from your Stripe Dashboard (Apps → Installed → Tax Engine). To see, correct or delete the information we hold about your account, contact us at {{SUPPORT_EMAIL}}.</p>
+
+<h2>Changes</h2>
+<p>If we change this policy we will update the date above, and for significant changes we will tell installed businesses in advance.</p>
+
+<h2>Contact</h2>
+<p>{{COMPANY}} · {{SUPPORT_EMAIL}}</p>

@@ -264,3 +264,30 @@ class SettingsHttpTest(unittest.TestCase):
         self.assertEqual(status, 500)
         self.assertEqual(headers["Access-Control-Allow-Origin"], "*")
         self.assertIn("not configured", data["error"])
+
+
+class SitePagesTest(unittest.TestCase):
+    """The public pages the Marketplace listing links to."""
+
+    def test_pages_render_with_details_from_the_environment(self):
+        import os
+        from unittest import mock
+        from backend.site_pages import PAGES, render
+        env = {"TAXENGINE_COMPANY": "Example LLC", "TAXENGINE_SUPPORT_EMAIL": "help@example.com"}
+        with mock.patch.dict(os.environ, env):
+            for path in PAGES:
+                status, page = render(path)
+                self.assertEqual(status, 200)
+                self.assertNotIn("{{", page, path)
+                self.assertIn("help@example.com", page)
+            self.assertIn("Example LLC", render("/privacy/")[1])
+        self.assertIsNone(render("/webhook"))
+
+    def test_without_details_the_pages_still_read_well(self):
+        import os
+        from unittest import mock
+        from backend.site_pages import render
+        with mock.patch.dict(os.environ, {}, clear=True):
+            page = render("/privacy")[1]
+        self.assertIn("the Tax Engine team", page)
+        self.assertNotIn("{{", page)
