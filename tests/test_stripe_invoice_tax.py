@@ -202,10 +202,32 @@ class WebhookEventTest(unittest.TestCase):
         handle_event(fake, self.engine, self.event("invoice.updated", chicago_invoice()), {})
         self.assertEqual(fake.updates["il_1"][0]["taxable_amount"], 5100)
 
-    def test_update_to_a_stripe_tax_invoice_is_ignored(self):
+    def test_stripe_tax_draft_gets_a_problem_note_once(self):
         fake = FakeStripe(chicago_invoice(), [])
         event = self.event("invoice.updated", chicago_invoice(automatic_tax={"enabled": True}))
-        self.assertIsNone(handle_event(fake, self.engine, event, {}))
+        self.assertIn("Stripe Tax is on", handle_event(fake, self.engine, event, {}))
+        self.assertEqual(fake.updates, {})
+        self.assertIn("Collect tax automatically", fake.records[0]["tax_engine_problem"])
+        # The note's own invoice.updated event doesn't write it again.
+        event["data"]["object"]["metadata"] = fake.records[0]
+        handle_event(fake, self.engine, event, {})
+        self.assertEqual(len(fake.records), 1)
+
+    def test_missing_address_is_noted_then_cleared_once_fixed(self):
+        fake = FakeStripe(chicago_invoice(customer_address=None), [{"id": "il_1", "amount": 10000}])
+        note = handle_event(fake, self.engine, self.event("invoice.updated", chicago_invoice()), {})
+        self.assertIn("no tax added", note)
+        self.assertIn("no US address", fake.invoice["metadata"]["tax_engine_problem"])
+        fake.invoice["customer_address"] = {"postal_code": "60601", "state": "IL", "country": "US"}
+        handle_event(fake, self.engine, self.event("invoice.updated", chicago_invoice()), {})
+        self.assertEqual(fake.records[-1]["tax_engine_problem"], "")       # "" deletes the key in Stripe
+        self.assertEqual(fake.records[-1]["tax_engine_state"], "IL")
+
+    def test_unknown_zip_is_noted(self):
+        fake = FakeStripe(chicago_invoice(customer_address={"postal_code": "00000", "state": "IL", "country": "US"}),
+                          [{"id": "il_1", "amount": 10000}])
+        handle_event(fake, self.engine, self.event("invoice.updated", chicago_invoice()), {})
+        self.assertIn("Check the customer's ZIP code", fake.invoice["metadata"]["tax_engine_problem"])
 
     def test_item_without_invoice_is_ignored(self):
         fake = FakeStripe(chicago_invoice(), [])

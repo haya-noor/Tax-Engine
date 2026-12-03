@@ -6,19 +6,27 @@ address and the line's product category, and writes it to the line as Stripe
 The invoice must still be a draft: Stripe doesn't allow tax changes after it
 is finalized.
 
+When tax can't be added (no address, a ZIP code the state doesn't know, Stripe
+Tax switched on), the reason is written on the invoice as the metadata key
+tax_engine_problem, so the business sees it on the invoice and on the app's
+settings page. It is removed once the tax is added.
+
 Stripe's guide: https://docs.stripe.com/invoicing/taxes/manual-tax-amounts
 """
 
 import re
 from decimal import Decimal
 
-from taxengine import Address, CartLine, calculate_cart, money
+from taxengine import Address, CartLine, UnknownZipError, calculate_cart, money
 from taxengine.shared.product_taxability import SHIPPING, canonical_category
 
 from .stripe_tax_codes import category_for_tax_code
 
 CATEGORY_KEY = "tax_category"
 RECORD_PREFIX = "tax_engine_"    # invoice metadata keys written by record_for(); read by the monthly report
+PROBLEM_KEY = RECORD_PREFIX + "problem"     # why tax could not be added; not part of the record
+AUTOMATIC_TAX_PROBLEM = ("No tax added: 'Collect tax automatically' (Stripe Tax) is on for this invoice. "
+                         "Turn it off so Tax Engine can add the tax.")
 STRIPE_LEVEL = {"state": "state", "county": "county", "city": "city", "special": "district", "local": "multiple"}
 LAYER_NAME = {"state": "State", "county": "County", "city": "City", "special": "Special district", "local": "Local"}
 
@@ -203,11 +211,38 @@ def record_for(line_taxes, lines, rate_version=""):
 
 
 def write_record(client, invoice, record):
-    """Save the record on the invoice, unless it is already there (a write sends another event)."""
+    """Save the record on the invoice, unless it is already there (a write sends another event).
+
+    A problem noted earlier (see set_problem()) is removed in the same write.
+    """
     current = invoice.get("metadata") or {}
-    if all(current.get(k) == v for k, v in record.items()):
+    if current.get(PROBLEM_KEY):
+        record = {**record, PROBLEM_KEY: ""}        # "" deletes a metadata key
+    if all((current.get(k) or "") == v for k, v in record.items()):
         return
     client.v1.invoices.update(invoice["id"], {"metadata": record})
+
+
+def set_problem(client, invoice_id, text, current=None):
+    """Note on the invoice why tax wasn't added. current: the invoice's metadata, if known.
+
+    Writes only when the text changed: each write makes Stripe send another event.
+    """
+    if current is None:
+        current = plain(client.v1.invoices.retrieve(invoice_id)).get("metadata") or {}
+    if (current.get(PROBLEM_KEY) or "") == text:
+        return
+    client.v1.invoices.update(invoice_id, {"metadata": {PROBLEM_KEY: text}})
+
+
+def problem_text(error):
+    """What the business should read for an error from add_tax_to_invoice()."""
+    if isinstance(error, NoTaxAddressError):
+        return ("No tax added: the customer has no US address with a ZIP code and state. "
+                "Add a billing or shipping address to the customer.")
+    if isinstance(error, UnknownZipError):
+        return f"No tax added: {error}. Check the customer's ZIP code and state."
+    return f"No tax added: {error}"
 
 
 def current_tax(line):
@@ -239,8 +274,21 @@ def invoice_to_tax(event):
 _WRITTEN = {}    # (invoice id, line id) -> tax last written by handle_event
 
 
+def automatic_tax_draft(event):
+    """The id of a draft invoice that has Stripe Tax on (so this engine can't tax it), else None."""
+    obj = event["data"]["object"]
+    if (event["type"] in ("invoice.created", "invoice.updated") and obj.get("status") == "draft"
+            and (obj.get("automatic_tax") or {}).get("enabled")):
+        return obj["id"]
+    return None
+
+
 def handle_event(client, engine, event, memo=_WRITTEN):
     """Add or refresh the tax on the invoice an event is about. Returns a log line."""
+    auto = automatic_tax_draft(event)
+    if auto:
+        set_problem(client, auto, AUTOMATIC_TAX_PROBLEM, event["data"]["object"].get("metadata") or {})
+        return f"{auto}: no tax added: Stripe Tax is on"
     invoice_id = invoice_to_tax(event)
     if not invoice_id:
         return None
@@ -248,6 +296,7 @@ def handle_event(client, engine, event, memo=_WRITTEN):
         cents = add_tax_to_invoice(client, engine, invoice_id, memo)
         return f"{invoice_id}: tax {cents / 100:.2f} ({event['type']})"
     except (NoTaxAddressError, LookupError) as e:
+        set_problem(client, invoice_id, problem_text(e))
         return f"{invoice_id}: no tax added: {e}"
     except ValueError as e:     # e.g. already finalized: tax can only change on drafts
         return f"{invoice_id}: {e}"

@@ -1,4 +1,5 @@
-// The app's settings page in the Stripe Dashboard: which states to collect sales tax in.
+// The app's settings page in the Stripe Dashboard: which states to collect sales tax in,
+// and recent invoices Tax Engine couldn't tax (with the reason, so the business can fix them).
 // It reads and saves the setting on the Tax Engine server (backend/settings_api.py).
 // Every request is signed with fetchStripeSignature(), so the server knows it really
 // comes from this Stripe account.
@@ -14,7 +15,13 @@ const STATE_NAMES: Record<string, string> = {
   WA: 'Washington',
 };
 
-type Settings = {collect_in: string[]; supported_states: string[]};
+type Problem = {invoice: string; number: string; status: string; customer: string; problem: string};
+type Settings = {
+  collect_in: string[];
+  supported_states: string[];
+  problems?: Problem[];
+  problems_error?: string;
+};
 
 async function post(path: string, body: object, signature: string): Promise<Settings> {
   const response = await fetch(`${BACKEND}/${path}`, {
@@ -29,22 +36,27 @@ async function post(path: string, body: object, signature: string): Promise<Sett
   return data;
 }
 
-const AppSettings = ({userContext}: ExtensionContextValue) => {
+const AppSettings = ({userContext, environment}: ExtensionContextValue) => {
   const [supported, setSupported] = useState<string[]>([]);
   const [collectIn, setCollectIn] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [status, setStatus] = useState('');
   const [problem, setProblem] = useState('');
+  const [invoiceProblems, setInvoiceProblems] = useState<Problem[]>([]);
+  const [problemsError, setProblemsError] = useState('');
 
   const ids = {user_id: userContext?.id, account_id: userContext?.account.id};
 
   useEffect(() => {
     (async () => {
       try {
-        // The server checks the signature of {user_id, account_id}.
-        const settings = await post('get', ids, await fetchStripeSignature());
+        // The server checks the signature of {livemode, user_id, account_id}.
+        const payload = {livemode: environment?.mode === 'live'};
+        const settings = await post('get', {...payload, ...ids}, await fetchStripeSignature(payload));
         setSupported(settings.supported_states);
         setCollectIn(settings.collect_in);
+        setInvoiceProblems(settings.problems || []);
+        setProblemsError(settings.problems_error || '');
         setLoaded(true);
       } catch (e) {
         setProblem(`Could not load the settings: ${(e as Error).message}`);
@@ -90,6 +102,27 @@ const AppSettings = ({userContext}: ExtensionContextValue) => {
         <Box css={{font: 'caption', color: 'secondary'}}>
           More states are coming. Tax rates come from each state's Department of Revenue.
         </Box>
+        {loaded && (
+          <Box css={{stack: 'y', gap: 'small'}}>
+            <Box css={{font: 'heading'}}>Invoices without tax</Box>
+            {problemsError && <Banner type="caution" title="Could not check your invoices" description={problemsError} />}
+            {!problemsError && invoiceProblems.length === 0 && (
+              <Box css={{color: 'secondary'}}>None. Tax Engine has taxed all your recent invoices.</Box>
+            )}
+            {invoiceProblems.map((p) => (
+              <Banner
+                key={p.invoice}
+                type={p.status === 'draft' ? 'caution' : 'critical'}
+                title={`${p.number || p.invoice}${p.customer ? ` (${p.customer})` : ''}: ${p.status}`}
+                description={
+                  p.status === 'draft'
+                    ? p.problem
+                    : `${p.problem} This invoice was finalized without tax.`
+                }
+              />
+            ))}
+          </Box>
+        )}
       </Box>
     </SettingsView>
   );

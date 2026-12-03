@@ -49,6 +49,11 @@ class EventRouter:
         """The API key for the event's mode, or None when that mode is off."""
         return self.live_api_key if event.get("livemode") else self.api_key
 
+    def client_for(self, account_id, livemode):
+        """A Stripe client acting for a connected account, or None when that mode is off."""
+        key = self.live_api_key if livemode else self.api_key
+        return self.client_factory(key, account_id) if key else None
+
     def own_client(self, key):
         if key not in self._own_clients:
             self._own_clients[key] = self.client_factory(key)
