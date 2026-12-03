@@ -5,7 +5,7 @@ import os
 import tempfile
 import unittest
 
-from adapters.stripe_monthly_report import build_report, format_report, month_range, write_csv
+from adapters.stripe_monthly_report import build_report, fetch_credit_notes, format_report, month_range, write_csv
 
 NOV_START, NOV_END = month_range(2026, 11)
 
@@ -62,6 +62,75 @@ class ReportTest(unittest.TestCase):
                 rows = list(csv.DictReader(f))
         self.assertEqual(rows[0]["location_code"], "1704")
         self.assertEqual(rows[0]["total_tax"], "6.91")
+
+
+def rate(level):
+    return {"tax_rate_details": {"tax_rate": {"id": "txr_" + level, "jurisdiction_level": level}}}
+
+
+def credit_note(id_, inv, created=NOV_START + 7200, status="issued", gross=5000, taxes=()):
+    return {"id": id_, "status": status, "created": created, "invoice": inv,
+            "total_excluding_tax": gross, "total_taxes": list(taxes)}
+
+
+SEATTLE = dict(state="WA", location="1726", jurisdiction="SEATTLE (1726)")
+
+
+class CreditNoteTest(unittest.TestCase):
+    """A refund or credit counts in the month it was issued, off its invoice's location."""
+
+    def setUp(self):
+        # Seattle, October: $100 taxed $10.55 (6.50 state, 4.05 local).
+        self.oct_invoice = invoice("in_oct", when=NOV_START - 86400, **SEATTLE, gross_cents=10000,
+                                   taxable_cents=10000, state_tax_cents=650, local_tax_cents=405)
+        self.nov_invoice = invoice("in_nov", **SEATTLE, gross_cents=20000, taxable_cents=20000,
+                                   state_tax_cents=1300, local_tax_cents=810)
+
+    def test_half_refund_of_an_earlier_invoice(self):
+        note = credit_note("cn_1", self.oct_invoice, taxes=[
+            {"amount": 325, "taxable_amount": 5000, **rate("state")},
+            {"amount": 203, "taxable_amount": 5000, **rate("city")},
+        ])
+        report = build_report([self.oct_invoice, self.nov_invoice], 2026, 11, credit_notes=[note])
+        [row] = report.rows
+        self.assertEqual((row.invoices, row.credit_notes), (1, 1))
+        self.assertEqual((row.gross_cents, row.taxable_cents), (15000, 15000))
+        self.assertEqual((row.state_tax_cents, row.local_tax_cents), (1300 - 325, 810 - 203))
+        self.assertIn("1 credit note(s)", format_report(report))
+
+    def test_tax_rates_not_expanded_split_like_the_invoice(self):
+        note = credit_note("cn_2", self.nov_invoice, taxes=[
+            {"amount": 1055, "taxable_amount": 10000, "tax_rate_details": {"tax_rate": "txr_a"}},
+        ], gross=10000)
+        [row] = build_report([self.nov_invoice], 2026, 11, credit_notes=[note]).rows
+        self.assertEqual((row.taxable_cents, row.state_tax_cents, row.local_tax_cents), (10000, 650, 405))
+
+    def test_void_other_month_and_unknown_invoices_are_left_out(self):
+        notes = [
+            credit_note("cn_void", self.nov_invoice, status="void", taxes=[{"amount": 1, **rate("state")}]),
+            credit_note("cn_dec", self.nov_invoice, created=NOV_END + 10, taxes=[{"amount": 1, **rate("state")}]),
+            credit_note("cn_other", {"id": "in_x", "metadata": {}}),
+        ]
+        report = build_report([self.nov_invoice], 2026, 11, credit_notes=notes)
+        [row] = report.rows
+        self.assertEqual((row.credit_notes, row.state_tax_cents), (0, 1300))
+        self.assertEqual(report.untracked, ["cn_other"])
+
+    def test_fetch_stops_at_the_month_start(self):
+        notes = [{"id": "cn_dec", "created": NOV_END + 5}, {"id": "cn_nov", "created": NOV_START + 5},
+                 {"id": "cn_oct", "created": NOV_START - 5}, {"id": "cn_sep", "created": NOV_START - 99999}]
+
+        class Client:
+            class v1:
+                class credit_notes:
+                    @staticmethod
+                    def list(params):
+                        Client.params = params
+                        return type("Page", (), {"auto_paging_iter": lambda self: iter(notes)})()
+
+        found = [n["id"] for n in fetch_credit_notes(Client, 2026, 11)]
+        self.assertEqual(found, ["cn_nov"])
+        self.assertIn("data.invoice", Client.params["expand"])
 
 
 if __name__ == "__main__":
