@@ -68,7 +68,7 @@ def make_handler(router, webhook_secrets, app_secret=None):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             # Health check for the hosting service: "is the server up?"
-            self.reply(200, "tax engine webhook: ok")
+            self.reply(200, "tax engine webhook: ok" + (" (live mode on)" if router.live_enabled else ""))
 
         def do_OPTIONS(self):
             # CORS preflight from the settings screen in the Stripe Dashboard.
@@ -118,29 +118,50 @@ def make_handler(router, webhook_secrets, app_secret=None):
     return Handler
 
 
-def from_env():
-    """(router, webhook_secrets, app_secret) from environment variables; ValueError if one is missing.
+TEST_KEYS = ("sk_test_", "rk_test_")
+LIVE_KEYS = ("sk_live_", "rk_live_")
 
-    STRIPE_CONNECT_WEBHOOK_SECRET is the signing secret of the Connect endpoint that
-    receives events from businesses that installed the app; STRIPE_APP_SECRET (absec_...)
-    checks requests from the app's settings screen. SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are optional: without them only the
+
+def env(name):
+    return os.environ.get(name, "").strip()
+
+
+def from_env():
+    """(router, webhook_secrets, app_secret) from environment variables; ValueError if one is wrong.
+
+    STRIPE_SECRET_KEY is the test mode key and STRIPE_WEBHOOK_SECRET the signing secret
+    of the platform's own endpoint. STRIPE_CONNECT_WEBHOOK_SECRET is the signing secret
+    of the Connect endpoint that receives events from businesses that installed the app;
+    STRIPE_APP_SECRET (absec_...) checks requests from the app's settings screen.
+    SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are optional: without them only the
     platform's own account is served, not businesses that installed the app.
+
+    Live mode is off unless STRIPE_LIVE_SECRET_KEY is set (sk_live_ or rk_live_). Live
+    endpoints have their own signing secrets: STRIPE_LIVE_WEBHOOK_SECRET and
+    STRIPE_LIVE_CONNECT_WEBHOOK_SECRET.
     """
-    key = os.environ.get("STRIPE_SECRET_KEY", "").strip()
-    secret = os.environ.get("STRIPE_WEBHOOK_SECRET", "").strip()
-    if not key.startswith(("sk_test_", "rk_test_")) or not secret:
+    key, secret = env("STRIPE_SECRET_KEY"), env("STRIPE_WEBHOOK_SECRET")
+    if not key.startswith(TEST_KEYS) or not secret:
         raise ValueError("Set STRIPE_SECRET_KEY (a test key, sk_test_...) and STRIPE_WEBHOOK_SECRET (whsec_...).")
-    collect_in = os.environ.get("TAXENGINE_COLLECT_IN")
+    live_key = env("STRIPE_LIVE_SECRET_KEY") or None
+    if live_key and not live_key.startswith(LIVE_KEYS):
+        raise ValueError("STRIPE_LIVE_SECRET_KEY must be a live key (sk_live_... or rk_live_...).")
+    live_secrets = [s for s in (env("STRIPE_LIVE_WEBHOOK_SECRET"), env("STRIPE_LIVE_CONNECT_WEBHOOK_SECRET")) if s]
+    if live_key and not live_secrets:
+        raise ValueError("Live mode needs the live endpoints' signing secrets: STRIPE_LIVE_CONNECT_WEBHOOK_SECRET"
+                         " (and STRIPE_LIVE_WEBHOOK_SECRET for the platform's own live endpoint).")
+    collect_in = env("TAXENGINE_COLLECT_IN")
     # Rates by street address where a state has its own source (Washington: DOR).
     # TAXENGINE_DOR_LOOKUP=0 turns the web lookups off and uses the files and ZIP tables only.
-    resolvers = address_resolvers(use_web_lookup=os.environ.get("TAXENGINE_DOR_LOOKUP", "1") != "0")
+    resolvers = address_resolvers(use_web_lookup=env("TAXENGINE_DOR_LOOKUP") != "0")
     engine = TaxEngine(collect_in=collect_in.split(",") if collect_in else None, resolvers=resolvers)
-    supabase_url = os.environ.get("SUPABASE_URL", "").strip()
-    supabase_key = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    supabase_url, supabase_key = env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY")
     store = SupabaseStore(supabase_url, supabase_key) if supabase_url and supabase_key else None
-    secrets = [secret] + [s for s in [os.environ.get("STRIPE_CONNECT_WEBHOOK_SECRET", "").strip()] if s]
-    app_secret = os.environ.get("STRIPE_APP_SECRET", "").strip() or None
-    return EventRouter(key, engine, store, resolvers), secrets, app_secret
+    secrets = [secret] + [s for s in [env("STRIPE_CONNECT_WEBHOOK_SECRET")] if s]
+    if live_key:
+        secrets += live_secrets
+    app_secret = env("STRIPE_APP_SECRET") or None
+    return EventRouter(key, engine, store, resolvers, live_api_key=live_key), secrets, app_secret
 
 
 def main():
@@ -154,6 +175,7 @@ def main():
     print(f"Listening on http://{HOST}:{PORT}/webhook for: {', '.join(events)}")
     if router.store is None:
         print("No SUPABASE_URL: serving this Stripe account only, not app installs.")
+    print("Live mode: " + ("ON" if router.live_enabled else "off (test mode only)"))
     server.serve_forever()
 
 

@@ -27,8 +27,8 @@ The code is in `backend/`:
 
 The table itself is defined in `supabase/migrations/001_accounts.sql`.
 
-Live mode is refused for now: events with `livemode: true` are not taxed until
-going live is enabled on purpose.
+Live mode is off until a live key is set: events with `livemode: true` are not
+taxed until then (see "Going live" in `docs/hosting.md`).
 
 ## Setup (once)
 

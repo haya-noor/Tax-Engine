@@ -11,6 +11,11 @@ the business's Stripe account (acct_...). The router then:
 
 Events without "account" come from the platform's own Stripe account; they are
 taxed as before, with the settings from the environment.
+
+Test and live mode: each event says which it is (livemode). A test event is
+handled with the test key, a live event with the live key. Live mode stays off
+until a live key is given (STRIPE_LIVE_SECRET_KEY); until then live events are
+ignored, so nothing real is touched by accident.
 """
 
 import stripe
@@ -26,14 +31,28 @@ UNINSTALL_EVENTS = ("apps.install.deleted", "app.install.deleted", "account.appl
 
 
 class EventRouter:
-    def __init__(self, api_key, engine, store=None, resolvers=None, client_factory=None):
-        self.api_key = api_key
+    def __init__(self, api_key, engine, store=None, resolvers=None, client_factory=None, live_api_key=None):
+        self.api_key = api_key          # test mode key (sk_test_ / rk_test_)
+        self.live_api_key = live_api_key    # live mode key, or None: live mode off
         self.engine = engine            # for the platform's own account
         self.store = store              # None: no database, so connected accounts are not served
         self.resolvers = resolvers
         self.client_factory = client_factory or (lambda key, account=None: stripe.StripeClient(key, stripe_account=account))
-        self.own_client = self.client_factory(api_key)
+        self._own_clients = {}
         self._engines = {}
+
+    @property
+    def live_enabled(self):
+        return bool(self.live_api_key)
+
+    def key_for(self, event):
+        """The API key for the event's mode, or None when that mode is off."""
+        return self.live_api_key if event.get("livemode") else self.api_key
+
+    def own_client(self, key):
+        if key not in self._own_clients:
+            self._own_clients[key] = self.client_factory(key)
+        return self._own_clients[key]
 
     def engine_for(self, account):
         """One engine per set of states, built once and reused."""
@@ -47,18 +66,21 @@ class EventRouter:
         kind, account_id = event["type"], event.get("account")
         if kind in INSTALL_EVENTS or kind in UNINSTALL_EVENTS:
             return self._install_change(kind, account_id, event)
+        key = self.key_for(event)
         if not account_id:
-            return handle_event(self.own_client, self.engine, event)
+            if not key:
+                return f"{kind} ignored: live mode is not enabled (no STRIPE_LIVE_SECRET_KEY)"
+            return handle_event(self.own_client(key), self.engine, event)
         if self.store is None:
             return f"{account_id}: {kind} ignored: no database configured (set SUPABASE_URL)"
         account = self.store.get(account_id)
         if not account or not account.active:
             return f"{account_id}: {kind} ignored: the app is not installed"
-        if event.get("livemode") or account.livemode:
-            return f"{account_id}: {kind} ignored: live mode is not enabled yet"
+        if not key:
+            return f"{account_id}: {kind} ignored: live mode is not enabled (no STRIPE_LIVE_SECRET_KEY)"
         if not account.collect_in:
             return f"{account_id}: {kind} ignored: not collecting tax in any state (app settings)"
-        note = handle_event(self.client_factory(self.api_key, account_id), self.engine_for(account), event)
+        note = handle_event(self.client_factory(key, account_id), self.engine_for(account), event)
         return f"{account_id}: {note}" if note else None
 
     def _install_change(self, kind, account_id, event):
