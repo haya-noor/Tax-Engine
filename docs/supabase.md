@@ -26,6 +26,8 @@ The code is in `backend/`:
 - `event_router.py` sends each event to the right business.
 
 The table itself is defined in `supabase/migrations/001_accounts.sql`.
+`002_plans.sql` adds the free trial's columns, `plan` and `trial_ends_at` (see
+"Free trial" below).
 
 Live mode is off until a live key is set: events with `livemode: true` are not
 taxed until then (see "Going live" in `docs/hosting.md`).
@@ -37,8 +39,9 @@ taxed until then (see "Going live" in `docs/hosting.md`).
 1. At supabase.com, choose **New project**. The free plan is enough. Name it
    `taxengine`, set a database password and pick a region near the US West Coast.
 2. When it's ready, open **SQL Editor > New query**, paste the whole contents of
-   `supabase/migrations/001_accounts.sql`, and click **Run**. Then open
-   **Table Editor** and check that the `accounts` table is there.
+   `supabase/migrations/001_accounts.sql`, and click **Run**. Do the same with
+   `supabase/migrations/002_plans.sql`. Then open **Table Editor** and check that
+   the `accounts` table is there, with a `plan` column.
 3. Open **Project Settings > API** (or **Data API**) and copy:
    - the **Project URL**, `https://xxxx.supabase.co`
    - the **secret key** (`sb_secret_...`, under **Secret keys**). Older projects
@@ -74,6 +77,22 @@ endpoint, which has its own signing secret.
 
 The webhook accepts events signed with either secret: `STRIPE_WEBHOOK_SECRET`
 for our own account, and `STRIPE_CONNECT_WEBHOOK_SECRET` for businesses.
+
+## Free trial
+
+Every business gets 90 days free, counted from `installed_at`, its first install.
+Uninstalling and reinstalling keeps that date, so the trial doesn't restart. The
+app's settings page shows the days left. The code is in `backend/trial.py`.
+
+Until payments exist, nobody is cut off: when a trial ends, the settings page says
+so, but Tax Engine keeps adding tax. To stop taxing for ended trials, set
+`TAXENGINE_TRIAL_CUTOFF=1` in Vercel and redeploy.
+
+To change one business by hand, in **SQL Editor**:
+
+    update accounts set trial_ends_at = '2027-06-30' where account_id = 'acct_...';   -- more time
+    update accounts set plan = 'paid' where account_id = 'acct_...';                  -- paying
+    update accounts set plan = 'free' where account_id = 'acct_...';                  -- free for good
 
 ## Checking it
 

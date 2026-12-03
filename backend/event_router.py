@@ -16,11 +16,15 @@ Test and live mode: each event says which it is (livemode). A test event is
 handled with the test key, a live event with the live key. Live mode stays off
 until a live key is given (STRIPE_LIVE_SECRET_KEY); until then live events are
 ignored, so nothing real is touched by accident.
+
+Free trial (backend/trial.py): with trial_cutoff on (TAXENGINE_TRIAL_CUTOFF=1), a
+business whose free trial has ended gets no more tax. It is off by default.
 """
 
 import stripe
 
 from adapters.stripe_invoice_tax import handle_event
+from backend.trial import trial_ended
 from taxengine import TaxEngine
 
 # Install events. Stripe renamed them on API version 2026-09-30 (app.install.* before),
@@ -31,12 +35,14 @@ UNINSTALL_EVENTS = ("apps.install.deleted", "app.install.deleted", "account.appl
 
 
 class EventRouter:
-    def __init__(self, api_key, engine, store=None, resolvers=None, client_factory=None, live_api_key=None):
+    def __init__(self, api_key, engine, store=None, resolvers=None, client_factory=None, live_api_key=None,
+                 trial_cutoff=False):
         self.api_key = api_key          # test mode key (sk_test_ / rk_test_)
         self.live_api_key = live_api_key    # live mode key, or None: live mode off
         self.engine = engine            # for the platform's own account
         self.store = store              # None: no database, so connected accounts are not served
         self.resolvers = resolvers
+        self.trial_cutoff = trial_cutoff    # True: stop taxing for businesses whose free trial ended
         self.client_factory = client_factory or (lambda key, account=None: stripe.StripeClient(key, stripe_account=account))
         self._own_clients = {}
         self._engines = {}
@@ -85,6 +91,8 @@ class EventRouter:
             return f"{account_id}: {kind} ignored: live mode is not enabled (no STRIPE_LIVE_SECRET_KEY)"
         if not account.collect_in:
             return f"{account_id}: {kind} ignored: not collecting tax in any state (app settings)"
+        if self.trial_cutoff and trial_ended(account):
+            return f"{account_id}: {kind} ignored: the free trial has ended"
         note = handle_event(self.client_factory(key, account_id), self.engine_for(account), event)
         return f"{account_id}: {note}" if note else None
 

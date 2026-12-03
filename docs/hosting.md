@@ -52,6 +52,9 @@ its response.
 - Washington rates come from DOR's address lookup service, and location names from
   `taxengine/states/washington/dor-files/Rates_26Q4.csv`. Replace that file each quarter (the next one is due
   for January 1).
+- Free trial: every business gets 90 days free from its first install. Nobody is
+  cut off when it ends until `TAXENGINE_TRIAL_CUTOFF=1` is set (see "Free trial"
+  in `docs/supabase.md`).
 - For the monthly report, run `python monthly_tax_report.py 2026-11` on your computer. It
   reads the invoices from Stripe and needs nothing from the server.
 

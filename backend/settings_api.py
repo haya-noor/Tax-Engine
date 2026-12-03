@@ -1,12 +1,14 @@
 """The app's settings screen in the Stripe Dashboard talks to these two endpoints.
 
-    POST /settings/get    {livemode} -> {"collect_in": ["WA"], "supported_states": ["WA"], "problems": [...]}
+    POST /settings/get    {livemode} -> {"collect_in": ["WA"], "supported_states": ["WA"], "plan": {...},
+                                         "problems": [...]}
     POST /settings/save   {"collect_in": ["WA"]} -> the saved settings
 
 problems lists the business's recent invoices that Tax Engine couldn't tax, with
 the reason (the tax_engine_problem metadata, see adapters/stripe_invoice_tax.py),
 so the business can fix them. livemode is optional (older app versions don't
-send it) and says which mode's invoices to read.
+send it) and says which mode's invoices to read. plan is the free trial's state
+(backend/trial.py plan_status): days left, or that it has ended.
 
 The screen (stripe-app/src/views/AppSettings.tsx) signs each request with
 fetchStripeSignature(); Stripe signs the JSON {...payload, user_id, account_id}
@@ -22,6 +24,7 @@ import json
 import stripe
 
 from adapters.stripe_invoice_tax import PROBLEM_KEY, plain
+from backend.trial import plan_status
 from taxengine import taxability_files
 
 SETTINGS_PATHS = ("/settings/get", "/settings/save")
@@ -56,11 +59,12 @@ def recent_problems(client):
     return out
 
 
-def handle_settings(path, raw_body, signature, store, app_secret, client_for=None):
+def handle_settings(path, raw_body, signature, store, app_secret, client_for=None, trial_cutoff=False):
     """(HTTP status, JSON-able reply) for a settings request.
 
     client_for(account_id, livemode) gives a Stripe client acting for the account
-    (or None when that mode is off); without it, no problems are listed.
+    (or None when that mode is off); without it, no problems are listed. trial_cutoff
+    says whether a business whose trial ended still gets tax (see backend/trial.py).
     """
     if store is None or not app_secret:
         return 503, {"error": "settings are not configured on the server"}
@@ -82,7 +86,8 @@ def handle_settings(path, raw_body, signature, store, app_secret, client_for=Non
         if not isinstance(states, list) or any(s not in supported_states() for s in states):
             return 400, {"error": f"collect_in must be a list of: {', '.join(supported_states())}"}
         account = store.set_collect_in(account_id, sorted(set(states)))
-    reply = {"collect_in": list(account.collect_in), "supported_states": supported_states()}
+    reply = {"collect_in": list(account.collect_in), "supported_states": supported_states(),
+             "plan": plan_status(account, trial_cutoff)}
     if path == "/settings/get" and client_for:
         client = client_for(account_id, bool(body.get("livemode")))
         try:

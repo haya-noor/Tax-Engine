@@ -84,7 +84,8 @@ def make_handler(router, webhook_secrets, app_secret=None):
             if path in SETTINGS_PATHS:
                 try:
                     status, data = handle_settings(path, payload, self.headers.get("Stripe-Signature"),
-                                                   router.store, app_secret, router.client_for)
+                                                   router.store, app_secret, router.client_for,
+                                                   router.trial_cutoff)
                 except Exception as e:  # e.g. the database is unreachable: tell the settings screen
                     print(f"{path}: failed: {e!r}", flush=True)
                     status, data = 500, {"error": f"server error ({type(e).__name__}), see the server logs"}
@@ -141,6 +142,9 @@ def from_env():
     Live mode is off unless STRIPE_LIVE_SECRET_KEY is set (sk_live_ or rk_live_). Live
     endpoints have their own signing secrets: STRIPE_LIVE_WEBHOOK_SECRET and
     STRIPE_LIVE_CONNECT_WEBHOOK_SECRET.
+
+    TAXENGINE_TRIAL_CUTOFF=1 stops taxing for businesses whose free trial has ended
+    (backend/trial.py). It is off by default: until payments exist, nobody is cut off.
     """
     key, secret = env("STRIPE_SECRET_KEY"), env("STRIPE_WEBHOOK_SECRET")
     if not key.startswith(TEST_KEYS) or not secret:
@@ -163,7 +167,9 @@ def from_env():
     if live_key:
         secrets += live_secrets
     app_secret = env("STRIPE_APP_SECRET") or None
-    return EventRouter(key, engine, store, resolvers, live_api_key=live_key), secrets, app_secret
+    cutoff = env("TAXENGINE_TRIAL_CUTOFF") == "1"
+    return (EventRouter(key, engine, store, resolvers, live_api_key=live_key, trial_cutoff=cutoff),
+            secrets, app_secret)
 
 
 def main():

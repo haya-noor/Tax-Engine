@@ -5,7 +5,8 @@ Two stores with the same methods:
     MemoryStore     for tests and local runs; forgotten when the process stops
     SupabaseStore   the real one: a Postgres table in Supabase, reached over its REST API
 
-The table is created by supabase/migrations/001_accounts.sql.
+The table is created by supabase/migrations/001_accounts.sql; 002_plans.sql adds
+the plan columns (see backend/trial.py).
 """
 
 import json
@@ -13,6 +14,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass, field
+
+from backend.trial import TRIAL, now_utc, parse_time
 
 ACTIVE = "active"
 UNINSTALLED = "uninstalled"
@@ -26,6 +29,9 @@ class Account:
     livemode: bool = False          # False: installed in a sandbox / test mode
     install_id: str = ""            # Stripe's App Install id, when known
     collect_in: tuple = field(default=DEFAULT_COLLECT_IN)   # states the business collects tax in
+    installed_at: object = None     # first install (UTC datetime); the free trial counts from here
+    plan: str = TRIAL               # trial, paid or free (backend/trial.py)
+    trial_ends_at: object = None    # set by hand to move this account's trial end; else installed_at + 90 days
 
     @property
     def active(self):
@@ -37,9 +43,12 @@ class Account:
 
     @classmethod
     def from_row(cls, row):
+        # plan and trial_ends_at come from 002_plans.sql; before it is run they are missing.
         return cls(row["account_id"], row.get("status") or ACTIVE, bool(row.get("livemode")),
                    row.get("install_id") or "",
-                   DEFAULT_COLLECT_IN if row.get("collect_in") is None else tuple(row["collect_in"]))
+                   DEFAULT_COLLECT_IN if row.get("collect_in") is None else tuple(row["collect_in"]),
+                   parse_time(row.get("installed_at")), row.get("plan") or TRIAL,
+                   parse_time(row.get("trial_ends_at")))
 
 
 class MemoryStore:
@@ -51,7 +60,7 @@ class MemoryStore:
 
     def installed(self, account_id, livemode=False, install_id=""):
         """Record an install (or reinstall). Keeps the settings of an earlier install."""
-        account = self.accounts.get(account_id) or Account(account_id)
+        account = self.accounts.get(account_id) or Account(account_id, installed_at=now_utc())
         account.status, account.livemode = ACTIVE, livemode
         account.install_id = install_id or account.install_id
         self.accounts[account_id] = account
@@ -121,7 +130,8 @@ class SupabaseStore:
         return Account.from_row(rows[0]) if rows else None
 
     def installed(self, account_id, livemode=False, install_id=""):
-        """Insert the account, or reactivate it keeping its settings (collect_in)."""
+        """Insert the account, or reactivate it keeping its settings (collect_in) and its
+        first install date (installed_at is only set by the database default, on insert)."""
         row = {"account_id": account_id, "status": ACTIVE, "livemode": livemode}
         if install_id:
             row["install_id"] = install_id
