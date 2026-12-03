@@ -28,7 +28,7 @@ there is no server to keep awake. Any host that runs Python also works
 1. In the Stripe Dashboard, in the same sandbox or test mode as your key, go to
    **Developers > Webhooks > Add destination**.
 2. Pick these events: `invoice.created`, `invoice.updated`, `invoiceitem.created`,
-   `invoiceitem.deleted`.
+   `invoiceitem.deleted`, `customer.updated`.
 3. Destination: webhook endpoint, URL `https://<your-vercel-address>/webhook`.
 4. Create it, then reveal its **signing secret** (`whsec_...`).
 5. In Vercel, go to **Settings > Environment Variables**, set `STRIPE_WEBHOOK_SECRET`

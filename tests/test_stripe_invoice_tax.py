@@ -35,6 +35,7 @@ class FakeStripe:
         self.invoice, self.lines, self.updates, self.records = invoice, lines, {}, []
         self.invoice_item_metadata = {}
         self.product_data = {}
+        self.customer_invoices, self.invoice_lists = [invoice], []
         self.v1 = self
         self.invoices = self
         self.line_items = self
@@ -48,7 +49,10 @@ class FakeStripe:
             return StripeLike({"id": object_id, "metadata": self.invoice_item_metadata.get(object_id, {})})
         return StripeLike(self.invoice)
 
-    def list(self, invoice_id, params):
+    def list(self, invoice_id_or_params, params=None):
+        if params is None:      # invoices.list({"customer": ..., "status": "draft"})
+            self.invoice_lists.append(invoice_id_or_params)
+            return FakePage(StripeLike(invoice) for invoice in self.customer_invoices)
         return FakePage(StripeLike(line) for line in self.lines)
 
     def update(self, invoice_id, line_id_or_params, params=None):
@@ -222,6 +226,39 @@ class WebhookEventTest(unittest.TestCase):
         handle_event(fake, self.engine, self.event("invoice.updated", chicago_invoice()), {})
         self.assertEqual(fake.records[-1]["tax_engine_problem"], "")       # "" deletes the key in Stripe
         self.assertEqual(fake.records[-1]["tax_engine_state"], "IL")
+
+    def customer_updated(self, previous):
+        event = self.event("customer.updated", {"id": "cus_1", "object": "customer"})
+        event["data"]["previous_attributes"] = previous
+        return event
+
+    def test_address_change_retaxes_the_customers_drafts(self):
+        # Stripe sends no invoice event when only the customer's address changes.
+        fake = FakeStripe(chicago_invoice(customer_address=None), [{"id": "il_1", "amount": 10000}])
+        note = handle_event(fake, self.engine, self.customer_updated({"address": None}), {})
+        self.assertEqual(fake.invoice_lists, [{"customer": "cus_1", "status": "draft", "limit": 100}])
+        self.assertIn("no US address", fake.invoice["metadata"]["tax_engine_problem"])
+        fake.invoice["customer_address"] = {"postal_code": "60601", "state": "IL", "country": "US"}
+        note = handle_event(fake, self.engine, self.customer_updated({"address": None}), {})
+        self.assertIn("in_1: tax 10.50 (customer.updated)", note)
+        self.assertEqual(sum(a["amount"] for a in fake.updates["il_1"]), 1050)
+        self.assertEqual(fake.records[-1]["tax_engine_problem"], "")
+
+    def test_shipping_change_retaxes_too(self):
+        fake = FakeStripe(chicago_invoice(), [{"id": "il_1", "amount": 10000}])
+        handle_event(fake, self.engine, self.customer_updated({"shipping": None}), {})
+        self.assertIn("il_1", fake.updates)
+
+    def test_other_customer_changes_are_ignored(self):
+        fake = FakeStripe(chicago_invoice(), [{"id": "il_1", "amount": 10000}])
+        self.assertIsNone(handle_event(fake, self.engine, self.customer_updated({"email": "old@example.com"}), {}))
+        self.assertEqual(fake.invoice_lists, [])
+        self.assertEqual(fake.updates, {})
+
+    def test_address_change_skips_stripe_tax_drafts(self):
+        fake = FakeStripe(chicago_invoice(automatic_tax={"enabled": True}), [{"id": "il_1", "amount": 10000}])
+        self.assertIsNone(handle_event(fake, self.engine, self.customer_updated({"address": None}), {}))
+        self.assertEqual(fake.updates, {})
 
     def test_unknown_zip_is_noted(self):
         fake = FakeStripe(chicago_invoice(customer_address={"postal_code": "00000", "state": "IL", "country": "US"}),
