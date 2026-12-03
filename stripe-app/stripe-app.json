@@ -12,6 +12,10 @@
       "purpose": "Receive invoice events so sales tax is added as soon as a draft invoice is created or changed."
     },
     {
+      "permission": "customer_read",
+      "purpose": "Notice when a customer's address changes, so the sales tax on their draft invoices is updated."
+    },
+    {
       "permission": "invoice_read",
       "purpose": "Read draft invoices and their line items to calculate sales tax."
     },

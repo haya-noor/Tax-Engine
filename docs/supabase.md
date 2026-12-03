@@ -65,7 +65,7 @@ endpoint, which has its own signing secret.
 2. Choose **Connected and v2 accounts** (also shown as "Listen to events on
    Connected accounts").
 3. Pick these events: `invoice.created`, `invoice.updated`, `invoiceitem.created`,
-   `invoiceitem.deleted`, `apps.install.created`, `apps.install.updated` and
+   `invoiceitem.deleted`, `customer.updated`, `apps.install.created`, `apps.install.updated` and
    `apps.install.deleted`. On API versions before 2026-09-30, the install events
    are called `app.install.*` instead.
 4. Set the URL to the same address as before: `https://tax-engine-titu.vercel.app/webhook`.

@@ -253,7 +253,10 @@ def current_tax(line):
 
 # Webhook events that can change the tax on a draft invoice.
 # Stripe has no "invoiceitem.updated" event: a changed item arrives as invoice.updated.
-EVENTS = ("invoice.created", "invoice.updated", "invoiceitem.created", "invoiceitem.deleted")
+# customer.updated: a draft shows the customer's current address, but Stripe sends no
+# invoice event when that address changes, so the customer's drafts are re-taxed here.
+EVENTS = ("invoice.created", "invoice.updated", "invoiceitem.created", "invoiceitem.deleted", "customer.updated")
+CUSTOMER_TAX_FIELDS = ("address", "shipping")     # customer fields that change which tax is due
 
 
 def invoice_to_tax(event):
@@ -289,9 +292,32 @@ def handle_event(client, engine, event, memo=_WRITTEN):
     if auto:
         set_problem(client, auto, AUTOMATIC_TAX_PROBLEM, event["data"]["object"].get("metadata") or {})
         return f"{auto}: no tax added: Stripe Tax is on"
+    customer_drafts = changed_customer_drafts(client, event)
+    if customer_drafts is not None:
+        notes = [tax_invoice(client, engine, invoice_id, event, memo) for invoice_id in customer_drafts]
+        return "; ".join(note for note in notes if note) or None
     invoice_id = invoice_to_tax(event)
     if not invoice_id:
         return None
+    return tax_invoice(client, engine, invoice_id, event, memo)
+
+
+def changed_customer_drafts(client, event):
+    """For a customer.updated event that changed the address: that customer's draft invoices
+    (ids) to re-tax, leaving out Stripe Tax ones. None for any other event."""
+    if event["type"] != "customer.updated":
+        return None
+    previous = (event["data"].get("previous_attributes") or {})
+    if not any(field in previous for field in CUSTOMER_TAX_FIELDS):
+        return []
+    customer = event["data"]["object"]["id"]
+    drafts = client.v1.invoices.list({"customer": customer, "status": "draft", "limit": 100}).auto_paging_iter()
+    return [invoice["id"] for invoice in map(plain, drafts)
+            if not (invoice.get("automatic_tax") or {}).get("enabled")]
+
+
+def tax_invoice(client, engine, invoice_id, event, memo):
+    """Tax one draft invoice, noting on it why if that isn't possible. Returns a log line."""
     try:
         cents = add_tax_to_invoice(client, engine, invoice_id, memo)
         return f"{invoice_id}: tax {cents / 100:.2f} ({event['type']})"

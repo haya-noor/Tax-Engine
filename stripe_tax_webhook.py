@@ -7,7 +7,7 @@ an hour, and this server adds our tax in that window, before Stripe finalizes.
 Try it locally with the Stripe CLI (test mode):
 
     $env:STRIPE_SECRET_KEY = "sk_test_..."
-    stripe listen --api-key $env:STRIPE_SECRET_KEY --events invoice.created,invoice.updated,invoiceitem.created,invoiceitem.deleted --forward-to localhost:4242/webhook
+    stripe listen --api-key $env:STRIPE_SECRET_KEY --events invoice.created,invoice.updated,invoiceitem.created,invoiceitem.deleted,customer.updated --forward-to localhost:4242/webhook
     (it prints a whsec_... secret)
     $env:STRIPE_WEBHOOK_SECRET = "whsec_..."
     python stripe_tax_webhook.py
@@ -17,6 +17,8 @@ It also listens for "invoice.updated", "invoiceitem.created" and
 tax recalculated each time you add, change or remove an item. (Stripe has no
 "invoiceitem.updated" event; a changed price arrives as "invoice.updated".) By the time you
 press Send, the tax is on it. (Give it a second or two after the last item.)
+It also listens for "customer.updated": when a customer's address changes, their
+draft invoices are re-taxed, since Stripe sends no invoice event for that.
 
 Businesses that install the app from the Stripe Marketplace send their events to
 the same /webhook, through a Connect endpoint; backend/event_router.py taxes each

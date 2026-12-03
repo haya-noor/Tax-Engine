@@ -4,8 +4,10 @@ The app is what a business installs from the Stripe Marketplace. It lives in
 `stripe-app/` and has three parts:
 
 - **`stripe-app.json`**, the manifest: the app's name, its icon, and the
-  permissions it asks for. It asks to read events, read and write invoices, and
-  read products. The customer's address comes from the invoice itself.
+  permissions it asks for. It asks to read events, read customers, read and write
+  invoices, and read products. The customer's address comes from the invoice
+  itself; reading customers lets the app see when an address changes, so the
+  customer's draft invoices are re-taxed (Stripe sends no invoice event for that).
 - **`src/views/AppSettings.tsx`**, the app's settings page in the business's
   Stripe Dashboard. The business ticks the states it collects sales tax in
   (Washington for now). The page saves that setting on our server, through
@@ -67,7 +69,8 @@ really come from Stripe.
 
 In the developer sandbox, the **Connected accounts** webhook from
 `docs/supabase.md` (step 3) must include these events: `apps.install.created`,
-`apps.install.updated` and `apps.install.deleted`.
+`apps.install.updated` and `apps.install.deleted`, plus `customer.updated` so a
+changed customer address re-taxes their draft invoices.
 
 ## 5. Install it in the business sandbox (external test)
 
