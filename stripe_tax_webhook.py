@@ -39,6 +39,7 @@ import stripe
 from adapters.stripe_invoice_tax import EVENTS
 from backend.account_store import SupabaseStore
 from backend.event_router import INSTALL_EVENTS, UNINSTALL_EVENTS, EventRouter
+from backend.refund_api import REFUND_PATHS, handle_refund
 from backend.settings_api import SETTINGS_PATHS, handle_settings
 from taxengine import TaxEngine, address_resolvers
 
@@ -79,10 +80,14 @@ def make_handler(router, webhook_secrets, app_secret=None):
         def do_POST(self):
             path = self.path.split("?")[0]
             payload = self.rfile.read(int(self.headers.get("Content-Length", 0)))
-            if path in SETTINGS_PATHS:
+            if path in SETTINGS_PATHS or path in REFUND_PATHS:
                 try:
-                    status, data = handle_settings(path, payload, self.headers.get("Stripe-Signature"),
-                                                   router.store, app_secret)
+                    if path in SETTINGS_PATHS:
+                        status, data = handle_settings(path, payload, self.headers.get("Stripe-Signature"),
+                                                       router.store, app_secret)
+                    else:
+                        status, data = handle_refund(path, payload, self.headers.get("Stripe-Signature"),
+                                                     router.store, app_secret, router.client_for)
                 except Exception as e:  # e.g. the database is unreachable: tell the settings screen
                     print(f"{path}: failed: {e!r}", flush=True)
                     status, data = 500, {"error": f"server error ({type(e).__name__}), see the server logs"}

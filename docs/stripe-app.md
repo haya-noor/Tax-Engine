@@ -91,3 +91,17 @@ In the developer sandbox, the **Connected accounts** webhook from
 
 If something fails, send me the line from Vercel's Logs or the error shown on
 the settings page.
+
+## Refund with tax
+
+Stripe's credit note screen can credit a whole invoice line (our tax goes back
+with it) or a custom amount (with no tax). To credit part of a line with its
+share of tax, the app adds a **Refund with tax** panel to each invoice in the
+Dashboard (`src/views/RefundWithTax.tsx`). The business picks a line, enters the
+amount before tax and a reason, and for a paid invoice where the money goes
+(back to the card, the customer's credit balance, or outside Stripe). The server
+(`backend/refund_api.py`) issues the credit note with each tax (state and local)
+in the same share: $50 of a $200 Seattle line gives back $3.25 + $2.03.
+
+This needs the `credit_note_write` and `refund_write` permissions, so businesses
+see the app ask for them on install or update.

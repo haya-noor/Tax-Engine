@@ -20,6 +20,14 @@
       "purpose": "Write the calculated sales tax onto each line of draft invoices."
     },
     {
+      "permission": "credit_note_write",
+      "purpose": "Issue credit notes from the Refund with tax panel, giving back each line's share of sales tax."
+    },
+    {
+      "permission": "refund_write",
+      "purpose": "Refund the customer's payment method when a paid invoice is credited from the Refund with tax panel."
+    },
+    {
       "permission": "product_read",
       "purpose": "Read each product's tax code or tax_category to know if it is taxable."
     }
@@ -29,13 +37,18 @@
       {
         "viewport": "settings",
         "component": "AppSettings"
+      },
+      {
+        "viewport": "stripe.dashboard.invoice.detail",
+        "component": "RefundWithTax"
       }
     ],
     "content_security_policy": {
       "connect-src": [
-        "https://tax-engine-titu.vercel.app/settings/"
+        "https://tax-engine-titu.vercel.app/settings/",
+        "https://tax-engine-titu.vercel.app/refund/"
       ],
-      "purpose": "Loads and saves the states you collect sales tax in, on the Tax Engine server."
+      "purpose": "Loads and saves your settings, and issues refunds with tax, on the Tax Engine server."
     }
   },
   "post_install_action": {
