@@ -4,8 +4,9 @@
     python monthly_tax_report.py 2026-11                 # prints the table
     python monthly_tax_report.py 2026-11 --csv nov.csv   # also saves a CSV
 
-It adds up the invoices finalized in that month that this engine taxed: gross
-and taxable sales, state tax and local tax, per Washington location code. These
+It adds up the invoices finalized in that month that this engine taxed, less the
+credit notes issued in it: gross and taxable sales, state tax and local tax, per
+Washington location code. These
 are the figures for the state's excise tax return. Check them before filing.
 """
 
@@ -15,7 +16,7 @@ import sys
 
 import stripe
 
-from adapters.stripe_monthly_report import build_report, fetch_invoices, format_report, write_csv
+from adapters.stripe_monthly_report import build_report, fetch_credit_notes, fetch_invoices, format_report, write_csv
 
 
 def main():
@@ -35,7 +36,8 @@ def main():
     client = stripe.StripeClient(key)
 
     state = None if args.state.lower() == "all" else args.state
-    report = build_report(fetch_invoices(client, year, month), year, month, state)
+    report = build_report(fetch_invoices(client, year, month), year, month, state,
+                          credit_notes=fetch_credit_notes(client, year, month))
     print(format_report(report))
     if args.csv:
         write_csv(report, args.csv)

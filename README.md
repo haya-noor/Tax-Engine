@@ -138,7 +138,9 @@ what Washington's excise tax return asks for:
     python monthly_tax_report.py 2026-11 --csv nov.csv    # also save a CSV
 
 An invoice counts in the month it was finalized; drafts and voided invoices are
-left out. Invoices taxed before this record existed are listed separately.
+left out. A credit note (a refund or credit on an invoice) counts in the month it
+was issued and is taken off its invoice's location, even if the invoice was in an
+earlier month. Invoices taxed before this record existed are listed separately.
 Check the figures before filing.
 
 ## Rate data
