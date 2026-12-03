@@ -44,8 +44,11 @@ class RouterTest(unittest.TestCase):
         self.store = MemoryStore()
         self.clients = {}       # account (None = own) -> FakeStripe
 
+        self.keys = {}          # account (None = own) -> API key used
+
         def factory(key, account=None):
-            self.assertTrue(key.startswith("sk_test_"))
+            self.assertTrue(key.startswith(("sk_test_", "sk_live_")))
+            self.keys[account] = key
             return self.clients.setdefault(account, FakeStripe(seattle_invoice(), [{"id": "il_1", "amount": 10000}]))
 
         self.router = EventRouter("sk_test_x", TaxEngine(FIXTURES), self.store, client_factory=factory)
@@ -83,9 +86,20 @@ class RouterTest(unittest.TestCase):
                             "data": {"object": {"id": "ca_1", "object": "application"}}})
         self.assertFalse(self.store.get("acct_1").active)
 
-    def test_live_mode_events_are_not_taxed_yet(self):
+    def test_live_mode_is_off_without_a_live_key(self):
         self.install()
-        self.assertIn("live mode", self.router.handle(self.invoice_event("acct_1", livemode=True)))
+        self.assertIn("live mode is not enabled", self.router.handle(self.invoice_event("acct_1", livemode=True)))
+        self.assertIn("live mode is not enabled", self.router.handle(self.invoice_event(livemode=True)))
+        self.assertEqual(self.clients, {})
+
+    def test_with_a_live_key_live_events_use_it_and_test_events_do_not(self):
+        self.router.live_api_key = "sk_live_x"
+        self.install()
+        note = self.router.handle(self.invoice_event("acct_1", livemode=True))
+        self.assertTrue(note.startswith("acct_1: in_1: tax"), note)
+        self.assertEqual(self.keys["acct_1"], "sk_live_x")
+        self.router.handle(self.invoice_event(livemode=False))
+        self.assertEqual(self.keys[None], "sk_test_x")
 
     def test_own_account_events_work_as_before(self):
         note = self.router.handle(self.invoice_event())
@@ -96,6 +110,41 @@ class RouterTest(unittest.TestCase):
         self.router.store = None
         self.assertIn("no database", self.router.handle(self.invoice_event("acct_1")))
         self.assertIn("no database", self.install())
+
+
+class FromEnvTest(unittest.TestCase):
+    """Server settings: test mode always, live mode only with a live key and live secrets."""
+
+    BASE = {"STRIPE_SECRET_KEY": "sk_test_a", "STRIPE_WEBHOOK_SECRET": "whsec_t",
+            "STRIPE_CONNECT_WEBHOOK_SECRET": "whsec_tc", "TAXENGINE_DOR_LOOKUP": "0"}
+
+    def load(self, **extra):
+        from unittest import mock
+        import stripe_tax_webhook
+        with mock.patch.dict("os.environ", {**self.BASE, **extra}, clear=True):
+            return stripe_tax_webhook.from_env()
+
+    def test_test_mode_only_by_default(self):
+        router, secrets, _ = self.load()
+        self.assertFalse(router.live_enabled)
+        self.assertEqual(secrets, ["whsec_t", "whsec_tc"])
+
+    def test_live_key_turns_live_mode_on_with_its_secrets(self):
+        router, secrets, _ = self.load(STRIPE_LIVE_SECRET_KEY="rk_live_b", STRIPE_LIVE_CONNECT_WEBHOOK_SECRET="whsec_lc")
+        self.assertTrue(router.live_enabled)
+        self.assertEqual(secrets, ["whsec_t", "whsec_tc", "whsec_lc"])
+
+    def test_wrong_or_incomplete_keys_are_refused(self):
+        with self.assertRaises(ValueError):
+            self.load(STRIPE_SECRET_KEY="sk_live_swapped")
+        with self.assertRaises(ValueError):
+            self.load(STRIPE_LIVE_SECRET_KEY="sk_test_swapped", STRIPE_LIVE_CONNECT_WEBHOOK_SECRET="whsec_lc")
+        with self.assertRaises(ValueError):
+            self.load(STRIPE_LIVE_SECRET_KEY="sk_live_b")       # no live signing secret
+
+    def test_live_secrets_are_ignored_while_live_mode_is_off(self):
+        _, secrets, _ = self.load(STRIPE_LIVE_CONNECT_WEBHOOK_SECRET="whsec_lc")
+        self.assertNotIn("whsec_lc", secrets)
 
 
 class SupabaseStoreTest(unittest.TestCase):

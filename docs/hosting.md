@@ -47,10 +47,39 @@ its response.
 
 - Vercel's Hobby plan is for personal, non-commercial use. Before billing real
   customers, move to a paid plan.
-- The webhook only accepts test keys (`sk_test_...`) for now, on purpose. Going live
-  needs the checks in the README first.
+- Live mode is off until you add a live key (see "Going live" below). Until then,
+  live events are answered but ignored, so nothing real is touched.
 - Washington rates come from DOR's address lookup service, and location names from
   `taxengine/states/washington/dor-files/Rates_26Q4.csv`. Replace that file each quarter (the next one is due
   for January 1).
 - For the monthly report, run `python monthly_tax_report.py 2026-11` on your computer. It
   reads the invoices from Stripe and needs nothing from the server.
+
+## Going live
+
+The code is ready for live mode; it stays off until these variables are set. One
+deployment serves both modes: each Stripe event says whether it is live, and the
+server uses the matching key.
+
+Before you start: the Stripe account must be activated (a registered business and
+bank account), and Vercel must be on a paid plan (Hobby is non-commercial only).
+
+1. In the Stripe Dashboard, switch to **live mode** and create a restricted key
+   (**Developers > API keys > Create restricted key**) with write access to
+   invoices and credit notes and read access to products. Never paste it into a
+   chat or a screenshot; it goes only into Vercel.
+2. In live mode, add the same webhook destinations as in test mode:
+   - the Connect endpoint (events from businesses that installed the app):
+     `invoice.created`, `invoice.updated`, `invoiceitem.created`, `invoiceitem.deleted`
+     and the app install events, URL `https://<your-vercel-address>/webhook`;
+   - optionally the platform's own endpoint, with the invoice events.
+3. In Vercel, add:
+   - `STRIPE_LIVE_SECRET_KEY`: the restricted key (`rk_live_...`) or `sk_live_...`
+   - `STRIPE_LIVE_CONNECT_WEBHOOK_SECRET`: the live Connect endpoint's signing secret
+   - `STRIPE_LIVE_WEBHOOK_SECRET`: the live platform endpoint's secret, if you made one
+   Then **Redeploy**. The address now says `tax engine webhook: ok (live mode on)`.
+4. Upload the app to the live account and publish it (see `docs/stripe-app.md`).
+
+To turn live mode off again, remove `STRIPE_LIVE_SECRET_KEY` and redeploy. The
+server refuses a live key in `STRIPE_SECRET_KEY` or a test key in
+`STRIPE_LIVE_SECRET_KEY`, so the two can't be swapped by mistake.

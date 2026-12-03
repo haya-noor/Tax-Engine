@@ -4,7 +4,8 @@ pyproject.toml points Vercel at `handler` below. It uses the same request
 handling as stripe_tax_webhook.py. Settings come from the project's environment
 variables: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, TAXENGINE_COLLECT_IN,
 SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, STRIPE_CONNECT_WEBHOOK_SECRET and
-STRIPE_APP_SECRET (and optionally TAXENGINE_DOR_LOOKUP=0).
+STRIPE_APP_SECRET (and optionally TAXENGINE_DOR_LOOKUP=0). Live mode needs
+STRIPE_LIVE_SECRET_KEY and STRIPE_LIVE_CONNECT_WEBHOOK_SECRET (docs/hosting.md).
 """
 
 import json
