@@ -223,12 +223,41 @@ class SettingsApiTest(unittest.TestCase):
         self.store = MemoryStore()
         self.store.installed("acct_1")
 
-    def call(self, path, body, signed_fields=(), secret=SECRET):
+    def call(self, path, body, signed_fields=(), secret=SECRET, client_for=None):
         from backend.settings_api import handle_settings, signed_payload
         payload = signed_payload(signed_fields, body)
         t = int(time.time())
         mac = hmac.new(secret.encode(), f"{t}.{payload}".encode(), hashlib.sha256).hexdigest()
-        return handle_settings(path, json.dumps(body).encode(), f"t={t},v1={mac}", self.store, self.SECRET)
+        return handle_settings(path, json.dumps(body).encode(), f"t={t},v1={mac}", self.store, self.SECRET, client_for)
+
+    def test_recent_problems_are_listed(self):
+        invoices = [
+            {"id": "in_3", "number": "", "status": "draft", "customer_name": "Krammer", "created": 3,
+             "metadata": {"tax_engine_problem": "No tax added: no address"}},
+            {"id": "in_2", "status": "paid", "created": 2, "metadata": {"tax_engine_state": "WA"}},
+            {"id": "in_1", "status": "void", "created": 1, "metadata": {"tax_engine_problem": "old"}},
+        ]
+        seen = []
+
+        class Client:
+            class v1:
+                class invoices:
+                    @staticmethod
+                    def list(params):
+                        return type("Page", (), {"data": invoices})()
+
+        def client_for(account, livemode):
+            seen.append((account, livemode))
+            return Client
+
+        body = {"livemode": False, "user_id": "usr_1", "account_id": "acct_1"}
+        status, data = self.call("/settings/get", body, ("livemode",), client_for=client_for)
+        self.assertEqual(status, 200)
+        self.assertEqual([(p["invoice"], p["customer"], p["problem"]) for p in data["problems"]],
+                         [("in_3", "Krammer", "No tax added: no address")])
+        self.assertEqual(seen, [("acct_1", False)])
+        # livemode must be signed when it is sent
+        self.assertEqual(self.call("/settings/get", body, client_for=client_for)[0], 401)
 
     def test_get_and_save(self):
         ids = {"user_id": "usr_1", "account_id": "acct_1"}

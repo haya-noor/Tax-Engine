@@ -105,3 +105,17 @@ in the same share: $50 of a $200 Seattle line gives back $3.25 + $2.03.
 
 This needs the `credit_note_write` and `refund_write` permissions, so businesses
 see the app ask for them on install or update.
+
+## Invoices without tax
+
+When Tax Engine can't tax a draft invoice, it says why on the invoice itself, as
+the metadata key `tax_engine_problem` (shown under **Metadata** on the invoice
+page), and removes it once the tax is added. The reasons:
+
+- the customer has no US address with a ZIP code and state;
+- the ZIP code isn't known for that state (DOR has no rate for it);
+- "Collect tax automatically" (Stripe Tax) is on for the invoice.
+
+The settings page lists the recent invoices with a problem under **Invoices
+without tax**, in yellow while still a draft (fix it and the tax is added) and
+in red once finalized (it was sent without tax).

@@ -84,7 +84,7 @@ def make_handler(router, webhook_secrets, app_secret=None):
                 try:
                     if path in SETTINGS_PATHS:
                         status, data = handle_settings(path, payload, self.headers.get("Stripe-Signature"),
-                                                       router.store, app_secret)
+                                                       router.store, app_secret, router.client_for)
                     else:
                         status, data = handle_refund(path, payload, self.headers.get("Stripe-Signature"),
                                                      router.store, app_secret, router.client_for)
