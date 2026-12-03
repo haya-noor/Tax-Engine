@@ -1,7 +1,12 @@
 """The app's settings screen in the Stripe Dashboard talks to these two endpoints.
 
-    POST /settings/get    -> {"collect_in": ["WA"], "supported_states": ["WA"]}
+    POST /settings/get    {livemode} -> {"collect_in": ["WA"], "supported_states": ["WA"], "problems": [...]}
     POST /settings/save   {"collect_in": ["WA"]} -> the saved settings
+
+problems lists the business's recent invoices that Tax Engine couldn't tax, with
+the reason (the tax_engine_problem metadata, see adapters/stripe_invoice_tax.py),
+so the business can fix them. livemode is optional (older app versions don't
+send it) and says which mode's invoices to read.
 
 The screen (stripe-app/src/views/AppSettings.tsx) signs each request with
 fetchStripeSignature(); Stripe signs the JSON {...payload, user_id, account_id}
@@ -16,6 +21,7 @@ import json
 
 import stripe
 
+from adapters.stripe_invoice_tax import PROBLEM_KEY, plain
 from taxengine import taxability_files
 
 SETTINGS_PATHS = ("/settings/get", "/settings/save")
@@ -34,13 +40,35 @@ def signed_payload(fields, body):
     return json.dumps(data, separators=(",", ":"), ensure_ascii=False)
 
 
-def handle_settings(path, raw_body, signature, store, app_secret):
-    """(HTTP status, JSON-able reply) for a settings request."""
+RECENT_INVOICES = 100      # how many of the latest invoices to check for problems
+
+
+def recent_problems(client):
+    """The latest invoices that carry a tax problem note, newest first."""
+    out = []
+    for inv in client.v1.invoices.list({"limit": RECENT_INVOICES}).data:
+        inv = plain(inv)
+        problem = (inv.get("metadata") or {}).get(PROBLEM_KEY)
+        if problem and inv.get("status") != "void":
+            out.append({"invoice": inv["id"], "number": inv.get("number") or "", "status": inv.get("status"),
+                        "customer": inv.get("customer_name") or inv.get("customer_email") or "",
+                        "created": inv.get("created"), "problem": problem})
+    return out
+
+
+def handle_settings(path, raw_body, signature, store, app_secret, client_for=None):
+    """(HTTP status, JSON-able reply) for a settings request.
+
+    client_for(account_id, livemode) gives a Stripe client acting for the account
+    (or None when that mode is off); without it, no problems are listed.
+    """
     if store is None or not app_secret:
         return 503, {"error": "settings are not configured on the server"}
     try:
         body = json.loads(raw_body or b"{}")
         fields = ("collect_in",) if path == "/settings/save" else ()
+        if path == "/settings/get" and "livemode" in body:
+            fields = ("livemode",)
         stripe.WebhookSignature.verify_header(signed_payload(fields, body), signature or "", app_secret)
     except (ValueError, KeyError, TypeError, stripe.SignatureVerificationError):
         return 401, {"error": "invalid signature"}
@@ -54,4 +82,11 @@ def handle_settings(path, raw_body, signature, store, app_secret):
         if not isinstance(states, list) or any(s not in supported_states() for s in states):
             return 400, {"error": f"collect_in must be a list of: {', '.join(supported_states())}"}
         account = store.set_collect_in(account_id, sorted(set(states)))
-    return 200, {"collect_in": list(account.collect_in), "supported_states": supported_states()}
+    reply = {"collect_in": list(account.collect_in), "supported_states": supported_states()}
+    if path == "/settings/get" and client_for:
+        client = client_for(account_id, bool(body.get("livemode")))
+        try:
+            reply["problems"] = recent_problems(client) if client else []
+        except stripe.StripeError as e:     # the settings still load; say why the list is missing
+            reply["problems_error"] = e.user_message or str(e)
+    return 200, reply

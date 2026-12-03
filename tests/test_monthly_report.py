@@ -35,6 +35,9 @@ class ReportTest(unittest.TestCase):
             invoice("in_or", state="OR", location="", jurisdiction="PORTLAND", gross_cents=500, taxable_cents=0,
                     state_tax_cents=0, local_tax_cents=0),
             {"id": "in_old", "status": "paid", "status_transitions": {"finalized_at": NOV_START + 5}, "metadata": {}},
+            # Sent without tax: only a problem note, no record.
+            {"id": "in_noaddr", "status": "open", "status_transitions": {"finalized_at": NOV_START + 6},
+             "metadata": {"tax_engine_problem": "No tax added: no address"}},
         ]
 
     def test_totals_per_location(self):
@@ -44,7 +47,7 @@ class ReportTest(unittest.TestCase):
         bellevue = rows["1704"]
         self.assertEqual((bellevue.invoices, bellevue.gross_cents, bellevue.taxable_cents), (2, 7200, 6700))
         self.assertEqual((bellevue.state_tax_cents, bellevue.local_tax_cents), (436, 255))
-        self.assertEqual(report.untracked, ["in_old"])
+        self.assertEqual(report.untracked, ["in_old", "in_noaddr"])
 
     def test_all_states(self):
         report = build_report(self.invoices, 2026, 11)
