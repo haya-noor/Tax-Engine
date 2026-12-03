@@ -20,10 +20,6 @@
       "purpose": "Write the calculated sales tax onto each line of draft invoices."
     },
     {
-      "permission": "customer_read",
-      "purpose": "Read the customer's shipping or billing address, which decides the tax rate."
-    },
-    {
       "permission": "product_read",
       "purpose": "Read each product's tax code or tax_category to know if it is taxable."
     }

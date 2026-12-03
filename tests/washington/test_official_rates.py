@@ -5,13 +5,14 @@ Sources are listed in tests/washington/fixtures/validation/README.md.
 
 import csv
 import unittest
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from taxengine import DEFAULT_RATES_DIR, TaxEngine, money
+from taxengine import TaxEngine, WashingtonResolver, money
 
 VALIDATION = Path(__file__).resolve().parent / "fixtures" / "validation"
-HAVE_WA = any(DEFAULT_RATES_DIR.glob("TAXRATES_ZIP5_WA*.csv"))
+Q4_2026 = date(2026, 12, 1)
 
 # Rows copied from DOR's Retail Sales Tax Collection Schedules:
 # (lowest price, highest price, tax due for any price in that range).
@@ -54,11 +55,13 @@ class CollectionScheduleTest(unittest.TestCase):
         self.assertEqual(money(Decimal("0.05") * Decimal("0.089")), Decimal("0.00"))
 
 
-@unittest.skipUnless(HAVE_WA, "no WA rate table in data/")
 class DorRateTest(unittest.TestCase):
+    """The DOR files in dor-files/, on a day in Q4 2026."""
+
     @classmethod
     def setUpClass(cls):
-        cls.engine = TaxEngine(collect_in=["WA"])
+        cls.wa = WashingtonResolver.from_files(today=lambda: Q4_2026)
+        cls.engine = TaxEngine(collect_in=["WA"], resolvers={"WA": cls.wa})
         with open(VALIDATION / "wa_dor_rates_2026q4.csv", newline="") as f:
             cls.rows = list(csv.DictReader(f))
 
@@ -66,12 +69,13 @@ class DorRateTest(unittest.TestCase):
         self.assertGreaterEqual(len(self.rows), 30)
         for row in self.rows:
             with self.subTest(city=row["city"]):
-                rate = self.engine.find_rate(row["zip"], "WA").combined
+                rate = self.wa.names[row["location_code"].zfill(4)].rate
                 self.assertEqual(rate, Decimal(row["dor_rate"]))
 
     def test_engine_matches_schedules_end_to_end(self):
-        # Olympia is 10.0% and Vancouver is 8.9% in DOR's Q4 2026 table.
-        for zip_code, schedule in (("98501", SCHEDULE_10_0), ("98660", SCHEDULE_8_9)):
+        # Two ZIPs wholly inside one DOR location: 98504 is Olympia (10.0%),
+        # 98013 is King County unincorporated (8.9%), in DOR's Q4 2026 files.
+        for zip_code, schedule in (("98504", SCHEDULE_10_0), ("98013", SCHEDULE_8_9)):
             for low, high, tax in schedule:
                 for price in prices(low, high):
                     result = self.engine.calculate(zip_code, price, "WA")
