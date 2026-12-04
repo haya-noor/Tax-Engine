@@ -109,3 +109,8 @@ give those products `tax_category` metadata.
 4. Add `stripe` and `state_law` rows for what that state treats specially.
 5. Cite the official source in every row. Each state's rules should be checked
    by a tax adviser before going live.
+6. Give the folder an `__init__.py` with `STATE`, `NAME` and `TAXABILITY_FILE`
+   (see `taxengine/states/washington/__init__.py`), and add it to `STATES` in
+   `taxengine/states/__init__.py`. `tests/test_states.py` checks every state's
+   file has `general`, `nontaxable`, `delivery_charges` and a rule for every
+   mapped Stripe tax code.

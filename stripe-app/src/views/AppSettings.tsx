@@ -12,6 +12,7 @@ import {fetchStripeSignature} from '@stripe/ui-extension-sdk/utils';
 
 const BACKEND = 'https://tax-engine-titu.vercel.app/settings';
 
+// Older servers don't send state_names; newer ones name every state they support.
 const STATE_NAMES: Record<string, string> = {
   WA: 'Washington',
 };
@@ -26,6 +27,7 @@ type Problem = {invoice: string; number: string; status: string; customer: strin
 type Settings = {
   collect_in: string[];
   supported_states: string[];
+  state_names?: Record<string, string>;
   plan?: Plan;
   problems?: Problem[];
   problems_error?: string;
@@ -86,6 +88,7 @@ async function post(path: string, body: object, signature: string): Promise<Sett
 const AppSettings = ({userContext, environment}: ExtensionContextValue) => {
   const [supported, setSupported] = useState<string[]>([]);
   const [collectIn, setCollectIn] = useState<string[]>([]);
+  const [names, setNames] = useState<Record<string, string>>(STATE_NAMES);
   const [loaded, setLoaded] = useState(false);
   const [status, setStatus] = useState('');
   const [problem, setProblem] = useState('');
@@ -103,6 +106,7 @@ const AppSettings = ({userContext, environment}: ExtensionContextValue) => {
         const settings = await post('get', {...payload, ...ids}, await fetchStripeSignature(payload));
         setSupported(settings.supported_states);
         setCollectIn(settings.collect_in);
+        setNames({...STATE_NAMES, ...(settings.state_names || {})});
         setInvoiceProblems(settings.problems || []);
         setProblemsError(settings.problems_error || '');
         setPlan(settings.plan);
@@ -144,7 +148,7 @@ const AppSettings = ({userContext, environment}: ExtensionContextValue) => {
             <Checkbox
               key={state}
               name={state}
-              label={`Collect sales tax in ${STATE_NAMES[state] || state}`}
+              label={`Collect sales tax in ${names[state] || state}`}
               checked={collectIn.includes(state)}
               onChange={(e) => toggle(state, e.target.checked)}
             />

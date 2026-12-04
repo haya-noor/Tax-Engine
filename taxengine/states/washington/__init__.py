@@ -6,6 +6,7 @@ from pathlib import Path
 from .address_rates import WashingtonResolver
 
 STATE = "WA"
+NAME = "Washington"
 TAXABILITY_FILE = Path(__file__).resolve().parent / "taxability.csv"
 
 

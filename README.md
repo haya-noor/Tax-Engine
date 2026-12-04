@@ -227,5 +227,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
     data/                     optional ZIP-code rate tables for other states (see data/README.md)
     tests/                    shared tests; tests/washington/ for WA; samples in fixtures/
 
-To add a state: copy the shape of `taxengine/states/washington/` (at least a
-`taxability.csv`), and add it to `STATES` in `taxengine/states/__init__.py`.
+To add a state: copy the shape of `taxengine/states/washington/` (an `__init__.py`
+with `STATE`, `NAME` and `TAXABILITY_FILE`, and a `taxability.csv`), and add it to
+`STATES` in `taxengine/states/__init__.py`. `tests/test_states.py` then checks it like
+every other state, and the app's settings page lists it with no other change.

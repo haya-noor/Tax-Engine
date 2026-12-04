@@ -1,12 +1,14 @@
 """The app's settings screen in the Stripe Dashboard talks to these two endpoints.
 
-    POST /settings/get    {livemode} -> {"collect_in": ["WA"], "supported_states": ["WA"], "plan": {...},
+    POST /settings/get    {livemode} -> {"collect_in": ["WA"], "supported_states": ["WA"],
+                                         "state_names": {"WA": "Washington"}, "plan": {...},
                                          "problems": [...]}
     POST /settings/save   {"collect_in": ["WA"]} -> the saved settings
 
 problems lists the business's recent invoices that Tax Engine couldn't tax, with
 the reason (the tax_engine_problem metadata, see adapters/stripe_invoice_tax.py),
-so the business can fix them. livemode is optional (older app versions don't
+so the business can fix them. state_names gives each supported state's name, so the
+screen needs no change when a state is added. livemode is optional (older app versions don't
 send it) and says which mode's invoices to read. plan is the free trial's state
 (backend/trial.py plan_status): days left, or that it has ended.
 
@@ -25,7 +27,7 @@ import stripe
 
 from adapters.stripe_invoice_tax import PROBLEM_KEY, plain
 from backend.trial import plan_status
-from taxengine import taxability_files
+from taxengine import state_names, taxability_files
 
 SETTINGS_PATHS = ("/settings/get", "/settings/save")
 
@@ -86,7 +88,9 @@ def handle_settings(path, raw_body, signature, store, app_secret, client_for=Non
         if not isinstance(states, list) or any(s not in supported_states() for s in states):
             return 400, {"error": f"collect_in must be a list of: {', '.join(supported_states())}"}
         account = store.set_collect_in(account_id, sorted(set(states)))
+    names = state_names()
     reply = {"collect_in": list(account.collect_in), "supported_states": supported_states(),
+             "state_names": {s: names.get(s, s) for s in supported_states()},
              "plan": plan_status(account, trial_cutoff)}
     if path == "/settings/get" and client_for:
         client = client_for(account_id, bool(body.get("livemode")))
