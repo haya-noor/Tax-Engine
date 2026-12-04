@@ -10,8 +10,8 @@ sales tax for each line, broken down by state, county, city and special district
 - Taxes a whole cart: line items, quantities, discounts and shipping.
 - Applies each state's product rules by category (e.g. in Washington food
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
-  (SST) definitions, so they mean the same in every state. Washington is the
-  first state with rules.
+  (SST) definitions, so they mean the same in every state. Washington and Ohio
+  have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -147,7 +147,12 @@ Check the figures before filing.
 
 Washington rates come only from the Department of Revenue's quarterly files in
 `taxengine/states/washington/dor-files/`, kept up to date by a monthly GitHub
-Action (see the next section). There is no other rate table in the repo. For
+Action (see the next section). Ohio rates come only from the rate and boundary
+files Ohio publishes through the Streamlined Sales Tax (SST) site each quarter,
+in `taxengine/states/ohio/sst-files/`, also updated by a monthly Action; see
+[taxengine/states/ohio/README.md](taxengine/states/ohio/README.md). The SST
+reader is shared, so other SST member states can use the same code. There is
+no other rate table in the repo. For
 other states, put ZIP-code rate tables (one `TAXRATES_ZIP5_<STATE>*.csv` per
 state) in `data/zip5/`, or point `TAXENGINE_RATES_DIR` / `--rates-dir` at
 another folder. See `data/README.md`.
@@ -206,6 +211,8 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
     taxengine/                the engine (no platform code)
       shared/                   what every state uses
         tax_calculator.py         rate lookup by ZIP and the tax calculation
+        sst_files.py              rates by address from Streamlined Sales Tax rate and boundary files
+        sst_update.py             downloads an SST state's files each quarter
         cart_tax.py               tax for a whole cart: lines, discounts, shipping
         product_taxability.py     reads each state's product rules
       states/                   one folder per state; __init__.py lists them
@@ -213,6 +220,9 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
           address_rates.py          rates by street address, from the Department of Revenue
           taxability.csv            which product categories are taxed in WA
           dor-files/                DOR's quarterly rates file
+        ohio/                     OH only (see its README.md)
+          taxability.csv            which product categories are taxed in OH
+          sst-files/                the quarter's rates and tax areas, from Ohio's SST files
     adapters/                 connections to other systems
       stripe_invoice_tax.py     puts the engine's tax on Stripe invoices
       stripe_monthly_report.py  totals the taxed Stripe invoices for a month
@@ -225,7 +235,9 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
     supabase/migrations/      the database tables, as SQL to run in Supabase
     docs/                     hosting, Supabase, the Stripe App, product categories
     data/                     optional ZIP-code rate tables for other states (see data/README.md)
-    tests/                    shared tests; tests/washington/ for WA; samples in fixtures/
+    tests/                    shared tests; tests/washington/ and tests/ohio/ per state; samples in fixtures/
 
-To add a state: copy the shape of `taxengine/states/washington/` (at least a
-`taxability.csv`), and add it to `STATES` in `taxengine/states/__init__.py`.
+To add a state: copy the shape of `taxengine/states/washington/` (an `__init__.py`
+with `STATE`, `NAME` and `TAXABILITY_FILE`, and a `taxability.csv`), and add it to
+`STATES` in `taxengine/states/__init__.py`. `tests/test_states.py` then checks it like
+every other state, and the app's settings page lists it with no other change.

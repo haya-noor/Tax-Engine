@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category),https://codes.ohio.gov/ohio-revised-code/section-5739.02
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes; Ohio has no year-round clothing exemption,https://codes.ohio.gov/ohio-revised-code/section-5739.02
+food_and_food_ingredients,sst,40030,no,Food for human consumption off the premises where sold (R.C. 5739.02(B)(2)),https://codes.ohio.gov/ohio-revised-code/section-5739.02
+candy,sst,40010,no,Candy and gum; Ohio's food definition does not exclude candy (R.C. 5739.01(CCC)),https://codes.ohio.gov/ohio-revised-code/section-5739.01
+soft_drinks,sst,40050,yes,Sweetened non-alcoholic drinks; not drinks with milk or over 50% juice (excluded from food by R.C. 5739.01(CCC)),https://codes.ohio.gov/ohio-revised-code/section-5739.01
+bottled_water,sst,40060,no,Unsweetened bottled water is food for home consumption (R.C. 5739.01(CCC) and 5739.02(B)(2)),https://codes.ohio.gov/ohio-revised-code/section-5739.01
+dietary_supplements,sst,40020,yes,Vitamins and supplements (excluded from food by R.C. 5739.01(CCC)),https://codes.ohio.gov/ohio-revised-code/section-5739.01
+prepared_food,sst,41000,no,"Food sold for eating off the seller's premises, including heated or mixed food (R.C. 5739.02(B)(2)); food eaten on the premises is taxed",https://codes.ohio.gov/ohio-revised-code/section-5739.02
+prescription_drugs,sst,51020,no,Drugs for a human being dispensed only under a prescription (R.C. 5739.02(B)(18)),https://codes.ohio.gov/ohio-revised-code/section-5739.02
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription; only prescription drugs are exempt,https://codes.ohio.gov/ohio-revised-code/section-5739.02
+digital_audio_visual_works,sst,31040,yes,"Movies, shows and other video, downloaded or streamed (specified digital products, R.C. 5739.01(OOO))",https://codes.ohio.gov/ohio-revised-code/section-5739.01
+digital_audio_works,sst,31070,yes,"Songs, audiobooks and other audio, downloaded or streamed (specified digital products, R.C. 5739.01(OOO))",https://codes.ohio.gov/ohio-revised-code/section-5739.01
+digital_books,sst,31100,yes,"E-books (specified digital products, R.C. 5739.01(OOO))",https://codes.ohio.gov/ohio-revised-code/section-5739.01
+prewritten_software,sst,30040,yes,Prewritten (off-the-shelf) software on a physical medium,https://codes.ohio.gov/ohio-revised-code/section-5739.01
+prewritten_software_electronic,sst,30050,yes,Prewritten software delivered electronically (downloaded),https://codes.ohio.gov/ohio-revised-code/section-5739.01
+software_as_a_service,stripe,txcd_10103001,yes,"Software used online (SaaS) with no business or personal tag: taxed as for business use, so tax is never under-collected; tag personal-use products software_as_a_service_personal",https://codes.ohio.gov/ohio-administrative-code/rule-5703-9-46
+software_as_a_service_business,stripe,txcd_10103001,yes,"SaaS for use in business: taxed as automatic data processing or electronic information services (R.C. 5739.01(B)(3)(e), Ohio Adm. Code 5703-9-46)",https://codes.ohio.gov/ohio-administrative-code/rule-5703-9-46
+software_as_a_service_personal,stripe,txcd_10103000,no,SaaS for personal use: Ohio taxes these services only when used in business (R.C. 5739.01(B)(3)(e)),https://codes.ohio.gov/ohio-revised-code/section-5739.01
+digital_newspapers,stripe,txcd_10304000,no,"Electronic newspapers: not a specified digital product, and electronic publishing is not an electronic information service (R.C. 5739.01(Y)(1)(c))",https://codes.ohio.gov/ohio-revised-code/section-5739.01
+printed_newspapers,state_law,R.C. 5739.02(B)(4),no,Sales of newspapers (R.C. 5739.02(B)(4)),https://codes.ohio.gov/ohio-revised-code/section-5739.02
+delivery_charges,sst,11010,proportional,"Delivery charges are part of the price (R.C. 5739.01(H)(1)(a)(iv)), so they are taxed in the same share as the goods delivered (by price)",https://codes.ohio.gov/ohio-revised-code/section-5739.01

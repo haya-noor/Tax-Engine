@@ -6,8 +6,8 @@
 
 It adds up the invoices finalized in that month that this engine taxed, less the
 credit notes issued in it: gross and taxable sales, state tax and local tax, per
-Washington location code. These
-are the figures for the state's excise tax return. Check them before filing.
+state and location code (for Washington, the DOR location code). These are the
+figures for each state's sales tax return. Check them before filing.
 """
 
 import argparse

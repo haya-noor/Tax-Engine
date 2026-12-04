@@ -263,6 +263,7 @@ class SettingsApiTest(unittest.TestCase):
         ids = {"user_id": "usr_1", "account_id": "acct_1"}
         status, data = self.call("/settings/get", ids)
         self.assertEqual((status, data["collect_in"], data["supported_states"]), (200, ["WA"], ["WA"]))
+        self.assertEqual(data["state_names"], {"WA": "Washington"})
         self.assertEqual((data["plan"]["status"], data["plan"]["days_left"]), ("trial", 90))
         status, data = self.call("/settings/save", {"collect_in": [], **ids}, ("collect_in",))
         self.assertEqual((status, data["collect_in"]), (200, []))
