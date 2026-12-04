@@ -261,7 +261,9 @@ class SettingsApiTest(unittest.TestCase):
 
     def test_get_and_save(self):
         ids = {"user_id": "usr_1", "account_id": "acct_1"}
-        self.assertEqual(self.call("/settings/get", ids), (200, {"collect_in": ["WA"], "supported_states": ["WA"]}))
+        status, data = self.call("/settings/get", ids)
+        self.assertEqual((status, data["collect_in"], data["supported_states"]), (200, ["WA"], ["WA"]))
+        self.assertEqual((data["plan"]["status"], data["plan"]["days_left"]), ("trial", 90))
         status, data = self.call("/settings/save", {"collect_in": [], **ids}, ("collect_in",))
         self.assertEqual((status, data["collect_in"]), (200, []))
         self.assertEqual(self.store.get("acct_1").collect_in, ())

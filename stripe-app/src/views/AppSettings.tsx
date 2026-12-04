@@ -1,5 +1,6 @@
 // The app's settings page in the Stripe Dashboard: which states to collect sales tax in,
-// and recent invoices Tax Engine couldn't tax (with the reason, so the business can fix them).
+// recent invoices Tax Engine couldn't tax (with the reason, so the business can fix them),
+// and how much of the free trial is left (backend/trial.py).
 // It reads and saves the setting on the Tax Engine server (backend/settings_api.py).
 // Every request is signed with fetchStripeSignature(), so the server knows it really
 // comes from this Stripe account.
@@ -15,12 +16,58 @@ const STATE_NAMES: Record<string, string> = {
   WA: 'Washington',
 };
 
+type Plan = {
+  status: 'trial' | 'trial_ended' | 'paid' | 'free';
+  taxing: boolean;
+  trial_ends?: string; // YYYY-MM-DD
+  days_left?: number;
+};
 type Problem = {invoice: string; number: string; status: string; customer: string; problem: string};
 type Settings = {
   collect_in: string[];
   supported_states: string[];
+  plan?: Plan;
   problems?: Problem[];
   problems_error?: string;
+};
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+  'September', 'October', 'November', 'December'];
+
+// "2027-03-03" -> "March 3, 2027" (no Date object, so the viewer's time zone can't shift the day)
+const longDate = (iso: string) => {
+  const [year, month, day] = iso.split('-').map(Number);
+  return `${MONTHS[month - 1]} ${day}, ${year}`;
+};
+
+const PlanBanner = ({plan}: {plan?: Plan}) => {
+  if (!plan || plan.status === 'paid' || plan.status === 'free') {
+    return null;
+  }
+  const ends = plan.trial_ends ? longDate(plan.trial_ends) : '';
+  if (plan.status === 'trial') {
+    const left = plan.days_left === undefined ? '' : `: ${plan.days_left} day${plan.days_left === 1 ? '' : 's'} left`;
+    return (
+      <Banner
+        type="default"
+        title={`Free trial${left}`}
+        description={`Tax Engine is free${ends ? ` until ${ends}` : ' for your first 3 months'}. We'll tell you about paid plans before your trial ends.`}
+      />
+    );
+  }
+  return plan.taxing ? (
+    <Banner
+      type="caution"
+      title="Your free trial has ended"
+      description={`Your trial ended${ends ? ` on ${ends}` : ''}. Tax Engine still adds tax to your invoices for now; paid plans are coming soon.`}
+    />
+  ) : (
+    <Banner
+      type="critical"
+      title="Your free trial has ended"
+      description={`Your trial ended${ends ? ` on ${ends}` : ''}. Tax Engine no longer adds sales tax to your invoices.`}
+    />
+  );
 };
 
 async function post(path: string, body: object, signature: string): Promise<Settings> {
@@ -44,6 +91,7 @@ const AppSettings = ({userContext, environment}: ExtensionContextValue) => {
   const [problem, setProblem] = useState('');
   const [invoiceProblems, setInvoiceProblems] = useState<Problem[]>([]);
   const [problemsError, setProblemsError] = useState('');
+  const [plan, setPlan] = useState<Plan | undefined>();
 
   const ids = {user_id: userContext?.id, account_id: userContext?.account.id};
 
@@ -57,6 +105,7 @@ const AppSettings = ({userContext, environment}: ExtensionContextValue) => {
         setCollectIn(settings.collect_in);
         setInvoiceProblems(settings.problems || []);
         setProblemsError(settings.problems_error || '');
+        setPlan(settings.plan);
         setLoaded(true);
       } catch (e) {
         setProblem(`Could not load the settings: ${(e as Error).message}`);
@@ -89,6 +138,7 @@ const AppSettings = ({userContext, environment}: ExtensionContextValue) => {
           collect sales tax. Invoices for other states get no tax.
         </Box>
         {problem && <Banner type="critical" title="Something went wrong" description={problem} />}
+        {loaded && <PlanBanner plan={plan} />}
         {loaded &&
           supported.map((state) => (
             <Checkbox
