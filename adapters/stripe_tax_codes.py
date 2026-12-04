@@ -23,10 +23,11 @@ STRIPE_TAX_CODES = {
     "txcd_10402100": "digital_audio_visual_works",      # Digital Audio Visual Works
     "txcd_10202000": "prewritten_software_electronic",  # Downloadable Software - personal use
     "txcd_10202003": "prewritten_software_electronic",  # Downloadable Software - business use
-    "txcd_10103000": "software_as_a_service",           # SaaS - personal use
-    "txcd_10103001": "software_as_a_service",           # SaaS - business use
-    "txcd_10103100": "software_as_a_service",           # SaaS - electronic download - personal use
-    "txcd_10103101": "software_as_a_service",           # SaaS - electronic download - business use
+    # SaaS: some states (e.g. Ohio) tax it only for business use, so the use is kept.
+    "txcd_10103000": "software_as_a_service_personal",  # SaaS - personal use
+    "txcd_10103001": "software_as_a_service_business",  # SaaS - business use
+    "txcd_10103100": "software_as_a_service_personal",  # SaaS - electronic download - personal use
+    "txcd_10103101": "software_as_a_service_business",  # SaaS - electronic download - business use
     **{code: "digital_newspapers" for code in (         # Digital Newspapers, every variant
         "txcd_10304000", "txcd_10304001", "txcd_10304002", "txcd_10304003",
         "txcd_10304100", "txcd_10304101", "txcd_10304102")},

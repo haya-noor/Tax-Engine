@@ -55,6 +55,11 @@ class RateRow:
     source: str = "zip5"
     # The rate files used, e.g. "dor-20261001"; empty means the engine's ZIP5 tables.
     version: str = ""
+    # True when state/county/city/special are a real breakdown (ZIP5 tables, SST
+    # boundary files). False: the source gives one local rate (state + "local" layers).
+    layered: bool = False
+    # Optional (layer, jurisdiction name) pairs, e.g. (("county", "Franklin County"),).
+    jurisdictions: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -71,6 +76,7 @@ class LayerTax:
     layer: str      # "state", "county", "city", "special", or "local" (county + city + district together)
     rate: Decimal
     tax: Decimal
+    jurisdiction: str = ""      # the body that levies it, e.g. "Franklin County", when the source names it
 
 
 @dataclass(frozen=True)
@@ -99,7 +105,7 @@ class TaxResult:
         if diff:
             i = max(range(len(layers)), key=lambda i: layers[i].rate)
             big = layers[i]
-            layers[i] = LayerTax(big.layer, big.rate, big.tax + diff)
+            layers[i] = LayerTax(big.layer, big.rate, big.tax + diff, big.jurisdiction)
         return layers
 
     def __str__(self):
@@ -229,12 +235,12 @@ class TaxEngine:
         if state and not self.collects_in(state):
             return untaxed(normalize_zip(zip_code), state.upper(), amount, self.rate_version)
         row = self.rate_for(zip_code, state, address)
-        if row.source == "zip5":
+        if row.source == "zip5" or row.layered:
+            names = dict(row.jurisdictions)
             layers = [
-                LayerTax("state", row.state_rate, money(amount * row.state_rate)),
-                LayerTax("county", row.county_rate, money(amount * row.county_rate)),
-                LayerTax("city", row.city_rate, money(amount * row.city_rate)),
-                LayerTax("special", row.special_rate, money(amount * row.special_rate)),
+                LayerTax(layer, rate, money(amount * rate), names.get(layer, ""))
+                for layer, rate in (("state", row.state_rate), ("county", row.county_rate),
+                                    ("city", row.city_rate), ("special", row.special_rate))
             ]
         else:
             local = row.combined - row.state_rate

@@ -17,7 +17,7 @@ from .shared.tax_calculator import (
 )
 from .shared.cart_tax import CartLine, CartResult, calculate_cart
 from .shared.product_taxability import UnknownCategoryError, canonical_category, load_taxability
-from .states import address_resolvers, state_names, taxability_files
+from .states import address_resolvers, ready_states, state_names, taxability_files
 from .states.washington import WashingtonResolver
 
 __all__ = [
@@ -38,6 +38,7 @@ __all__ = [
     "load_taxability",
     "money",
     "normalize_zip",
+    "ready_states",
     "state_names",
     "taxability_files",
 ]

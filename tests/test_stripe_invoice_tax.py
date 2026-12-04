@@ -168,7 +168,7 @@ class StripeCategoriesTest(unittest.TestCase):
 
     def test_codes_sst_does_not_define(self):
         fake = FakeStripe(self.seattle_invoice(), [])
-        for code, category in [("txcd_00000000", "nontaxable"), ("txcd_10103001", "software_as_a_service"),
+        for code, category in [("txcd_00000000", "nontaxable"), ("txcd_10103001", "software_as_a_service_business"),
                                ("txcd_10304100", "digital_newspapers")]:
             fake.product_data["prod_1"] = {"tax_code": code}
             self.assertEqual(line_category(fake, self.product_line("prod_1")), category)

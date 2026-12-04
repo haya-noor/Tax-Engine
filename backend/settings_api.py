@@ -27,14 +27,14 @@ import stripe
 
 from adapters.stripe_invoice_tax import PROBLEM_KEY, plain
 from backend.trial import plan_status
-from taxengine import state_names, taxability_files
+from taxengine import ready_states, state_names
 
 SETTINGS_PATHS = ("/settings/get", "/settings/save")
 
 
 def supported_states():
-    """States the engine has product rules for (taxengine/states/)."""
-    return sorted(taxability_files())
+    """States the engine has product rules and rates for (taxengine/states/)."""
+    return ready_states()
 
 
 def signed_payload(fields, body):

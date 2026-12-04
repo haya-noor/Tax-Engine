@@ -10,11 +10,11 @@ app's settings page) and TAXABILITY_FILE. The folder holds:
 To add a state, make its folder like washington/ and add it to STATES below.
 """
 
-from . import washington
+from . import ohio, washington
 
 # State code -> its package. Each package has STATE, NAME, TAXABILITY_FILE and
 # optionally address_resolver(use_web_lookup).
-STATES = {washington.STATE: washington}
+STATES = {washington.STATE: washington, ohio.STATE: ohio}
 
 
 def taxability_files():
@@ -31,3 +31,10 @@ def address_resolvers(use_web_lookup=False):
 def state_names():
     """{state: its name}, e.g. {"WA": "Washington"}, for every state folder."""
     return {code: s.NAME for code, s in STATES.items()}
+
+
+def ready_states():
+    """States the engine can tax today: a rule file, and its rate files when it needs its own
+    (rates_ready() in the state's package). The app offers only these."""
+    return sorted(code for code, s in STATES.items()
+                  if s.TAXABILITY_FILE.exists() and getattr(s, "rates_ready", lambda: True)())
