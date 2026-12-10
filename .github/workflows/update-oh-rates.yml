@@ -1,0 +1,65 @@
+# Keeps Ohio's sales tax rates current.
+#
+# Once a month this downloads Ohio's rate and boundary files from the Streamlined
+# Sales Tax site (posted each quarter, usually a few weeks before it starts),
+# makes the small files the engine reads, and, if anything changed, opens a pull
+# request listing the rate changes. Merge it and Vercel deploys the new rates;
+# the engine switches to next quarter's files on the day they take effect.
+#
+# Run it by hand any time: Actions -> Update OH rates -> Run workflow.
+# The repository must allow Actions to open pull requests (see update-wa-rates.yml).
+
+name: Update OH rates
+
+on:
+  schedule:
+    - cron: "0 14 5 * *"     # the 5th of every month, 14:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Download the SST files
+        run: |
+          set -o pipefail
+          python -m taxengine.shared.sst_update OH | tee "$RUNNER_TEMP/summary.txt"
+
+      - name: Run the tests
+        run: python -m unittest discover -s tests -t .
+
+      - name: Write the pull request text
+        run: |
+          {
+            echo "New Ohio sales tax rate and boundary files from the Streamlined Sales Tax site:"
+            echo "https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files"
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/summary.txt"
+            echo '```'
+            echo
+            echo "Each quarter's files apply from the day that quarter starts, so this is safe to merge early."
+          } > "$RUNNER_TEMP/body.md"
+
+      - name: Open a pull request if anything changed
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automated/update-oh-rates
+          commit-message: Update Ohio rate files from SST
+          title: Update Ohio sales tax rates (SST)
+          body-path: ${{ runner.temp }}/body.md
+          add-paths: taxengine/states/ohio/sst-files/
+          delete-branch: true

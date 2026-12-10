@@ -1,10 +1,11 @@
 """Monthly sales tax report from Stripe invoices.
 
 Every invoice the engine taxes carries a small record in its metadata (see
-record_for() in stripe_invoice_tax.py): the state, the DOR location code, the gross
-and taxable amounts, and the state and local tax. This module adds those up for
-one month, per location, which is what Washington's excise tax return asks for:
-the state part on the total, and the local part per location code.
+record_for() in stripe_invoice_tax.py): the state, the state's location code (for
+Washington the DOR location code), the gross and taxable amounts, and the state and
+local tax. This module adds those up for one month, per state and location, which
+is what a state return asks for (Washington's excise tax return: the state part on
+the total, and the local part per location code).
 
 An invoice counts in the month it was finalized (sent or charged), which is when
 the sale is reported. Drafts and voided invoices are left out.
@@ -28,7 +29,7 @@ REPORTED = {"open", "paid", "uncollectible"}     # finalized; "void" and "draft"
 @dataclass
 class LocationTotal:
     state: str
-    location: str           # DOR location code, or "" when the rate came from the ZIP table
+    location: str           # the state's location code (WA: DOR's), or "" when the rate came from the ZIP table
     jurisdiction: str
     invoices: int = 0
     gross_cents: int = 0

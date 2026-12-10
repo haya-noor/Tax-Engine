@@ -88,7 +88,8 @@ def tax_amounts_for(result):
                 "percentage": float(layer.rate * 100),
                 "inclusive": False,
                 "tax_type": "sales_tax",
-                "jurisdiction": result.state if layer.layer == "state" else jurisdiction_name(result),
+                "jurisdiction": (result.state if layer.layer == "state"
+                                 else layer.jurisdiction or jurisdiction_name(result)),
                 "jurisdiction_level": STRIPE_LEVEL[layer.layer],
                 "country": "US",
                 "state": result.state,
@@ -175,8 +176,9 @@ def add_tax_to_invoice(client, engine, invoice_id, memo=None):
 
 
 def location_code(region):
-    """'BELLEVUE RTA (1704)' -> '1704'; '' when the rate came from the ZIP table."""
-    found = re.search(r"\((\d{4})\)\s*$", region or "")
+    """'BELLEVUE RTA (1704)' -> '1704', 'Franklin County (049)' -> '049'; '' when the
+    rate came from the ZIP table."""
+    found = re.search(r"\((\d{3,5})\)\s*$", region or "")
     return found.group(1) if found else ""
 
 
