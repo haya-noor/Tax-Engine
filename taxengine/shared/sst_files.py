@@ -114,6 +114,16 @@ class Jurisdictions:
     place: str = ""
     specials: tuple = ()        # ((type, code), ...)
 
+    def taxing(self, rates):
+        """Only the parts that levy a rate in this rate file (e.g. Ohio's cities levy no
+        sales tax), so places that differ only in non-taxing ways count as one tax area."""
+        types = {t for t, _ in rates}
+        specials = tuple(sp for sp in self.specials
+                         if any(code == sp[1] and (not sp[0] or t == sp[0]) for t, code in rates))
+        return Jurisdictions(self.state_applies, self.county,
+                             self.place if (CITY_TYPE, self.place) in rates else "",
+                             specials) if types else self
+
     def key(self):
         """A compact text form for the derived files: 'Y|049||63:25000'."""
         specials = ";".join(f"{t}:{c}" for t, c in self.specials)
@@ -169,6 +179,8 @@ def parse_boundary_row(row, state_fips):
         place=_field(row, 26),
         specials=tuple(specials),
     )
+    # Fields 18-21 on ZIP+4 and ZIP rows: ZIP low, extension low, ZIP high, extension high
+    # (the order in Ohio's files; its instructions page lists them as 18, 20, 19, 21).
     zip_low = _field(row, 16) if kind == "A" else _field(row, 18)
     return BoundaryRecord(
         kind=kind, begin=_date8(_field(row, 2)), end=_date8(_field(row, 3)),
@@ -176,8 +188,8 @@ def parse_boundary_row(row, state_fips):
         pre_dir=_field(row, 7).upper(), street=_field(row, 8).upper(), suffix=_field(row, 9).upper(),
         post_dir=_field(row, 10).upper(), city=_field(row, 15).upper(),
         zip_code=zip_low.zfill(5) if zip_low else "",
-        zip_high=(_field(row, 19) or zip_low).zfill(5) if kind != "A" and zip_low else "",
-        plus4_low=_field(row, 20) if kind == "4" else _field(row, 17),
+        zip_high=(_field(row, 20) or zip_low).zfill(5) if kind != "A" and zip_low else "",
+        plus4_low=_field(row, 19) if kind == "4" else _field(row, 17),
         plus4_high=_field(row, 21) if kind == "4" else _field(row, 17),
         juris=juris,
     )
@@ -330,14 +342,26 @@ class SstResolver:
     """
 
     def __init__(self, state, state_fips, folder, county_names=None, special_names=None,
-                 interstate=True, today=date.today):
+                 special_label="District", interstate=True, today=date.today):
         self.state = state
         self.state_fips = state_fips
-        self.quarters = load_quarters(folder)
+        self.folder = Path(folder)
+        self._quarters = None
         self.county_names = county_names or {}
         self.special_names = special_names or {}
+        self.special_label = special_label
         self.interstate = interstate
         self.today = today
+
+    @property
+    def quarters(self):
+        """The files, read on first use so a server that never taxes this state doesn't load them."""
+        if self._quarters is None:
+            self._quarters = load_quarters(self.folder)
+        return self._quarters
+
+    def has_files(self):
+        return any(self.folder.glob("Zip5_*.csv"))
 
     def files(self):
         """The quarter in effect today (the earliest one before any is in effect)."""
@@ -350,8 +374,7 @@ class SstResolver:
     @property
     def strict(self):
         """True once this state's files are present: its rates then come only from them."""
-        files = self.files()
-        return bool(files and files.zip5)
+        return self.has_files()
 
     def find(self, address):
         """(Jurisdictions, source) for an address, or (None, '')."""
@@ -402,7 +425,7 @@ class SstResolver:
         for jtype, code in juris.specials:
             rate = self._special_rate(files.rates, jtype, code, day)
             if rate:
-                out.append(("special", rate, self.special_names.get(code, f"District {code}")))
+                out.append(("special", rate, self.special_names.get(code, f"{self.special_label} {code}")))
         return out
 
     def _special_rate(self, rates, jtype, code, day):

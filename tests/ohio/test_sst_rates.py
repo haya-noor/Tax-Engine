@@ -25,24 +25,26 @@ class SstFilesTest(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.folder = Path(cls.tmp.name)
         cls.stats = build_quarter(RATES, BOUNDARY, "39", cls.folder, "2026Q4", (RATES.name, BOUNDARY.name))
+        cls.ohio_resolver = ohio.address_resolver()
 
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
     def resolver(self, day=date(2026, 12, 4)):
-        return SstResolver("OH", "39", self.folder, county_names=ohio.COUNTY_NAMES, today=lambda: day)
+        return SstResolver("OH", "39", self.folder, county_names=ohio.COUNTY_NAMES,
+                           special_label="Transit authority", today=lambda: day)
 
     def engine(self, day=date(2026, 12, 4)):
         return TaxEngine(collect_in={"OH"}, resolvers={"OH": self.resolver(day)})
 
     def test_build_keeps_only_zips_that_cross_a_line_in_detail(self):
         self.assertEqual(self.stats["zips"], 3)             # 43002, 43017, 44113; WA row ignored
-        self.assertEqual(self.stats["split_zips"], 1)       # 43017 only
+        self.assertEqual(self.stats["split_zips"], 1)       # 43017 only; a city with no tax of its own is no line
         self.assertEqual(self.stats["zip4_rows"], 2)
         self.assertEqual(self.stats["address_rows"], 3)
         zip5 = (self.folder / "Zip5_2026Q4.csv").read_text().splitlines()
-        self.assertIn("43017,Y|049||:25000,0.7000,20261001,99991231", zip5)
+        self.assertIn("43017,Y|049||63:25000,0.7000,20261001,99991231", zip5)
         self.assertEqual((self.folder / "Source_2026Q4.txt").read_text().split(), [RATES.name, BOUNDARY.name])
 
     def test_zip_only_uses_the_area_covering_most_of_it(self):
@@ -54,7 +56,7 @@ class SstFilesTest(unittest.TestCase):
         self.assertEqual([(l.layer, l.rate, l.tax, l.jurisdiction) for l in result.layers if l.rate], [
             ("state", D("0.05750"), D("5.75"), ""),
             ("county", D("0.01250"), D("1.25"), "Franklin County"),
-            ("special", D("0.00500"), D("0.50"), "District 25000"),
+            ("special", D("0.00500"), D("0.50"), "Transit authority 25000"),
         ])
 
     def test_street_address_finds_the_other_county(self):
@@ -86,7 +88,7 @@ class SstFilesTest(unittest.TestCase):
         amounts = tax_amounts_for(self.engine().calculate("43002", "19.99", "OH"))
         self.assertEqual([(a["tax_rate_data"]["jurisdiction"], a["tax_rate_data"]["jurisdiction_level"], a["amount"])
                           for a in amounts],
-                         [("OH", "state", 115), ("Franklin County", "county", 25), ("District 25000", "district", 10)])
+                         [("OH", "state", 115), ("Franklin County", "county", 25), ("Transit authority 25000", "district", 10)])
         self.assertEqual(sum(a["amount"] for a in amounts), 150)      # 19.99 x 7.5% = 1.50
         self.assertEqual(location_code("Franklin County (049)"), "049")
 
@@ -141,6 +143,32 @@ class UpdateTest(unittest.TestCase):
                                                      ".01500,.01500,.01500,.01500,20191001,99991231\n39,00,041", 1))
             self.assertEqual(rate_changes(RATES, new, "39", ohio.COUNTY_NAMES),
                              ["Franklin County: 0.01250 -> 0.01500"])
+
+
+class OhioOfficialFilesTest(unittest.TestCase):
+    """The files in taxengine/states/ohio/sst-files/, built from Ohio's posted SST files.
+    Expected rates are Ohio's published combined rates for these counties in Q4 2026
+    (state 5.75% + county 1.25% + transit authority)."""
+
+    def setUp(self):
+        if not ohio.rates_ready():
+            self.skipTest("no Ohio files in sst-files/")
+        self.engine = TaxEngine(collect_in={"OH"}, resolvers={"OH": ohio.address_resolver()})
+
+    def test_big_cities(self):
+        for zip_code, county, rate in [("43215", "Franklin County (049)", "0.08000"),      # Columbus
+                                       ("44113", "Cuyahoga County (035)", "0.08000"),      # Cleveland
+                                       ("45202", "Hamilton County (061)", "0.07800")]:     # Cincinnati
+            with self.subTest(zip_code):
+                result = self.engine.calculate(zip_code, "100", "OH")
+                self.assertEqual((result.region, result.combined_rate), (county, D(rate)))
+                self.assertEqual(result.layers[0].rate, D("0.05750"))
+
+    def test_every_zip_has_a_rate(self):
+        files = ohio.address_resolver().files()
+        for zip_code in files.zip5:
+            result = self.engine.calculate(zip_code, "100", "OH")
+            self.assertTrue(D("0.0575") <= result.combined_rate <= D("0.0825"), (zip_code, result.combined_rate))
 
 
 class OhioPackageTest(unittest.TestCase):

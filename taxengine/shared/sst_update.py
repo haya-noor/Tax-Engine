@@ -36,8 +36,8 @@ from .sst_files import (ADDR_COLUMNS, OPEN_END, QUARTER_FILE, ZIP4_COLUMNS, ZIP5
 
 SITE = "https://www.streamlinedsalestax.org"
 LISTINGS = {
-    "R": f"{SITE}/for-states/rate-and-boundary-files/state-rate-files",
-    "B": f"{SITE}/for-states/rate-and-boundary-files/state-boundary-files",
+    "R": f"{SITE}/ratesandboundry/Rates/",          # where the site's rate files page leads
+    "B": f"{SITE}/ratesandboundry/Boundary/",
 }
 MONTHS = {m: i for i, m in enumerate(
     ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"], 1)}
@@ -91,18 +91,23 @@ def _plus4_count(low, high):
 
 
 def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sources=()):
-    """Write the derived files for one quarter. Returns {'zips': n, 'split_zips': n}."""
+    """Write the derived files for one quarter. Returns counts of what was written."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     day = quarter_start(quarter[:4], quarter[-1])
 
     rows = [r for r in read_text_rows(rates_file)]
     _write(out_dir / f"Rates_{quarter}.csv", rows[0], rows[1:]) if rows else None
+    rates = load_sst_rates(rates_file)
 
     def current(rec):
         return rec.begin <= day <= rec.end or rec.begin > day      # in effect now, or later this quarter
 
-    # Pass 1: how much of each ZIP each tax area covers (by ZIP+4 count), and ZIP-level records.
+    def area(rec):
+        return rec.juris.taxing(rates).key()
+
+    # Pass 1: the state's ZIP-level record for each ZIP, and how much of each ZIP each
+    # tax area covers (ZIP+4 values and street ranges), to find ZIPs that cross a line.
     cover = defaultdict(lambda: defaultdict(int))
     zip_level = defaultdict(set)
     for rec in read_boundary(boundary_file, state_fips):
@@ -110,34 +115,49 @@ def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sourc
             continue
         if rec.kind == "4":
             for z in _zips(rec.zip_code, rec.zip_high):
-                cover[z][rec.juris.key()] += _plus4_count(rec.plus4_low, rec.plus4_high)
-        elif rec.kind == "Z":
+                cover[z][area(rec)] += _plus4_count(rec.plus4_low, rec.plus4_high)
+        elif rec.kind == "A":
+            cover[rec.zip_code][area(rec)] += 1
+        else:
             for z in _zips(rec.zip_code, rec.zip_high):
-                zip_level[z].add(rec.juris.key())
+                zip_level[z].add(area(rec))
 
     zip5_rows, split = [], set()
     for z in sorted(set(cover) | set(zip_level)):
         areas = cover.get(z) or {k: 1 for k in zip_level[z]}
         total = sum(areas.values())
-        key, count = max(areas.items(), key=lambda kv: (kv[1], kv[0]))
+        if len(zip_level.get(z, ())) == 1:
+            key = next(iter(zip_level[z]))          # the state's own ZIP-level assignment
+        else:
+            key = max(areas.items(), key=lambda kv: (kv[1], kv[0]))[0]
         if len(set(areas) | zip_level.get(z, set())) > 1:
             split.add(z)
-        zip5_rows.append([z, key, f"{count / total:.4f}", day, OPEN_END])
+        zip5_rows.append([z, key, f"{areas.get(key, 0) / total:.4f}", day, OPEN_END])
     _write(out_dir / f"Zip5_{quarter}.csv", ZIP5_COLUMNS, zip5_rows)
 
     # Pass 2: ZIP+4 and street ranges, only for ZIPs that cross a tax boundary.
-    zip4_rows, addr_rows = [], []
+    zip4_rows = set()
+    streets = defaultdict(set)      # (zip, pre, street, suffix, post) -> {(low, high, parity, area, begin, end)}
     for rec in read_boundary(boundary_file, state_fips):
         if not current(rec):
             continue
         if rec.kind == "4":
             for z in _zips(rec.zip_code, rec.zip_high):
                 if z in split:
-                    zip4_rows.append([z, rec.plus4_low.zfill(4), rec.plus4_high.zfill(4), rec.juris.key(),
-                                      rec.begin, rec.end])
-        elif rec.kind == "A" and rec.zip_code in split:
-            addr_rows.append([rec.zip_code, rec.low, rec.high, rec.odd_even, rec.pre_dir, rec.street,
-                              rec.suffix, rec.post_dir, rec.city, rec.juris.key(), rec.begin, rec.end])
+                    zip4_rows.add((z, rec.plus4_low.zfill(4), rec.plus4_high.zfill(4), area(rec), rec.begin, rec.end))
+        elif rec.kind == "A" and rec.zip_code in split and rec.street:
+            streets[(rec.zip_code, rec.pre_dir, rec.street, rec.suffix, rec.post_dir)].add(
+                (rec.low, rec.high, rec.odd_even or "B", area(rec), rec.begin, rec.end))
+    addr_rows = []
+    for (z, pre, street, suffix, post), ranges in streets.items():
+        if len({r[3] for r in ranges}) == 1:
+            # The whole street is in one tax area within this ZIP: one row covers it.
+            begin = min(r[4] for r in ranges)
+            end = max(r[5] for r in ranges)
+            addr_rows.append([z, "0", "999999", "B", pre, street, suffix, post, "", next(iter(ranges))[3], begin, end])
+        else:
+            for low, high, parity, key, begin, end in ranges:
+                addr_rows.append([z, low, high, parity, pre, street, suffix, post, "", key, begin, end])
     _write(out_dir / f"Zip4_{quarter}.csv", ZIP4_COLUMNS, sorted(zip4_rows))
     _write(out_dir / f"Addr_{quarter}.csv", ADDR_COLUMNS, sorted(addr_rows))
     (out_dir / f"Source_{quarter}.txt").write_text("\n".join(sources) + "\n", encoding="utf-8")

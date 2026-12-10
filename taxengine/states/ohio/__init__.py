@@ -18,7 +18,7 @@ def address_resolver(use_web_lookup=False):
     """Rates from the files in sst-files/. Ohio's own address web service needs an
     Ohio Business Gateway account, so use_web_lookup has no effect here: the
     boundary files already place street addresses in ZIPs that cross a county line."""
-    return SstResolver(STATE, STATE_FIPS, SST_DIR, county_names=COUNTY_NAMES)
+    return SstResolver(STATE, STATE_FIPS, SST_DIR, county_names=COUNTY_NAMES, special_label="Transit authority")
 
 
 def rates_ready():
