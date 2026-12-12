@@ -9,7 +9,7 @@ from pathlib import Path
 from adapters.stripe_invoice_tax import location_code, tax_amounts_for
 from taxengine import Address, CartLine, TaxEngine, UnknownZipError, calculate_cart
 from taxengine.shared.sst_files import Jurisdictions, SstResolver, parse_street
-from taxengine.shared.sst_update import build_quarter, published_files, rate_changes, remove_ended
+from taxengine.shared.sst_update import build_quarter, published_files, quarters_to_build, rate_changes, remove_ended
 from taxengine.states.ohio import SETUP as ohio
 
 HERE = Path(__file__).parent
@@ -129,6 +129,17 @@ class UpdateTest(unittest.TestCase):
         self.assertEqual(sorted(found), ["2026Q4", "2027Q1"])
         self.assertEqual(found["2026Q4"][1], "OHR2026Q4OCT02.csv")
         self.assertTrue(found["2027Q1"][0].startswith("https://www.streamlinedsalestax.org/ratesandboundry/Rates/"))
+
+    def test_old_and_mismatched_files_still_build_the_quarter_in_effect(self):
+        # States post a file only when it changes: North Carolina's latest rates are from
+        # 2026 Q3 and its boundaries from 2027 Q1; Indiana's are from 2008 and 2005.
+        nc = {"R": {"2026Q3": ("r", "NCR2026Q3APR23.csv")}, "B": {"2027Q1": ("b", "NCB2027Q1NOV17.zip")}}
+        self.assertEqual(quarters_to_build(nc, date(2026, 12, 12)),
+                         [("2027Q1", ("r", "NCR2026Q3APR23.csv"), ("b", "NCB2027Q1NOV17.zip"))])
+        ind = {"R": {"2008Q4": ("r", "INR2008Q4MAY7.csv")}, "B": {"2005Q1": ("b", "INB2005Q1JAN6.csv")}}
+        self.assertEqual([q[0] for q in quarters_to_build(ind, date(2026, 12, 12))], ["2008Q4"])
+        oh = {"R": {"2026Q3": ("r1", "R3"), "2026Q4": ("r2", "R4")}, "B": {"2026Q4": ("b", "B4")}}
+        self.assertEqual(quarters_to_build(oh, date(2026, 12, 12)), [("2026Q4", ("r2", "R4"), ("b", "B4"))])
 
     def test_rate_changes_and_removing_ended_quarters(self):
         with tempfile.TemporaryDirectory() as tmp:

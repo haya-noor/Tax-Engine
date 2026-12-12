@@ -44,6 +44,11 @@ jobs:
             command: python -m taxengine.shared.sst_update GA
             folder: taxengine/states/georgia/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: NC
+            name: North Carolina
+            command: python -m taxengine.shared.sst_update NC
+            folder: taxengine/states/north_carolina/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
     steps:
       - uses: actions/checkout@v4
 
