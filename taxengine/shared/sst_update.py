@@ -88,6 +88,9 @@ def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sourc
 
     rows = list(csv_rows(rates_file))
     write_csv(out_dir / f"Rates_{quarter}.csv", rows[0], rows[1:]) if rows else None
+    if boundary_file is None:        # a flat-rate state: the rate file is all it needs
+        (out_dir / f"Source_{quarter}.txt").write_text("\n".join(sources) + "\n", encoding="utf-8")
+        return {"zips": 0, "split_zips": 0, "zip4_rows": 0, "address_rows": 0}
     rates = load_sst_rates(rates_file)
 
     def current(rec):
@@ -220,24 +223,29 @@ def update(state_package, today=None, get=fetch):
     state = state_package.STATE
     out_dir = Path(state_package.SST_DIR)
     out_dir.mkdir(parents=True, exist_ok=True)
-    listings = {kind: published_files(state, kind, get(url).decode("utf-8", "replace"))
-                for kind, url in LISTINGS.items()}
+    flat = getattr(state_package, "flat", False)
+    kinds = ("R",) if flat else ("R", "B")
+    listings = {kind: published_files(state, kind, get(LISTINGS[kind]).decode("utf-8", "replace"))
+                for kind in kinds}
+    if flat:
+        listings["B"] = listings["R"]       # no boundary file needed; pairs each rate file with itself
     summary = []
     for quarter, (rates_url, rates_name), (bound_url, bound_name) in quarters_to_build(listings, today):
+        names = [rates_name] if flat else [rates_name, bound_name]
         source = out_dir / f"Source_{quarter}.txt"
-        if source.exists() and source.read_text().split() == [rates_name, bound_name]:
+        if source.exists() and source.read_text().split() == names:
             continue        # already built from these files
         with tempfile.TemporaryDirectory() as tmp:
             paths = []
-            for url, name in ((rates_url, rates_name), (bound_url, bound_name)):
+            for url, name in list(zip((rates_url, bound_url), names)):
                 path = Path(tmp) / name
                 path.write_bytes(get(url))
                 paths.append(path)
             previous = sorted(out_dir.glob("Rates_*.csv"))
-            stats = build_quarter(paths[0], paths[1], state_package.STATE_FIPS, out_dir, quarter,
-                                  (rates_name, bound_name), as_of=max(quarter, quarter_name(today)))
-        summary.append(f"{state} {quarter}: built from {rates_name} and {bound_name} "
-                       f"({stats['zips']} ZIPs, {stats['split_zips']} cross a tax boundary)")
+            stats = build_quarter(paths[0], None if flat else paths[1], state_package.STATE_FIPS, out_dir,
+                                  quarter, names, as_of=max(quarter, quarter_name(today)))
+        summary.append(f"{state} {quarter}: built from {' and '.join(names)}"
+                       + ("" if flat else f" ({stats['zips']} ZIPs, {stats['split_zips']} cross a tax boundary)"))
         earlier = [p for p in previous if p.name != f"Rates_{quarter}.csv"]
         if earlier:
             changes = rate_changes(earlier[-1], out_dir / f"Rates_{quarter}.csv",
@@ -260,14 +268,16 @@ def main(argv=None):
     if package is None or not hasattr(package, "SST_DIR"):
         parser.error(f"{args.state} is not set up as an SST state in taxengine/states/")
     if args.rates or args.boundary:
-        if not (args.rates and args.boundary):
-            parser.error("give both --rates and --boundary")
+        flat = getattr(package, "flat", False)
+        if not args.rates or not (args.boundary or flat):
+            parser.error("give both --rates and --boundary (only --rates for a flat-rate state)")
         found = re.search(r"(\d{4})Q([1-4])", Path(args.rates).name)
         quarter = args.quarter or (found and f"{found.group(1)}Q{found.group(2)}")
         if not quarter:
             parser.error("say which quarter with --quarter, e.g. 2026Q4")
-        stats = build_quarter(args.rates, args.boundary, package.STATE_FIPS, package.SST_DIR, quarter,
-                              (Path(args.rates).name, Path(args.boundary).name))
+        names = [Path(args.rates).name] + ([] if flat else [Path(args.boundary).name])
+        stats = build_quarter(args.rates, None if flat else args.boundary, package.STATE_FIPS, package.SST_DIR,
+                              quarter, names)
         print(f"{package.STATE} {quarter}: {stats}")
         return 0
     for line in update(package) or ["no new files"]:

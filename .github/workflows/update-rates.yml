@@ -49,6 +49,11 @@ jobs:
             command: python -m taxengine.shared.sst_update NC
             folder: taxengine/states/north_carolina/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: IN
+            name: Indiana
+            command: python -m taxengine.shared.sst_update IN
+            folder: taxengine/states/indiana/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
     steps:
       - uses: actions/checkout@v4
 
