@@ -82,6 +82,12 @@ def load_sst_rates(path):
     return out
 
 
+def levying_jurisdictions(rates, day="00000000"):
+    """{(type, code)} of the jurisdictions with a rate above 0 in effect on or after day."""
+    return {key for key, rows in rates.items()
+            if any(r.end >= day and (r.general_interstate or r.general_intrastate) for r in rows)}
+
+
 def rate_on(rates, jtype, fips, day, interstate=True, food=False):
     """One jurisdiction's rate on day (YYYYMMDD): the general rate, or with food the
     food/drug (reduced) rate. None if it has no rate then."""
@@ -103,15 +109,17 @@ class Jurisdictions:
     place: str = ""
     specials: tuple = ()        # ((type, code), ...)
 
-    def taxing(self, rates):
-        """Only the parts that levy a rate in this rate file (e.g. Ohio's cities levy no
-        sales tax), so places that differ only in non-taxing ways count as one tax area."""
-        types = {t for t, _ in rates}
+    def taxing(self, levying):
+        """Only the parts that levy a tax, so places that differ only in non-taxing ways
+        count as one tax area (Ohio's cities levy no sales tax, Wisconsin lists its cities
+        at 0%, some districts have ended). levying: from levying_jurisdictions()."""
+        if not levying:
+            return self
+        codes = {c for _, c in levying}
         specials = tuple(sp for sp in self.specials
-                         if any(code == sp[1] and (not sp[0] or t == sp[0]) for t, code in rates))
+                         if (tuple(sp) in levying if sp[0] else sp[1] in codes))   # a blank type matches any
         return Jurisdictions(self.state_applies, self.county,
-                             self.place if (CITY_TYPE, self.place) in rates else "",
-                             specials) if types else self
+                             self.place if (CITY_TYPE, self.place) in levying else "", specials)
 
     def key(self):
         """A compact text form for the derived files: 'Y|049||63:25000'."""
