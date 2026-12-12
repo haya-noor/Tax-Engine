@@ -11,8 +11,8 @@ sales tax for each line, broken down by state, county, city and special district
 - Applies each state's product rules by category (e.g. in Washington food
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
   (SST) definitions, so they mean the same in every state. Washington, Ohio,
-  Georgia, North Carolina, Indiana, Michigan, New Jersey, Wisconsin and
-  Minnesota have rules so far.
+  Georgia, North Carolina, Indiana, Michigan, New Jersey, Wisconsin,
+  Minnesota and Utah have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -152,7 +152,7 @@ Action (see the next section). Ohio rates come only from the rate and boundary
 files Ohio publishes through the Streamlined Sales Tax (SST) site each quarter,
 in `taxengine/states/ohio/sst-files/`, also updated by a monthly Action; see
 [taxengine/states/ohio/README.md](taxengine/states/ohio/README.md). Georgia,
-North Carolina, Wisconsin and Minnesota work the same way from their own SST files (see
+North Carolina, Wisconsin, Minnesota and Utah work the same way from their own SST files (see
 [taxengine/states/georgia/README.md](taxengine/states/georgia/README.md) and
 [taxengine/states/north_carolina/README.md](taxengine/states/north_carolina/README.md)).
 Indiana, Michigan and New Jersey have one rate everywhere, so only their SST rate files are kept
@@ -237,6 +237,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         north_carolina/           NC only, same shape as ohio/ (see its README.md)
         wisconsin/                WI only, same shape as ohio/ (see its README.md)
         minnesota/                MN only, same shape as ohio/ (see its README.md)
+        utah/                     UT only, same shape as ohio/ (see its README.md)
         indiana/                  IN only: one rate everywhere, from its SST rate file
         michigan/                 MI only: same shape as indiana/
         new_jersey/               NJ only: same shape as indiana/
