@@ -43,35 +43,37 @@ To set a category in the Stripe Dashboard, open the product, go to Metadata,
 and add the key `tax_category` with a category name from the table below.
 Alternatively, give the product a Stripe tax code that is in the list.
 
-## Washington and Ohio
+## Washington, Ohio and Georgia
 
-From `taxengine/states/washington/taxability.csv` and `taxengine/states/ohio/taxability.csv`:
+From each state's `taxengine/states/<state>/taxability.csv`. "Local tax only" is the
+`reduced` rule: Georgia exempts groceries from its 4% state tax but not from county
+and city taxes, so they are taxed at the rate file's food rate.
 
-| Category | Basis | Ref | Taxed in WA? | Taxed in OH? |
-|---|---|---|---|---|
-| `general` | stripe | txcd_99999999 | yes | yes |
-| `clothing` | sst | 20010 | yes | yes |
-| `food_and_food_ingredients` | sst | 40030 | no | no |
-| `candy` | sst | 40010 | no | no |
-| `prepared_food` | sst | 41000 | yes | no, if sold to take away |
-| `soft_drinks` | sst | 40050 | yes | yes |
-| `bottled_water` | sst | 40060 | yes | no, unless sweetened |
-| `dietary_supplements` | sst | 40020 | yes | yes |
-| `prescription_drugs` | sst | 51020 | no | no |
-| `over_the_counter_drugs` | sst | 51130 | yes | yes |
-| `digital_products` | sst | 31000 | yes | no rule (refused) |
-| `digital_audio_visual_works` | sst | 31040 | yes | yes |
-| `digital_audio_works` | sst | 31070 | yes | yes |
-| `digital_books` | sst | 31100 | yes | yes |
-| `prewritten_software` | sst | 30040 | yes | yes |
-| `prewritten_software_electronic` | sst | 30050 | yes | yes |
-| `nontaxable` | stripe | txcd_00000000 | no | no |
-| `software_as_a_service` | stripe | txcd_10103000 | yes | yes (treated as business use) |
-| `software_as_a_service_business` | stripe | txcd_10103001 | yes | yes |
-| `software_as_a_service_personal` | stripe | txcd_10103000 | yes | no |
-| `digital_newspapers` | stripe | txcd_10304000 | no, if it is the electronic edition of a printed paper | no |
-| `printed_newspapers` | state_law | RCW 82.08.0253 (OH: R.C. 5739.02(B)(4)) | no | no |
-| `delivery_charges` | sst | 11010 | in the same share as the taxed goods | in the same share as the taxed goods |
+| Category | Basis | Ref | Taxed in WA? | Taxed in OH? | Taxed in GA? |
+|---|---|---|---|---|---|
+| `general` | stripe | txcd_99999999 | yes | yes | yes |
+| `clothing` | sst | 20010 | yes | yes | yes |
+| `food_and_food_ingredients` | sst | 40030 | no | no | local tax only |
+| `candy` | sst | 40010 | no | no | local tax only |
+| `prepared_food` | sst | 41000 | yes | no, if sold to take away | yes |
+| `soft_drinks` | sst | 40050 | yes | yes | local tax only |
+| `bottled_water` | sst | 40060 | yes | no, unless sweetened | local tax only, unless sweetened |
+| `dietary_supplements` | sst | 40020 | yes | yes | yes |
+| `prescription_drugs` | sst | 51020 | no | no | no |
+| `over_the_counter_drugs` | sst | 51130 | yes | yes | yes |
+| `digital_products` | sst | 31000 | yes | no rule (refused) | no rule (refused) |
+| `digital_audio_visual_works` | sst | 31040 | yes | yes | yes, if bought to keep |
+| `digital_audio_works` | sst | 31070 | yes | yes | yes, if bought to keep |
+| `digital_books` | sst | 31100 | yes | yes | yes, if bought to keep |
+| `prewritten_software` | sst | 30040 | yes | yes | yes |
+| `prewritten_software_electronic` | sst | 30050 | yes | yes | no |
+| `nontaxable` | stripe | txcd_00000000 | no | no | no |
+| `software_as_a_service` | stripe | txcd_10103000 | yes | yes (treated as business use) | no |
+| `software_as_a_service_business` | stripe | txcd_10103001 | yes | yes | no |
+| `software_as_a_service_personal` | stripe | txcd_10103000 | yes | no | no |
+| `digital_newspapers` | stripe | txcd_10304000 | no, if it is the electronic edition of a printed paper | no | yes, if bought to keep |
+| `printed_newspapers` | state_law | RCW 82.08.0253 (OH: R.C. 5739.02(B)(4); GA: Rule 560-12-2-.77) | no | no | yes |
+| `delivery_charges` | sst | 11010 | in the same share as the taxed goods | in the same share as the taxed goods | in the same share as the taxed goods |
 
 Each row also has a description and a link to its official source.
 

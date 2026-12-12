@@ -1,0 +1,50 @@
+"""One Streamlined Sales Tax (SST) member state, set up from its code, name and FIPS number.
+
+Every SST state reads the same files the same way (sst_files.py), so a state's
+folder only needs its rules (taxability.csv), its files (sst-files/, made by
+sst_update.py) and a two-line __init__.py:
+
+    from pathlib import Path
+    from ...shared.sst_state import SstState
+
+    SETUP = SstState("GA", "Georgia", "13", Path(__file__).resolve().parent)
+
+taxengine/states/__init__.py then registers SETUP like any other state.
+"""
+
+from pathlib import Path
+
+from .county_names import county_names
+from .sst_files import SstResolver
+
+
+class SstState:
+    """Has what taxengine/states/ expects of a state: STATE, NAME, TAXABILITY_FILE,
+    address_resolver() and rates_ready(), plus what sst_update.py needs."""
+
+    def __init__(self, code, name, fips, folder, special_label="District", special_names=None,
+                 city_names=None):
+        folder = Path(folder)
+        self.STATE = code
+        self.NAME = name
+        self.STATE_FIPS = fips
+        self.TAXABILITY_FILE = folder / "taxability.csv"
+        self.SST_DIR = folder / "sst-files"       # made by: python -m taxengine.shared.sst_update <code>
+        self.COUNTY_NAMES = county_names(fips)
+        self.special_label = special_label
+        self.special_names = special_names or {}
+        self.city_names = city_names or {}
+
+    def address_resolver(self, use_web_lookup=False):     # noqa: ARG002  (SST files need no web lookup)
+        """Rates from the files in sst-files/. The boundary files already place street
+        addresses in ZIPs that cross a tax line, so no web lookup is needed."""
+        return SstResolver(self.STATE, self.STATE_FIPS, self.SST_DIR, county_names=self.COUNTY_NAMES,
+                           special_names=self.special_names, special_label=self.special_label,
+                           city_names=self.city_names)
+
+    def rates_ready(self):
+        """True once sst-files/ holds a quarter's files; until then the app doesn't offer the state."""
+        return any(self.SST_DIR.glob("Zip5_*.csv"))
+
+    def __repr__(self):
+        return f"SstState({self.STATE!r}, {self.NAME!r})"

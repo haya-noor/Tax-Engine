@@ -84,8 +84,9 @@ def calculate_cart(engine, zip_code, state, lines, shipping=0, address=None):
 
 def _tax_line(engine, zip_code, state, line_id, amount, category, address=None):
     rule = rule_for(engine.taxability, state, category)
-    if rule.taxable == "yes":
-        return LineTax(line_id, rule.category, True, engine.calculate(zip_code, amount, state=state, address=address))
+    if rule.taxable in ("yes", "reduced"):
+        tax = engine.calculate(zip_code, amount, state=state, address=address, reduced=rule.taxable == "reduced")
+        return LineTax(line_id, rule.category, True, tax)
     reason = f"exempt: {rule.category}"
     return LineTax(line_id, rule.category, False, untaxed(zip_code, state, amount, engine.rate_version, reason))
 
@@ -94,7 +95,8 @@ def _tax_shipping(engine, zip_code, state, shipping, results, address):
     rule = rule_for(engine.taxability, state, SHIPPING)
     if rule.taxable != "proportional":
         return _tax_line(engine, zip_code, state, SHIPPING, shipping, SHIPPING, address)
-    # Taxed in the same share as the goods, by price.
+    # Taxed in the same share as the goods, by price, at the full rate (goods at a
+    # reduced rate count as taxed, so shipping is never under-taxed).
     goods = sum((t.tax.amount for t in results), money(0))
     taxable_goods = sum((t.tax.amount for t in results if t.taxable), money(0))
     share = taxable_goods / goods if goods > 0 else Decimal(0)

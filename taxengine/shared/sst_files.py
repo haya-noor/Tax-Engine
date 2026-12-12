@@ -36,7 +36,7 @@ Each SST state's folder sets it up with its own code, FIPS number and names
 import csv
 import logging
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -58,6 +58,8 @@ class SstRate:
     fips: str
     general_intrastate: Decimal
     general_interstate: Decimal
+    food_intrastate: Decimal        # the state's reduced rate for food and drugs, where it has one
+    food_interstate: Decimal
     begin: str          # YYYYMMDD
     end: str            # YYYYMMDD
 
@@ -75,15 +77,18 @@ def load_sst_rates(path):
         if len(row) < 9 or not row[0].isdigit():
             continue
         rate = SstRate(row[1].zfill(2), row[2], Decimal(row[3] or 0), Decimal(row[4] or 0),
-                       _date8(row[7]), _date8(row[8]))
+                       Decimal(row[5] or 0), Decimal(row[6] or 0), _date8(row[7]), _date8(row[8]))
         out.setdefault((rate.jtype, rate.fips), []).append(rate)
     return out
 
 
-def rate_on(rates, jtype, fips, day, interstate=True):
-    """The general rate of one jurisdiction on day (YYYYMMDD), or None if it has none then."""
+def rate_on(rates, jtype, fips, day, interstate=True, food=False):
+    """One jurisdiction's rate on day (YYYYMMDD): the general rate, or with food the
+    food/drug (reduced) rate. None if it has no rate then."""
     for r in rates.get((jtype, fips), ()):
         if r.begin <= day <= r.end:
+            if food:
+                return r.food_interstate if interstate else r.food_intrastate
             return r.general_interstate if interstate else r.general_intrastate
     return None
 
@@ -190,13 +195,30 @@ def read_boundary(path, state_fips):
 
 DIRECTIONS = {"NORTH": "N", "SOUTH": "S", "EAST": "E", "WEST": "W", "NORTHEAST": "NE",
               "NORTHWEST": "NW", "SOUTHEAST": "SE", "SOUTHWEST": "SW"}
+# USPS street suffixes (Publication 28, appendix C1): full name -> standard abbreviation.
+# The boundary files use the abbreviations; customers type either.
 SUFFIXES = {"AVENUE": "AVE", "AV": "AVE", "STREET": "ST", "STR": "ST", "ROAD": "RD", "DRIVE": "DR",
             "BOULEVARD": "BLVD", "LANE": "LN", "COURT": "CT", "PLACE": "PL", "CIRCLE": "CIR",
             "PARKWAY": "PKWY", "HIGHWAY": "HWY", "TERRACE": "TER", "TRAIL": "TRL", "SQUARE": "SQ",
             "PIKE": "PIKE", "WAY": "WAY", "ALLEY": "ALY", "EXPRESSWAY": "EXPY", "FREEWAY": "FWY",
             "CROSSING": "XING", "POINT": "PT", "RUN": "RUN", "PATH": "PATH", "LOOP": "LOOP",
             "COVE": "CV", "TRACE": "TRCE", "RIDGE": "RDG", "HILL": "HL", "GROVE": "GRV",
-            "MEADOW": "MDW", "MEADOWS": "MDWS", "COMMONS": "CMNS", "ROW": "ROW", "WALK": "WALK"}
+            "MEADOW": "MDW", "MEADOWS": "MDWS", "COMMONS": "CMNS", "ROW": "ROW", "WALK": "WALK",
+            "EXTENSION": "EXT", "PASS": "PASS", "BEND": "BND", "PARK": "PARK", "HEIGHTS": "HTS",
+            "VIEW": "VW", "LANDING": "LNDG", "SPUR": "SPUR", "HOLLOW": "HOLW", "GLEN": "GLN",
+            "BLUFF": "BLF", "OVAL": "OVAL", "PLAZA": "PLZ", "CREEK": "CRK", "MANOR": "MNR",
+            "ISLE": "ISLE", "BYPASS": "BYP", "VALLEY": "VLY", "KNOLL": "KNL", "GREEN": "GRN",
+            "CRESCENT": "CRES", "ESTATE": "EST", "ESTATES": "ESTS", "FALLS": "FLS", "HILLS": "HLS",
+            "CENTER": "CTR", "VISTA": "VIS", "CREST": "CRST", "VILLAGE": "VLG", "SUMMIT": "SMT",
+            "PASSAGE": "PSGE", "LAKE": "LK", "LAKES": "LKS", "GATEWAY": "GTWY", "CORNER": "COR",
+            "STATION": "STA", "SPRINGS": "SPGS", "SPRING": "SPG", "MOUNTAIN": "MTN", "BROOK": "BRK",
+            "BRANCH": "BR", "PINES": "PNES", "LODGE": "LDG", "JUNCTION": "JCT", "MILL": "ML",
+            "FIELD": "FLD", "FIELDS": "FLDS", "HAVEN": "HVN", "FOREST": "FRST", "SHORES": "SHRS",
+            "HARBOR": "HBR", "FORK": "FRK", "BRIDGE": "BRG", "GARDENS": "GDNS", "GARDEN": "GDN",
+            "INLET": "INLT", "CURVE": "CURV", "SHORE": "SHR", "MOUNT": "MT", "FORD": "FRD",
+            "CLIFF": "CLF", "CLIFFS": "CLFS", "CLUB": "CLB", "ORCHARD": "ORCH", "FERRY": "FRY",
+            "CANYON": "CYN", "TURNPIKE": "TPKE", "RANCH": "RNCH", "CAUSEWAY": "CSWY",
+            "ISLAND": "IS", "ROUTE": "RTE", "MEWS": "MEWS", "MALL": "MALL"}
 SUFFIX_ABBREVIATIONS = set(SUFFIXES.values())
 UNIT_WORDS = {"APT", "APARTMENT", "UNIT", "STE", "SUITE", "FL", "FLOOR", "RM", "ROOM", "BLDG", "LOT", "#"}
 
@@ -235,6 +257,10 @@ def parse_street(line1):
     if not tokens:
         return None
     return Street(int(number.group(1)), pre, " ".join(tokens), suffix, post)
+
+
+def _exact(rec, street):
+    return (rec["SUFFIX"], rec["PREDIR"], rec["POSTDIR"]) == (street.suffix, street.pre_dir, street.post_dir)
 
 
 def _number(text):
@@ -309,20 +335,22 @@ def load_quarters(folder):
 class SstResolver:
     """Rates by address for one SST state, from the derived files in its folder.
 
-    state: 'OH'; state_fips: '39'; county_names: {'049': 'Franklin', ...};
-    special_names: {code: name} for special districts, when known.
+    state: 'OH'; state_fips: '39'; county_names: {'049': 'Franklin County', ...};
+    special_names: {code: name} for special districts, and city_names: {place code: name}
+    for cities, when known.
     interstate: use the rate file's interstate rate (a seller shipping from another
     state); False for the intrastate rate. In most states they are the same.
     """
 
     def __init__(self, state, state_fips, folder, county_names=None, special_names=None,
-                 special_label="District", interstate=True, today=date.today):
+                 special_label="District", interstate=True, today=date.today, city_names=None):
         self.state = state
         self.state_fips = state_fips
         self.folder = Path(folder)
         self._quarters = None
         self.county_names = county_names or {}
         self.special_names = special_names or {}
+        self.city_names = city_names or {}
         self.special_label = special_label
         self.interstate = interstate
         self.today = today
@@ -351,13 +379,20 @@ class SstResolver:
         files = self.files()
         if not files:
             return None, ""
-        day = self.today().strftime("%Y%m%d")
+        # Before the first quarter starts (a state added mid-quarter, when the SST site
+        # only has next quarter's files) its areas are read as of its first day. Rates
+        # still use today's date: the rate file carries each rate's history.
+        day = max(self.today().strftime("%Y%m%d"), files.effective)
         zip5, plus4 = split_zip(address.zip_code)
 
         street = parse_street(address.line1) if address.line1 else None
         if street and zip5 in files.addr:
-            found = {rec["JURIS"] for rec in files.addr[zip5]
-                     if _in_effect(rec, day) and street_matches(rec, street)}
+            matches = [rec for rec in files.addr[zip5] if _in_effect(rec, day) and street_matches(rec, street)]
+            found = {rec["JURIS"] for rec in matches}
+            if len(found) > 1:
+                # "GA Highway 112" matches both "GA HIGHWAY 112" and "GA HIGHWAY 112 S":
+                # keep the ranges whose suffix and directions match the address exactly.
+                found = {rec["JURIS"] for rec in matches if _exact(rec, street)} or found
             if len(found) == 1:
                 return Jurisdictions.from_key(found.pop()), "sst-address"
             if len(found) > 1:
@@ -372,50 +407,52 @@ class SstResolver:
             return Jurisdictions.from_key(rows[0]["JURIS"]), "sst-zip5"
         return None, ""
 
-    def rates_for(self, juris, day=None):
-        """[(layer, rate, name), ...] for the jurisdictions on day: state, county, city, special."""
+    def rates_for(self, juris, day=None, food=False):
+        """[(layer, rate, name), ...] for the jurisdictions on day: state, county, city, special.
+        food: the reduced food/drug rates instead of the general ones."""
         files = self.files()
         day = day or self.today().strftime("%Y%m%d")
+
+        def rate(jtype, code):
+            return rate_on(files.rates, jtype, code, day, self.interstate, food)
+
         out = []
         if juris.state_applies:
-            rate = rate_on(files.rates, STATE_TYPE, self.state_fips, day, self.interstate)
-            if rate is None:
+            state_rate = rate(STATE_TYPE, self.state_fips)
+            if state_rate is None:
                 raise LookupError(f"{self.state}: the rate file has no state rate for {day}")
-            out.append(("state", rate, self.state))
-        if juris.county:
-            rate = rate_on(files.rates, COUNTY_TYPE, juris.county, day, self.interstate)
-            if rate:
-                out.append(("county", rate, self.county_name(juris.county)))
-        if juris.place:
-            rate = rate_on(files.rates, CITY_TYPE, juris.place, day, self.interstate)
-            if rate:
-                out.append(("city", rate, f"City {juris.place}"))
+            out.append(("state", state_rate, self.state))
+        if juris.county and rate(COUNTY_TYPE, juris.county):
+            out.append(("county", rate(COUNTY_TYPE, juris.county), self.county_name(juris.county)))
+        if juris.place and rate(CITY_TYPE, juris.place):
+            out.append(("city", rate(CITY_TYPE, juris.place), self.city_names.get(juris.place, f"City {juris.place}")))
         for jtype, code in juris.specials:
-            rate = self._special_rate(files.rates, jtype, code, day)
-            if rate:
-                out.append(("special", rate, self.special_names.get(code, f"{self.special_label} {code}")))
+            found = rate(jtype, code) if jtype else self._special_rate(files.rates, code, day, food)
+            if found:
+                out.append(("special", found, self.special_names.get(code, f"{self.special_label} {code}")))
         return out
 
-    def _special_rate(self, rates, jtype, code, day):
-        if jtype:
-            return rate_on(rates, jtype, code, day, self.interstate)
-        # The boundary file may leave the type out; any non-state/county/city row with this code.
+    def _special_rate(self, rates, code, day, food=False):
+        """The boundary file may leave a district's type out: any non-state/county/city row with its code."""
         for t, fips in rates:
             if fips == code and t not in (STATE_TYPE, COUNTY_TYPE, CITY_TYPE):
-                found = rate_on(rates, t, code, day, self.interstate)
+                found = rate_on(rates, t, code, day, self.interstate, food)
                 if found is not None:
                     return found
         return None
 
     def county_name(self, county):
-        name = self.county_names.get(county)
-        return f"{name} County" if name else f"County {county}"
+        return self.county_names.get(county) or f"County {county}"
 
     def resolve(self, address):
         juris, source = self.find(address)
         if juris is None:
             return None
-        layers = self.rates_for(juris)
+        general = self._row(address, juris, source, self.rates_for(juris))
+        reduced = self._row(address, juris, source, self.rates_for(juris, food=True))
+        return replace(general, reduced=reduced)
+
+    def _row(self, address, juris, source, layers):
         totals = {"state": Decimal(0), "county": Decimal(0), "city": Decimal(0), "special": Decimal(0)}
         names = {}
         for layer, rate, name in layers:

@@ -2,7 +2,7 @@ import unittest
 from decimal import Decimal
 from pathlib import Path
 
-from taxengine import AmbiguousZipError, TaxEngine, UnknownZipError, money, normalize_zip
+from taxengine import AmbiguousZipError, NoReducedRateError, TaxEngine, UnknownZipError, money, normalize_zip
 
 FIXTURES = Path(__file__).parent / "fixtures" / "rates"
 
@@ -44,6 +44,11 @@ class CoreTest(unittest.TestCase):
             self.engine.calculate("99999", "10")
         with self.assertRaises(UnknownZipError):
             self.engine.calculate("60601", "10", state="TX")
+
+    def test_reduced_rate_is_an_error_where_the_source_has_none(self):
+        # The ZIP tables have no grocery rates; a "reduced" rule there must not fall back to the full rate.
+        with self.assertRaises(NoReducedRateError):
+            self.engine.calculate("60601", "10", reduced=True)
 
 
 class OneStateTest(unittest.TestCase):

@@ -7,7 +7,7 @@ code that reads Streamlined Sales Tax (SST) files is shared too
 | File | What it is |
 |---|---|
 | `__init__.py` | registers the state: code, name, FIPS number (39), rules file, address resolver |
-| `counties.py` | Ohio's 88 counties by FIPS code, for readable names on invoices |
+| (shared) `taxengine/shared/county_names.csv` | county names by FIPS code, for readable names on invoices |
 | `taxability.csv` | which product categories are taxed in Ohio |
 | `sst-files/` | the quarter's rates and tax areas, kept current by `sst_update.py` |
 

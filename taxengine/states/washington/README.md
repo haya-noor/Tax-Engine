@@ -34,7 +34,7 @@ shared ZIP-code tables in `data/`.)
 | `category` | the tag used on products, e.g. `food_and_food_ingredients` |
 | `basis` | where the name is defined: `sst`, `stripe` (a Stripe tax code) or `state_law` |
 | `ref` | its id there: the SST number, the Stripe `txcd_` code, or the statute |
-| `taxable` | `yes` (full local rate), `no` (exempt), or for `delivery_charges` also `proportional` |
+| `taxable` | `yes` (full local rate), `no` (exempt), `reduced` (the rate file's reduced rate, e.g. Georgia groceries pay local tax only), or for `delivery_charges` also `proportional` |
 | `description` | what the category covers, in plain words |
 | `source` | the official page or law the rule comes from |
 
