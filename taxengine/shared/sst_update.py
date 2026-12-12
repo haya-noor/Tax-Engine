@@ -7,7 +7,9 @@ The Streamlined Sales Tax Governing Board posts every member state's files on
 https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files, named like
 OHR2026Q4SEP17.csv (Ohio, Rates, 2026 Q4, posted September 17) and
 OHB2026Q4SEP17.zip (Boundary). A state can post a corrected file in the same
-quarter; the latest one wins.
+quarter; the latest one wins. A state posts a new file only when something
+changes, so its latest rate and boundary files may be from different quarters, or
+years old; they stay in effect until a newer one is posted (quarters_to_build).
 
 For each quarter this writes, in the state's folder (see sst_files.py):
 
@@ -75,11 +77,14 @@ def _plus4_count(low, high):
         return 1
 
 
-def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sources=()):
-    """Write the derived files for one quarter. Returns counts of what was written."""
+def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sources=(), as_of=None):
+    """Write the derived files for one quarter. Returns counts of what was written.
+    as_of: the quarter whose tax areas to keep, when later than quarter (files posted
+    years ago that are still in effect); default quarter."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    day = quarter_start(quarter[:4], quarter[-1])
+    as_of = max(quarter, as_of or quarter)
+    day = quarter_start(as_of[:4], as_of[-1])
 
     rows = list(csv_rows(rates_file))
     write_csv(out_dir / f"Rates_{quarter}.csv", rows[0], rows[1:]) if rows else None
@@ -185,6 +190,31 @@ def rate_changes(old_file, new_file, names=None):
     return out
 
 
+def quarter_name(day=None):
+    """'2026Q4' for a date (default today)."""
+    year, q = quarter_of(day or date.today())
+    return f"{year}Q{q}"
+
+
+def quarters_to_build(listings, today=None):
+    """[(quarter, rates (url, name), boundary (url, name)), ...] for the quarters in effect
+    now or later. A state posts a file only when it changes, so its rate and boundary
+    files can be from different quarters, and its latest file can be years old: each
+    quarter uses the latest of each kind posted for it or before. A quarter is skipped
+    once a later one has started."""
+    now = quarter_name(today)
+    posted = sorted(set(listings["R"]) | set(listings["B"]))
+    out = []
+    for i, quarter in enumerate(posted):
+        if i + 1 < len(posted) and posted[i + 1] <= now:
+            continue        # a later quarter has started
+        rates = [q for q in listings["R"] if q <= quarter]
+        bounds = [q for q in listings["B"] if q <= quarter]
+        if rates and bounds:
+            out.append((quarter, listings["R"][max(rates)], listings["B"][max(bounds)]))
+    return out
+
+
 def update(state_package, today=None, get=fetch):
     """Download and build every published quarter that isn't here yet. Returns summary lines."""
     state = state_package.STATE
@@ -193,10 +223,7 @@ def update(state_package, today=None, get=fetch):
     listings = {kind: published_files(state, kind, get(url).decode("utf-8", "replace"))
                 for kind, url in LISTINGS.items()}
     summary = []
-    for quarter in sorted(set(listings["R"]) & set(listings["B"])):
-        if quarter_start(quarter[:4], quarter[-1]) < quarter_start(*quarter_of(today or date.today())):
-            continue        # ended
-        (rates_url, rates_name), (bound_url, bound_name) = listings["R"][quarter], listings["B"][quarter]
+    for quarter, (rates_url, rates_name), (bound_url, bound_name) in quarters_to_build(listings, today):
         source = out_dir / f"Source_{quarter}.txt"
         if source.exists() and source.read_text().split() == [rates_name, bound_name]:
             continue        # already built from these files
@@ -208,7 +235,7 @@ def update(state_package, today=None, get=fetch):
                 paths.append(path)
             previous = sorted(out_dir.glob("Rates_*.csv"))
             stats = build_quarter(paths[0], paths[1], state_package.STATE_FIPS, out_dir, quarter,
-                                  (rates_name, bound_name))
+                                  (rates_name, bound_name), as_of=max(quarter, quarter_name(today)))
         summary.append(f"{state} {quarter}: built from {rates_name} and {bound_name} "
                        f"({stats['zips']} ZIPs, {stats['split_zips']} cross a tax boundary)")
         earlier = [p for p in previous if p.name != f"Rates_{quarter}.csv"]
