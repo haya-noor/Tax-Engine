@@ -10,8 +10,8 @@ sales tax for each line, broken down by state, county, city and special district
 - Taxes a whole cart: line items, quantities, discounts and shipping.
 - Applies each state's product rules by category (e.g. in Washington food
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
-  (SST) definitions, so they mean the same in every state. Washington and Ohio
-  have rules so far.
+  (SST) definitions, so they mean the same in every state. Washington, Ohio
+  and Georgia have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -150,8 +150,11 @@ Washington rates come only from the Department of Revenue's quarterly files in
 Action (see the next section). Ohio rates come only from the rate and boundary
 files Ohio publishes through the Streamlined Sales Tax (SST) site each quarter,
 in `taxengine/states/ohio/sst-files/`, also updated by a monthly Action; see
-[taxengine/states/ohio/README.md](taxengine/states/ohio/README.md). The SST
-reader is shared, so other SST member states can use the same code. There is
+[taxengine/states/ohio/README.md](taxengine/states/ohio/README.md). Georgia
+works the same way from its own SST files (see
+[taxengine/states/georgia/README.md](taxengine/states/georgia/README.md)). The SST
+reader is shared, so another SST member state is a folder with a one-line
+`__init__.py` (`taxengine/shared/sst_state.py`) and its `taxability.csv`. There is
 no other rate table in the repo. For
 other states, put ZIP-code rate tables (one `TAXRATES_ZIP5_<STATE>*.csv` per
 state) in `data/zip5/`, or point `TAXENGINE_RATES_DIR` / `--rates-dir` at
@@ -214,6 +217,8 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         rate_files.py             what every state's rate files use: CSV/zip reading, downloads, quarters
         sst_files.py              rates by address from Streamlined Sales Tax rate and boundary files
         sst_update.py             downloads an SST state's files each quarter
+        sst_state.py              sets up an SST state from its code, name and FIPS number
+        county_names.csv          county names by FIPS code, for every state
         cart_tax.py               tax for a whole cart: lines, discounts, shipping
         product_taxability.py     reads each state's product rules
       states/                   one folder per state; __init__.py lists them
@@ -224,6 +229,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         ohio/                     OH only (see its README.md)
           taxability.csv            which product categories are taxed in OH
           sst-files/                the quarter's rates and tax areas, from Ohio's SST files
+        georgia/                  GA only, same shape as ohio/ (see its README.md)
     adapters/                 connections to other systems
       stripe_invoice_tax.py     puts the engine's tax on Stripe invoices
       stripe_monthly_report.py  totals the taxed Stripe invoices for a month
@@ -236,9 +242,13 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
     supabase/migrations/      the database tables, as SQL to run in Supabase
     docs/                     hosting, Supabase, the Stripe App, product categories
     data/                     optional ZIP-code rate tables for other states (see data/README.md)
-    tests/                    shared tests; tests/washington/ and tests/ohio/ per state; samples in fixtures/
+    tests/                    shared tests; tests/washington/, tests/ohio/ and tests/georgia/ per state; samples in fixtures/
 
-To add a state: copy the shape of `taxengine/states/washington/` (an `__init__.py`
-with `STATE`, `NAME` and `TAXABILITY_FILE`, and a `taxability.csv`), and add it to
+To add a state: for an SST member state, copy `taxengine/states/georgia/` (its
+`__init__.py` is one `SstState(...)` line), write its `taxability.csv`, run
+`python -m taxengine.shared.sst_update <code>` and add it to the matrix in
+`.github/workflows/update-rates.yml`. Otherwise copy the shape of
+`taxengine/states/washington/` (an `__init__.py` with `STATE`, `NAME` and
+`TAXABILITY_FILE`, and a `taxability.csv`). Either way, add it to
 `STATES` in `taxengine/states/__init__.py`. `tests/test_states.py` then checks it like
 every other state, and the app's settings page lists it with no other change.

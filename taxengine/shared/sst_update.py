@@ -180,7 +180,7 @@ def rate_changes(old_file, new_file, names=None):
         if before != after:
             jtype, fips = key
             label = ("State" if jtype == STATE_TYPE else
-                     f"{names.get(fips, fips)} County" if jtype == COUNTY_TYPE else f"District {fips} (type {jtype})")
+                     names.get(fips, f"County {fips}") if jtype == COUNTY_TYPE else f"District {fips} (type {jtype})")
             out.append(f"{label}: {before if before is not None else 'none'} -> {after if after is not None else 'none'}")
     return out
 

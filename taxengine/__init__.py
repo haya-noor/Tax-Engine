@@ -7,6 +7,7 @@
 from .shared.tax_calculator import (
     DEFAULT_RATES_DIR,
     Address,
+    NoReducedRateError,
     AmbiguousZipError,
     TaxEngine,
     TaxResult,
@@ -28,6 +29,7 @@ __all__ = [
     "CartLine",
     "CartResult",
     "DEFAULT_RATES_DIR",
+    "NoReducedRateError",
     "TaxEngine",
     "TaxResult",
     "UnknownCategoryError",

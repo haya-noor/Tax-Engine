@@ -10,7 +10,7 @@ from adapters.stripe_invoice_tax import location_code, tax_amounts_for
 from taxengine import Address, CartLine, TaxEngine, UnknownZipError, calculate_cart
 from taxengine.shared.sst_files import Jurisdictions, SstResolver, parse_street
 from taxengine.shared.sst_update import build_quarter, published_files, rate_changes, remove_ended
-from taxengine.states import ohio
+from taxengine.states.ohio import SETUP as ohio
 
 HERE = Path(__file__).parent
 FIXTURES = HERE / "fixtures"
@@ -25,7 +25,6 @@ class SstFilesTest(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.folder = Path(cls.tmp.name)
         cls.stats = build_quarter(RATES, BOUNDARY, "39", cls.folder, "2026Q4", (RATES.name, BOUNDARY.name))
-        cls.ohio_resolver = ohio.address_resolver()
 
     @classmethod
     def tearDownClass(cls):

@@ -20,6 +20,7 @@ GENERAL = "general"
 NONTAXABLE = "nontaxable"
 SHIPPING = "delivery_charges"
 BASES = ("sst", "stripe", "state_law")
+TAXABLE_VALUES = ("yes", "no", "reduced", "proportional")
 
 def canonical_category(category):
     """' Candy ' -> 'candy'; empty -> 'general'."""
@@ -33,7 +34,8 @@ class UnknownCategoryError(LookupError):
 @dataclass(frozen=True)
 class Rule:
     category: str
-    taxable: str        # "yes", "no", or for delivery charges "proportional"
+    taxable: str        # "yes", "no", "reduced" (the state's lower rate, e.g. for groceries),
+                        # or for delivery charges "proportional"
     description: str
     source: str
     basis: str = ""     # where the category is defined: sst, stripe or state_law
@@ -57,8 +59,8 @@ def load_taxability(files):
             state_rules = {}
             for rec in csv.DictReader(f):
                 taxable = rec["taxable"].strip().lower()
-                if taxable not in ("yes", "no", "proportional"):
-                    raise ValueError(f"{path}: taxable must be yes, no or proportional, not {taxable!r}")
+                if taxable not in TAXABLE_VALUES:
+                    raise ValueError(f"{path}: taxable must be one of {', '.join(TAXABLE_VALUES)}, not {taxable!r}")
                 basis = rec["basis"].strip()
                 if basis not in BASES:
                     raise ValueError(f"{path}: basis must be one of {', '.join(BASES)}, not {basis!r}")

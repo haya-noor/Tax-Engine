@@ -7,14 +7,16 @@ app's settings page) and TAXABILITY_FILE. The folder holds:
 - optionally an address resolver: code that finds the exact rate for a street
   address from the state's own source, with its data files.
 
-To add a state, make its folder like washington/ and add it to STATES below.
+To add a state, make its folder and add it to STATES below. A Streamlined Sales Tax
+(SST) state is one SstState line in its __init__.py (see ohio/ and
+taxengine/shared/sst_state.py); a state with its own source looks like washington/.
 """
 
-from . import ohio, washington
+from . import georgia, ohio, washington
 
-# State code -> its package. Each package has STATE, NAME, TAXABILITY_FILE and
-# optionally address_resolver(use_web_lookup).
-STATES = {washington.STATE: washington, ohio.STATE: ohio}
+# State code -> its setup: an object with STATE, NAME, TAXABILITY_FILE and optionally
+# address_resolver(use_web_lookup) and rates_ready().
+STATES = {s.STATE: s for s in (washington, ohio.SETUP, georgia.SETUP)}
 
 
 def taxability_files():

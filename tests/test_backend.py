@@ -14,6 +14,7 @@ from backend.account_store import Account, MemoryStore, SupabaseStore
 from backend.event_router import EventRouter
 from stripe_tax_webhook import verify
 from taxengine import TaxEngine
+from taxengine.states import STATES, ready_states
 from tests.test_stripe_invoice_tax import FakeStripe
 
 FIXTURES = Path(__file__).parent / "fixtures" / "rates"
@@ -262,8 +263,8 @@ class SettingsApiTest(unittest.TestCase):
     def test_get_and_save(self):
         ids = {"user_id": "usr_1", "account_id": "acct_1"}
         status, data = self.call("/settings/get", ids)
-        self.assertEqual((status, data["collect_in"], data["supported_states"]), (200, ["WA"], ["OH", "WA"]))
-        self.assertEqual(data["state_names"], {"OH": "Ohio", "WA": "Washington"})
+        self.assertEqual((status, data["collect_in"], data["supported_states"]), (200, ["WA"], ready_states()))
+        self.assertEqual(data["state_names"], {code: STATES[code].NAME for code in ready_states()})
         self.assertEqual((data["plan"]["status"], data["plan"]["days_left"]), ("trial", 90))
         status, data = self.call("/settings/save", {"collect_in": [], **ids}, ("collect_in",))
         self.assertEqual((status, data["collect_in"]), (200, []))

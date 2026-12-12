@@ -32,6 +32,10 @@ DEFAULT_RATES_DIR = Path(
 )
 
 
+class NoReducedRateError(LookupError):
+    """A product rule asks for the reduced rate, but the rate source has none."""
+
+
 class UnknownZipError(LookupError):
     """The ZIP code is not in the rate tables."""
 
@@ -60,6 +64,9 @@ class RateRow:
     layered: bool = False
     # Optional (layer, jurisdiction name) pairs, e.g. (("county", "Franklin County"),).
     jurisdictions: tuple = ()
+    # The same place's reduced rates (e.g. Georgia taxes groceries at the local rate
+    # only), as a RateRow; None where the source has no reduced rate.
+    reduced: object = None
 
 
 @dataclass(frozen=True)
@@ -243,13 +250,18 @@ class TaxEngine:
                                           f"{normalize_zip(zip_code)}")
         return self.find_rate(zip_code, state)
 
-    def calculate(self, zip_code, amount, state=None, address=None):
+    def calculate(self, zip_code, amount, state=None, address=None, reduced=False):
         """Tax on amount. Pass address (an Address) to use the street address where
-        a resolver for that state is set up."""
+        a resolver for that state is set up. reduced: use the place's reduced rate
+        (a product rule of "reduced", e.g. groceries in Georgia)."""
         amount = money(amount)
         if state and not self.collects_in(state):
             return untaxed(normalize_zip(zip_code), state.upper(), amount, self.rate_version)
         row = self.rate_for(zip_code, state, address)
+        if reduced:
+            if row.reduced is None:
+                raise NoReducedRateError(f"{row.state} has no reduced rate for ZIP {row.zip_code} in its rate source")
+            row = row.reduced
         if row.source == "zip5" or row.layered:
             names = dict(row.jurisdictions)
             layers = [
