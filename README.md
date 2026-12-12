@@ -11,7 +11,7 @@ sales tax for each line, broken down by state, county, city and special district
 - Applies each state's product rules by category (e.g. in Washington food
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
   (SST) definitions, so they mean the same in every state. Washington, Ohio,
-  Georgia and North Carolina have rules so far.
+  Georgia, North Carolina and Indiana have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -153,7 +153,9 @@ in `taxengine/states/ohio/sst-files/`, also updated by a monthly Action; see
 [taxengine/states/ohio/README.md](taxengine/states/ohio/README.md). Georgia
 and North Carolina work the same way from their own SST files (see
 [taxengine/states/georgia/README.md](taxengine/states/georgia/README.md) and
-[taxengine/states/north_carolina/README.md](taxengine/states/north_carolina/README.md)). The SST
+[taxengine/states/north_carolina/README.md](taxengine/states/north_carolina/README.md)).
+Indiana has one rate everywhere, so only its SST rate file is kept (`flat=True`; see
+[taxengine/states/indiana/README.md](taxengine/states/indiana/README.md)). The SST
 reader is shared, so another SST member state is a folder with a one-line
 `__init__.py` (`taxengine/shared/sst_state.py`) and its `taxability.csv`. There is
 no other rate table in the repo. For
@@ -232,6 +234,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
           sst-files/                the quarter's rates and tax areas, from Ohio's SST files
         georgia/                  GA only, same shape as ohio/ (see its README.md)
         north_carolina/           NC only, same shape as ohio/ (see its README.md)
+        indiana/                  IN only: one rate everywhere, from its SST rate file
     adapters/                 connections to other systems
       stripe_invoice_tax.py     puts the engine's tax on Stripe invoices
       stripe_monthly_report.py  totals the taxed Stripe invoices for a month
