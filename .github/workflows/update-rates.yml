@@ -54,6 +54,11 @@ jobs:
             command: python -m taxengine.shared.sst_update IN
             folder: taxengine/states/indiana/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: MI
+            name: Michigan
+            command: python -m taxengine.shared.sst_update MI
+            folder: taxengine/states/michigan/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
     steps:
       - uses: actions/checkout@v4
 

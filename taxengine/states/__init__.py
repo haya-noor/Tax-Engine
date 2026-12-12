@@ -12,11 +12,12 @@ To add a state, make its folder and add it to STATES below. A Streamlined Sales 
 taxengine/shared/sst_state.py); a state with its own source looks like washington/.
 """
 
-from . import georgia, indiana, north_carolina, ohio, washington
+from . import georgia, indiana, michigan, north_carolina, ohio, washington
 
 # State code -> its setup: an object with STATE, NAME, TAXABILITY_FILE and optionally
 # address_resolver(use_web_lookup) and rates_ready().
-STATES = {s.STATE: s for s in (washington, ohio.SETUP, georgia.SETUP, north_carolina.SETUP, indiana.SETUP)}
+STATES = {s.STATE: s for s in (washington, ohio.SETUP, georgia.SETUP, north_carolina.SETUP, indiana.SETUP,
+                               michigan.SETUP)}
 
 
 def taxability_files():
