@@ -79,6 +79,11 @@ jobs:
             command: python -m taxengine.shared.sst_update UT
             folder: taxengine/states/utah/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: AR
+            name: Arkansas
+            command: python -m taxengine.shared.sst_update AR
+            folder: taxengine/states/arkansas/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
     steps:
       - uses: actions/checkout@v4
 
