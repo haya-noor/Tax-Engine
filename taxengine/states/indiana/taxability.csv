@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-2/section-6-2-5-2-1/
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes; Indiana has no clothing exemption,https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-2/section-6-2-5-2-1/
+food_and_food_ingredients,sst,40030,no,Food for human consumption (IC 6-2.5-5-20),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-5/section-6-2-5-5-20/
+candy,sst,40010,yes,Candy is not exempt food (IC 6-2.5-5-20(c)),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-5/section-6-2-5-5-20/
+soft_drinks,sst,40050,yes,Soft drinks are not exempt food (IC 6-2.5-5-20(c)),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-5/section-6-2-5-5-20/
+bottled_water,sst,40060,no,Unsweetened bottled water is exempt food (IC 6-2.5-5-20),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-5/section-6-2-5-5-20/
+dietary_supplements,sst,40020,yes,Dietary supplements are not exempt food (IC 6-2.5-5-20(c)),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-5/section-6-2-5-5-20/
+prepared_food,sst,41000,yes,Prepared food is not exempt food (IC 6-2.5-5-20(c)),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-5/section-6-2-5-5-20/
+prescription_drugs,sst,51020,no,Drugs sold under a prescription (IC 6-2.5-5-19.5),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-5/section-6-2-5-5-19-5/
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription; only prescription drugs are exempt,https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-5/section-6-2-5-5-19-5/
+digital_audio_visual_works,sst,31040,yes,"Movies, shows and other video bought to keep (IC 6-2.5-4-16.4(b)); a subscription is not taxed, so tag those nontaxable",https://www.in.gov/dor/files/sib93.pdf
+digital_audio_works,sst,31070,yes,"Songs, audiobooks and other audio bought to keep (IC 6-2.5-4-16.4(b)); a subscription is not taxed, so tag those nontaxable",https://www.in.gov/dor/files/sib93.pdf
+digital_books,sst,31100,yes,"E-books bought to keep (IC 6-2.5-4-16.4(b)); a subscription is not taxed, so tag those nontaxable",https://www.in.gov/dor/files/sib93.pdf
+prewritten_software,sst,30040,yes,Prewritten (off-the-shelf) software on a physical medium (DOR Information Bulletin #8),https://www.in.gov/dor/files/sib08.pdf
+prewritten_software_electronic,sst,30050,yes,Prewritten software downloaded for a fee (DOR Information Bulletin #8),https://www.in.gov/dor/files/sib08.pdf
+software_as_a_service,stripe,txcd_10103001,no,"Software accessed remotely (SaaS) is not a retail transaction (IC 6-2.5-4-16.7, DOR Information Bulletin #8)",https://www.in.gov/dor/files/sib08.pdf
+software_as_a_service_business,stripe,txcd_10103001,no,SaaS for use in business: not taxed (IC 6-2.5-4-16.7),https://www.in.gov/dor/files/sib08.pdf
+software_as_a_service_personal,stripe,txcd_10103000,no,SaaS for personal use: not taxed (IC 6-2.5-4-16.7),https://www.in.gov/dor/files/sib08.pdf
+digital_newspapers,stripe,txcd_10304000,no,"Digital newspapers are not a specified digital product (digital books exclude newspapers and periodicals, DOR Information Bulletin #93), and Indiana taxes only those",https://www.in.gov/dor/files/sib93.pdf
+printed_newspapers,state_law,IC 6-2.5-5-17,no,Sales of newspapers are exempt (IC 6-2.5-5-17),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-5/section-6-2-5-5-17/
+delivery_charges,sst,11010,proportional,"Delivery charges are part of gross retail income (IC 6-2.5-1-5), so they are taxed in the same share as the goods delivered (by price)",https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-1/section-6-2-5-1-5/

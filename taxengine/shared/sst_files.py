@@ -340,10 +340,13 @@ class SstResolver:
     for cities, when known.
     interstate: use the rate file's interstate rate (a seller shipping from another
     state); False for the intrastate rate. In most states they are the same.
+    flat: the state has one rate everywhere and no local taxes (e.g. Indiana), so only
+    its rate file is kept and every address gets the state rate; state_name names it.
     """
 
     def __init__(self, state, state_fips, folder, county_names=None, special_names=None,
-                 special_label="District", interstate=True, today=date.today, city_names=None):
+                 special_label="District", interstate=True, today=date.today, city_names=None,
+                 flat=False, state_name=""):
         self.state = state
         self.state_fips = state_fips
         self.folder = Path(folder)
@@ -354,6 +357,8 @@ class SstResolver:
         self.special_label = special_label
         self.interstate = interstate
         self.today = today
+        self.flat = flat
+        self.state_name = state_name or state
 
     @property
     def quarters(self):
@@ -363,7 +368,7 @@ class SstResolver:
         return self._quarters
 
     def has_files(self):
-        return any(self.folder.glob("Zip5_*.csv"))
+        return any(self.folder.glob("Rates_*.csv" if self.flat else "Zip5_*.csv"))
 
     def files(self):
         """The quarter in effect today (the earliest one before any is in effect)."""
@@ -379,6 +384,9 @@ class SstResolver:
         files = self.files()
         if not files:
             return None, ""
+        if self.flat:
+            split_zip(address.zip_code)         # still a malformed ZIP is an error
+            return Jurisdictions(True, ""), "sst-state"
         # Before the first quarter starts (a state added mid-quarter, when the SST site
         # only has next quarter's files) its areas are read as of its first day. Rates
         # still use today's date: the rate file carries each rate's history.
@@ -459,7 +467,7 @@ class SstResolver:
             totals[layer] += rate
             names[layer] = f"{names[layer]} + {name}" if layer in names else name
         region = (f"{self.county_name(juris.county)} ({juris.county})" if juris.county
-                  else f"{self.state} (no county)")
+                  else self.state_name if self.flat else f"{self.state} (no county)")
         return RateRow(
             state=self.state,
             zip_code=split_zip(address.zip_code)[0],
