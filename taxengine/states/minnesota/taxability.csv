@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; Minn. Stat. 297A.62),https://www.revisor.mn.gov/statutes/cite/297A.62
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,no,"Clothing is exempt (Minn. Stat. 297A.67, subd. 8); accessories, sports and protective equipment are not, so tag those general",https://www.revisor.mn.gov/statutes/cite/297A.67
+food_and_food_ingredients,sst,40030,no,Food and food ingredients (Minn. Stat. 297A.67 subd. 2),https://www.revisor.mn.gov/statutes/cite/297A.67
+candy,sst,40010,yes,Candy is not exempt food (Minn. Stat. 297A.67 subd. 2),https://www.revisor.mn.gov/statutes/cite/297A.67
+soft_drinks,sst,40050,yes,Soft drinks are not exempt food (Minn. Stat. 297A.67 subd. 2),https://www.revisor.mn.gov/statutes/cite/297A.67
+bottled_water,sst,40060,no,Unsweetened bottled water is exempt food (Minn. Stat. 297A.67 subd. 2),https://www.revisor.mn.gov/statutes/cite/297A.67
+dietary_supplements,sst,40020,yes,Dietary supplements are not exempt food (Minn. Stat. 297A.67 subd. 2),https://www.revisor.mn.gov/statutes/cite/297A.67
+prepared_food,sst,41000,yes,Prepared food is not exempt food (Minn. Stat. 297A.67 subd. 2),https://www.revisor.mn.gov/statutes/cite/297A.67
+prescription_drugs,sst,51020,no,Drugs are exempt (Minn. Stat. 297A.67 subd. 7),https://www.revisor.mn.gov/statutes/cite/297A.67
+over_the_counter_drugs,sst,51130,no,"Over-the-counter drugs are exempt (Minn. Stat. 297A.67 subd. 7); grooming and hygiene products are not, so tag those general",https://www.revisor.mn.gov/statutes/cite/297A.67
+digital_audio_visual_works,sst,31040,yes,"Movies, shows and other video, downloaded or streamed (Minn. Stat. 297A.61 subd. 3)",https://www.revenue.state.mn.us/digital-products
+digital_audio_works,sst,31070,yes,"Songs, audiobooks and other audio, downloaded or streamed",https://www.revenue.state.mn.us/digital-products
+digital_books,sst,31100,yes,E-books,https://www.revenue.state.mn.us/digital-products
+prewritten_software,sst,30040,yes,Prewritten software is tangible personal property however it is delivered,https://www.revenue.state.mn.us/sites/default/files/2023-01/FS134.pdf
+prewritten_software_electronic,sst,30050,yes,"Prewritten software is taxed however it is delivered, downloads and periodic license fees included (Fact Sheet 134)",https://www.revenue.state.mn.us/sites/default/files/2023-01/FS134.pdf
+software_as_a_service,stripe,txcd_10103001,no,"Software only accessed on the vendor's servers is not a transfer of prewritten software (Minn. Stat. 297A.61 subd. 3(f)); DOR has no rule on SaaS by name, so check with an adviser; installed apps are taxed",https://www.revenue.state.mn.us/sites/default/files/2023-01/FS134.pdf
+software_as_a_service_business,stripe,txcd_10103001,no,SaaS for use in business: not taxed when nothing is installed,https://www.revenue.state.mn.us/sites/default/files/2023-01/FS134.pdf
+software_as_a_service_personal,stripe,txcd_10103000,no,SaaS for personal use: not taxed when nothing is installed,https://www.revenue.state.mn.us/sites/default/files/2023-01/FS134.pdf
+digital_newspapers,stripe,txcd_10304000,no,"Digital news is not taxed: e-books leave out newspapers and periodicals, and access to digital news articles is nontaxable",https://www.revenue.state.mn.us/digital-products
+printed_newspapers,state_law,Minn. Stat. 297A.68 subd. 10,no,Publications issued at least every three months and qualified newspapers (Minn. Stat. 297A.68 subd. 10),https://www.revisor.mn.gov/statutes/cite/297A.68
+delivery_charges,sst,11010,proportional,"Delivery charges are part of the sales price (Minn. Stat. 297A.61 subd. 7), so they are taxed in the same share as the goods delivered (by price)",https://www.revisor.mn.gov/statutes/cite/297A.61

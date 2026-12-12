@@ -69,6 +69,11 @@ jobs:
             command: python -m taxengine.shared.sst_update WI
             folder: taxengine/states/wisconsin/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: MN
+            name: Minnesota
+            command: python -m taxengine.shared.sst_update MN
+            folder: taxengine/states/minnesota/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
     steps:
       - uses: actions/checkout@v4
 
