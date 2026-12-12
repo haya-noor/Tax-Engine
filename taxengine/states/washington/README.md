@@ -67,7 +67,7 @@ files above and removes ended quarters:
 python -m taxengine.states.washington.dor_update
 ```
 
-A GitHub Action (`.github/workflows/update-wa-rates.yml`) runs it on the 3rd of
+A GitHub Action (`.github/workflows/update-rates.yml`) runs it on the 3rd of
 every month and opens a pull request listing the rate changes. The folder can
 hold two quarters at once: the engine uses the files in effect on the day it
 calculates, so next quarter's rates can be merged early and switch over on the

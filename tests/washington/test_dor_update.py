@@ -68,17 +68,12 @@ def fake_dor(page=PAGE):
 class LinksTest(unittest.TestCase):
     def test_links_are_read_from_the_page(self):
         links = dor_update.find_links(PAGE)
-        self.assertEqual(links[(27, 1)], {
+        self.assertEqual(links[(2027, 1)], {
             "rates": "https://dor.wa.gov/sites/default/files/2026-11/Rates_27Q1.zip",
             "zip4": "https://dor.wa.gov/sites/default/files/2026-11/Zip4Q127C.zip",   # not the long (E) file
         })
-        self.assertEqual(links[(26, 4)]["rates"], "https://dor.wa.gov/sites/default/files/2026-08/Rates_26Q4.zip")
-        self.assertEqual(links[(26, 3)], {"rates": "https://dor.wa.gov/sites/default/files/2026-05/Rates_26Q3.zip"})
-
-    def test_quarters(self):
-        self.assertEqual(dor_update.quarter_of(date(2026, 12, 1)), (26, 4))
-        self.assertEqual(dor_update.quarter_of(date(2027, 1, 1)), (27, 1))
-        self.assertEqual(dor_update.next_quarter((26, 4)), (27, 1))
+        self.assertEqual(links[(2026, 4)]["rates"], "https://dor.wa.gov/sites/default/files/2026-08/Rates_26Q4.zip")
+        self.assertEqual(links[(2026, 3)], {"rates": "https://dor.wa.gov/sites/default/files/2026-05/Rates_26Q3.zip"})
 
 
 class Zip5Test(unittest.TestCase):

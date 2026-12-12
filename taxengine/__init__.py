@@ -14,6 +14,8 @@ from .shared.tax_calculator import (
     load_rates,
     money,
     normalize_zip,
+    parse_states,
+    split_zip,
 )
 from .shared.cart_tax import CartLine, CartResult, calculate_cart
 from .shared.product_taxability import UnknownCategoryError, canonical_category, load_taxability
@@ -38,6 +40,8 @@ __all__ = [
     "load_taxability",
     "money",
     "normalize_zip",
+    "parse_states",
+    "split_zip",
     "ready_states",
     "state_names",
     "taxability_files",

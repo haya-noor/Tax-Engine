@@ -1,7 +1,6 @@
 """Checks every state folder in taxengine/states/ meets the same rules, so adding a
 state is covered by these tests without writing new ones."""
 
-import re
 import unittest
 
 from adapters.stripe_tax_codes import STRIPE_TAX_CODES

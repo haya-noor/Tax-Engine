@@ -53,7 +53,7 @@ downloaded yourself:
 
     python -m taxengine.shared.sst_update OH --rates OHR2026Q4SEP17.csv --boundary OHB2026Q4SEP17.zip
 
-A GitHub Action (`.github/workflows/update-oh-rates.yml`) runs it on the 5th of
+A GitHub Action (`.github/workflows/update-rates.yml`) runs it on the 3rd of
 every month and opens a pull request listing the rate changes. Until the folder
 holds a quarter's files, the app doesn't offer Ohio.
 

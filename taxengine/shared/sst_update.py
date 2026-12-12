@@ -21,18 +21,16 @@ and removes quarters that have ended. It prints a summary of what changed.
 """
 
 import argparse
-import csv
 import re
-import shutil
 import sys
 import tempfile
-import urllib.request
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
+from .rate_files import csv_rows, fetch, main_area, quarter_of, quarter_start, write_csv
 from .sst_files import (ADDR_COLUMNS, OPEN_END, QUARTER_FILE, ZIP4_COLUMNS, ZIP5_COLUMNS, COUNTY_TYPE,
-                        STATE_TYPE, load_sst_rates, quarter_start, read_boundary, read_text_rows)
+                        STATE_TYPE, load_sst_rates, read_boundary)
 
 SITE = "https://www.streamlinedsalestax.org"
 LISTINGS = {
@@ -41,12 +39,6 @@ LISTINGS = {
 }
 MONTHS = {m: i for i, m in enumerate(
     ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"], 1)}
-USER_AGENT = "tax-engine-rate-update/1.0"
-
-
-def _get(url, timeout=120):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    return urllib.request.urlopen(req, timeout=timeout)
 
 
 def published_files(state, kind, html):
@@ -66,13 +58,6 @@ def published_files(state, kind, html):
         if quarter not in found or posted > found[quarter][0]:
             found[quarter] = (posted, url, name)
     return {q: (url, name) for q, (_, url, name) in found.items()}
-
-
-def _write(path, columns, rows):
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(columns)
-        w.writerows(rows)
 
 
 def _zips(low, high):
@@ -96,8 +81,8 @@ def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sourc
     out_dir.mkdir(parents=True, exist_ok=True)
     day = quarter_start(quarter[:4], quarter[-1])
 
-    rows = [r for r in read_text_rows(rates_file)]
-    _write(out_dir / f"Rates_{quarter}.csv", rows[0], rows[1:]) if rows else None
+    rows = list(csv_rows(rates_file))
+    write_csv(out_dir / f"Rates_{quarter}.csv", rows[0], rows[1:]) if rows else None
     rates = load_sst_rates(rates_file)
 
     def current(rec):
@@ -129,11 +114,11 @@ def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sourc
         if len(zip_level.get(z, ())) == 1:
             key = next(iter(zip_level[z]))          # the state's own ZIP-level assignment
         else:
-            key = max(areas.items(), key=lambda kv: (kv[1], kv[0]))[0]
+            key = main_area(areas)[0]
         if len(set(areas) | zip_level.get(z, set())) > 1:
             split.add(z)
         zip5_rows.append([z, key, f"{areas.get(key, 0) / total:.4f}", day, OPEN_END])
-    _write(out_dir / f"Zip5_{quarter}.csv", ZIP5_COLUMNS, zip5_rows)
+    write_csv(out_dir / f"Zip5_{quarter}.csv", ZIP5_COLUMNS, zip5_rows)
 
     # Pass 2: ZIP+4 and street ranges, only for ZIPs that cross a tax boundary.
     zip4_rows = set()
@@ -158,8 +143,8 @@ def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sourc
         else:
             for low, high, parity, key, begin, end in ranges:
                 addr_rows.append([z, low, high, parity, pre, street, suffix, post, "", key, begin, end])
-    _write(out_dir / f"Zip4_{quarter}.csv", ZIP4_COLUMNS, sorted(zip4_rows))
-    _write(out_dir / f"Addr_{quarter}.csv", ADDR_COLUMNS, sorted(addr_rows))
+    write_csv(out_dir / f"Zip4_{quarter}.csv", ZIP4_COLUMNS, sorted(zip4_rows))
+    write_csv(out_dir / f"Addr_{quarter}.csv", ADDR_COLUMNS, sorted(addr_rows))
     (out_dir / f"Source_{quarter}.txt").write_text("\n".join(sources) + "\n", encoding="utf-8")
     return {"zips": len(zip5_rows), "split_zips": len(split), "zip4_rows": len(zip4_rows),
             "address_rows": len(addr_rows)}
@@ -180,7 +165,7 @@ def remove_ended(out_dir, today=None):
     return removed
 
 
-def rate_changes(old_file, new_file, state_fips, names=None):
+def rate_changes(old_file, new_file, names=None):
     """Lines describing state and county rate changes between two rate files."""
     old, new = load_sst_rates(old_file), load_sst_rates(new_file)
     names = names or {}
@@ -200,16 +185,16 @@ def rate_changes(old_file, new_file, state_fips, names=None):
     return out
 
 
-def update(state_package, today=None, fetch=_get):
+def update(state_package, today=None, get=fetch):
     """Download and build every published quarter that isn't here yet. Returns summary lines."""
     state = state_package.STATE
     out_dir = Path(state_package.SST_DIR)
     out_dir.mkdir(parents=True, exist_ok=True)
-    listings = {kind: published_files(state, kind, fetch(url).read().decode("utf-8", "replace"))
+    listings = {kind: published_files(state, kind, get(url).decode("utf-8", "replace"))
                 for kind, url in LISTINGS.items()}
     summary = []
     for quarter in sorted(set(listings["R"]) & set(listings["B"])):
-        if quarter_start(quarter[:4], quarter[-1]) < _current_quarter_start(today):
+        if quarter_start(quarter[:4], quarter[-1]) < quarter_start(*quarter_of(today or date.today())):
             continue        # ended
         (rates_url, rates_name), (bound_url, bound_name) = listings["R"][quarter], listings["B"][quarter]
         source = out_dir / f"Source_{quarter}.txt"
@@ -219,8 +204,7 @@ def update(state_package, today=None, fetch=_get):
             paths = []
             for url, name in ((rates_url, rates_name), (bound_url, bound_name)):
                 path = Path(tmp) / name
-                with fetch(url) as resp, open(path, "wb") as f:
-                    shutil.copyfileobj(resp, f)
+                path.write_bytes(get(url))
                 paths.append(path)
             previous = sorted(out_dir.glob("Rates_*.csv"))
             stats = build_quarter(paths[0], paths[1], state_package.STATE_FIPS, out_dir, quarter,
@@ -229,17 +213,12 @@ def update(state_package, today=None, fetch=_get):
                        f"({stats['zips']} ZIPs, {stats['split_zips']} cross a tax boundary)")
         earlier = [p for p in previous if p.name != f"Rates_{quarter}.csv"]
         if earlier:
-            changes = rate_changes(earlier[-1], out_dir / f"Rates_{quarter}.csv", state_package.STATE_FIPS,
+            changes = rate_changes(earlier[-1], out_dir / f"Rates_{quarter}.csv",
                                    getattr(state_package, "COUNTY_NAMES", {}))
             summary += [f"  {c}" for c in changes] or ["  no state or county rate changes"]
     removed = remove_ended(out_dir, today)
     summary += [f"{state} {q}: removed (ended)" for q in removed]
     return summary
-
-
-def _current_quarter_start(today=None):
-    today = today or date.today()
-    return quarter_start(today.year, (today.month - 1) // 3 + 1)
 
 
 def main(argv=None):

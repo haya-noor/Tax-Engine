@@ -19,7 +19,6 @@ from datetime import datetime, timedelta, timezone
 
 TRIAL_DAYS = 90     # about 3 months
 TRIAL, PAID, FREE = "trial", "paid", "free"
-PLANS = (TRIAL, PAID, FREE)
 
 
 def now_utc():

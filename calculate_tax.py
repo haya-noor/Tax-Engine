@@ -11,7 +11,7 @@ import argparse
 import logging
 import sys
 
-from taxengine import DEFAULT_RATES_DIR, Address, CartLine, TaxEngine, address_resolvers, calculate_cart
+from taxengine import DEFAULT_RATES_DIR, Address, CartLine, TaxEngine, address_resolvers, calculate_cart, parse_states
 
 
 def main():
@@ -29,7 +29,7 @@ def main():
     args = parser.parse_args()
     logging.basicConfig(format="note: %(message)s")
 
-    collect_in = args.collect_in.split(",") if args.collect_in else None
+    collect_in = parse_states(args.collect_in)
     try:
         resolvers = address_resolvers(use_web_lookup=bool(args.street))
         engine = TaxEngine(args.rates_dir, collect_in=collect_in, resolvers=resolvers)
