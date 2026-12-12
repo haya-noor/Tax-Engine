@@ -3,7 +3,6 @@ from decimal import Decimal
 from pathlib import Path
 
 from taxengine import CartLine, TaxEngine, UnknownCategoryError, calculate_cart, load_taxability, taxability_files
-from adapters.stripe_tax_codes import STRIPE_TAX_CODES
 from taxengine.shared.product_taxability import rule_for
 
 FIXTURES = Path(__file__).parent / "fixtures" / "rates"
@@ -66,34 +65,22 @@ class StatesWithoutRulesTest(unittest.TestCase):
 
 
 class WashingtonRuleFileTest(unittest.TestCase):
-    def test_every_rule_is_valid_and_cites_a_source(self):
+    """Washington's own answers. Checks every state shares (sources, Stripe codes) are in test_states.py."""
+
+    def test_washington_rules(self):
         rules = load_taxability(taxability_files())["WA"]
-        self.assertIn("general", rules)
         self.assertEqual(rules["delivery_charges"].taxable, "proportional")
         self.assertEqual(rules["food_and_food_ingredients"].taxable, "no")
         self.assertEqual(rules["candy"].taxable, "no")
         self.assertEqual((rules["candy"].basis, rules["candy"].ref), ("sst", "40010"))
-        for rule in rules.values():
-            self.assertTrue(rule.source.startswith("https://"), rule.category)
+        self.assertTrue(rules["printed_newspapers"].ref.startswith("RCW "))
 
-    def test_every_category_comes_from_an_official_source(self):
+    def test_unofficial_names_are_refused_not_guessed(self):
         rules = load_taxability(taxability_files())
-        for name, rule in rules["WA"].items():
-            if rule.basis == "sst":
-                self.assertTrue(rule.ref.isdigit(), name)
-            elif rule.basis == "stripe":
-                self.assertRegex(rule.ref, r"^txcd_\d{8}$", name)
-            else:
-                self.assertEqual(rule.basis, "state_law", name)
-                self.assertTrue(rule.ref.startswith("RCW "), name)
         with self.assertRaises(UnknownCategoryError):
-            rule_for(rules, "WA", "groceries")     # unofficial names are refused, not guessed
+            rule_for(rules, "WA", "groceries")
         self.assertEqual(rule_for(rules, "WA", " Candy ").category, "candy")
 
-    def test_every_mapped_stripe_code_has_a_washington_rule(self):
-        rules = load_taxability(taxability_files())["WA"]
-        for code, category in STRIPE_TAX_CODES.items():
-            self.assertIn(category, rules, code)
 
 if __name__ == "__main__":
     unittest.main()

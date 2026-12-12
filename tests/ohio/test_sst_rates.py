@@ -141,7 +141,7 @@ class UpdateTest(unittest.TestCase):
             new = tmp / "new.csv"
             new.write_text(RATES.read_text().replace(".01250,.01250,.01250,.01250,20191001,99991231\n39,00,041",
                                                      ".01500,.01500,.01500,.01500,20191001,99991231\n39,00,041", 1))
-            self.assertEqual(rate_changes(RATES, new, "39", ohio.COUNTY_NAMES),
+            self.assertEqual(rate_changes(RATES, new, ohio.COUNTY_NAMES),
                              ["Franklin County: 0.01250 -> 0.01500"])
 
 

@@ -37,10 +37,6 @@ class Account:
     def active(self):
         return self.status == ACTIVE
 
-    def to_row(self):
-        return {"account_id": self.account_id, "status": self.status, "livemode": self.livemode,
-                "install_id": self.install_id or None, "collect_in": list(self.collect_in)}
-
     @classmethod
     def from_row(cls, row):
         # plan and trial_ends_at come from 002_plans.sql; before it is run they are missing.

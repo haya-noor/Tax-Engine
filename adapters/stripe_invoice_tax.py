@@ -57,12 +57,6 @@ def invoice_street_address(invoice):
     return Address(address.get("line1") or "", address.get("city") or "", address["state"], address["postal_code"])
 
 
-def invoice_address(invoice):
-    """The (ZIP code, state) to tax."""
-    address = invoice_street_address(invoice)
-    return address.zip_code, address.state
-
-
 def taxable_cents(line):
     """The line's amount after discounts, in cents."""
     discounts = sum(d["amount"] for d in line.get("discount_amounts") or [])

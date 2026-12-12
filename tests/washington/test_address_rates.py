@@ -71,7 +71,7 @@ class Zip4FileTest(unittest.TestCase):
         self.assertEqual(load_location_rates(DOR / "Rates_sample.csv")["1704"].name, "Bellevue")
 
     def test_files_without_headers_any_names_in_subfolders(self):
-        import shutil, tempfile
+        import tempfile
         with tempfile.TemporaryDirectory() as tmp:
             # Each in its own subfolder, as unzipping on Windows does.
             for src, dst in (("Rates_sample.csv", "Rates_26Q4/a.txt"), ("Zip4_sample.csv", "Zip4Q426C/b.csv")):

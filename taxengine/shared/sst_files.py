@@ -34,16 +34,15 @@ Each SST state's folder sets it up with its own code, FIPS number and names
 """
 
 import csv
-import io
 import logging
 import re
-import zipfile
 from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from .tax_calculator import RateRow, normalize_zip
+from .rate_files import csv_rows, in_effect, quarter_start
+from .tax_calculator import RateRow, split_zip
 
 log = logging.getLogger(__name__)
 
@@ -68,25 +67,10 @@ def _date8(text):
     return (text or "").strip() or OPEN_END
 
 
-def read_text_rows(path):
-    """CSV rows from a .csv/.txt file, or from the one CSV inside a .zip."""
-    path = Path(path)
-    if path.suffix.lower() == ".zip":
-        with zipfile.ZipFile(path) as z:
-            names = [n for n in z.namelist() if n.lower().endswith((".csv", ".txt"))]
-            if not names:
-                raise ValueError(f"{path}: no CSV inside")
-            with z.open(names[0]) as f:
-                yield from csv.reader(io.TextIOWrapper(f, encoding="utf-8-sig", newline=""))
-        return
-    with open(path, newline="", encoding="utf-8-sig") as f:
-        yield from csv.reader(f)
-
-
 def load_sst_rates(path):
     """Read an SST rate file into {(jtype, fips): [SstRate, ...]}. Header rows are skipped."""
     out = {}
-    for row in read_text_rows(path):
+    for row in csv_rows(path):
         row = [c.strip() for c in row]
         if len(row) < 9 or not row[0].isdigit():
             continue
@@ -196,7 +180,7 @@ def parse_boundary_row(row, state_fips):
 
 
 def read_boundary(path, state_fips):
-    for row in read_text_rows(path):
+    for row in csv_rows(path):
         rec = parse_boundary_row(row, state_fips)
         if rec:
             yield rec
@@ -253,12 +237,6 @@ def parse_street(line1):
     return Street(int(number.group(1)), pre, " ".join(tokens), suffix, post)
 
 
-def zip5_of(zip_code):
-    """'43017-1234', '430171234' or '43017' -> '43017'."""
-    digits = "".join(c for c in str(zip_code) if c.isdigit())
-    return digits[:5] if len(digits) == 9 else normalize_zip(zip_code)
-
-
 def _number(text):
     found = re.match(r"^\d+", text or "")
     return int(found.group(0)) if found else None
@@ -305,10 +283,6 @@ class SstQuarter:
     zip5: dict = field(default_factory=dict)        # {zip: [row, ...]}
     zip4: dict = field(default_factory=dict)        # {zip: [row, ...]}
     addr: dict = field(default_factory=dict)        # {zip: [row, ...]}
-
-
-def quarter_start(year, quarter):
-    return f"{year}{(int(quarter) - 1) * 3 + 1:02d}01"
 
 
 def load_quarters(folder):
@@ -365,11 +339,7 @@ class SstResolver:
 
     def files(self):
         """The quarter in effect today (the earliest one before any is in effect)."""
-        if not self.quarters:
-            return None
-        day = self.today().strftime("%Y%m%d")
-        current = [q for q in self.quarters if q.effective <= day]
-        return current[-1] if current else self.quarters[0]
+        return in_effect(self.quarters, self.today())
 
     @property
     def strict(self):
@@ -382,9 +352,7 @@ class SstResolver:
         if not files:
             return None, ""
         day = self.today().strftime("%Y%m%d")
-        digits = "".join(c for c in str(address.zip_code) if c.isdigit())
-        zip5 = zip5_of(address.zip_code)
-        plus4 = digits[5:9] if len(digits) == 9 else ""
+        zip5, plus4 = split_zip(address.zip_code)
 
         street = parse_street(address.line1) if address.line1 else None
         if street and zip5 in files.addr:
@@ -457,7 +425,7 @@ class SstResolver:
                   else f"{self.state} (no county)")
         return RateRow(
             state=self.state,
-            zip_code=zip5_of(address.zip_code),
+            zip_code=split_zip(address.zip_code)[0],
             region=region,
             combined=sum(totals.values()),
             state_rate=totals["state"],

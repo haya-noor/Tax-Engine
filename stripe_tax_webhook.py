@@ -42,7 +42,7 @@ from adapters.stripe_invoice_tax import EVENTS
 from backend.account_store import SupabaseStore
 from backend.event_router import INSTALL_EVENTS, UNINSTALL_EVENTS, EventRouter
 from backend.settings_api import SETTINGS_PATHS, handle_settings
-from taxengine import TaxEngine, address_resolvers
+from taxengine import TaxEngine, address_resolvers, parse_states
 
 PORT = int(os.environ.get("PORT", "4242"))
 HOST = os.environ.get("HOST", "localhost")    # 0.0.0.0 when hosted
@@ -59,6 +59,29 @@ def verify(payload, signature, secrets):
     raise stripe.SignatureVerificationError("no matching signing secret", signature)
 
 
+class BaseHandler(BaseHTTPRequestHandler):
+    """Replies with CORS headers, so the app's settings screen (another origin) can read them.
+    Every settings request is authenticated by its Stripe signature, so any origin is fine."""
+
+    def do_OPTIONS(self):
+        # CORS preflight from the settings screen in the Stripe Dashboard.
+        self.send_response(204)
+        self.cors_headers()
+        self.end_headers()
+
+    def cors_headers(self):
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Stripe-Signature")
+
+    def reply(self, code, text, content_type="text/plain"):
+        self.send_response(code)
+        self.send_header("Content-Type", content_type)
+        self.cors_headers()
+        self.end_headers()
+        self.wfile.write(text.encode())
+
+
 def make_handler(router, webhook_secrets, app_secret=None):
     """The HTTP handler: Stripe webhooks on /webhook, the app's settings screen on /settings/*.
 
@@ -67,16 +90,10 @@ def make_handler(router, webhook_secrets, app_secret=None):
     if isinstance(webhook_secrets, str):
         webhook_secrets = [webhook_secrets]
 
-    class Handler(BaseHTTPRequestHandler):
+    class Handler(BaseHandler):
         def do_GET(self):
             # Health check for the hosting service: "is the server up?"
             self.reply(200, "tax engine webhook: ok" + (" (live mode on)" if router.live_enabled else ""))
-
-        def do_OPTIONS(self):
-            # CORS preflight from the settings screen in the Stripe Dashboard.
-            self.send_response(204)
-            self.cors_headers()
-            self.end_headers()
 
         def do_POST(self):
             path = self.path.split("?")[0]
@@ -104,19 +121,6 @@ def make_handler(router, webhook_secrets, app_secret=None):
             if note:
                 print(note, flush=True)
             self.reply(200, "ok")
-
-        def cors_headers(self):
-            # Every settings request is authenticated by its Stripe signature, so any origin is fine.
-            self.send_header("Access-Control-Allow-Origin", "*")
-            self.send_header("Access-Control-Allow-Methods", "POST, OPTIONS")
-            self.send_header("Access-Control-Allow-Headers", "Content-Type, Stripe-Signature")
-
-        def reply(self, code, text, content_type="text/plain"):
-            self.send_response(code)
-            self.send_header("Content-Type", content_type)
-            self.cors_headers()
-            self.end_headers()
-            self.wfile.write(text.encode())
 
     return Handler
 
@@ -156,11 +160,10 @@ def from_env():
     if live_key and not live_secrets:
         raise ValueError("Live mode needs the live endpoints' signing secrets: STRIPE_LIVE_CONNECT_WEBHOOK_SECRET"
                          " (and STRIPE_LIVE_WEBHOOK_SECRET for the platform's own live endpoint).")
-    collect_in = env("TAXENGINE_COLLECT_IN")
     # Rates by street address where a state has its own source (Washington: DOR).
     # TAXENGINE_DOR_LOOKUP=0 turns the web lookups off and uses the files and ZIP tables only.
     resolvers = address_resolvers(use_web_lookup=env("TAXENGINE_DOR_LOOKUP") != "0")
-    engine = TaxEngine(collect_in=collect_in.split(",") if collect_in else None, resolvers=resolvers)
+    engine = TaxEngine(collect_in=parse_states(env("TAXENGINE_COLLECT_IN")), resolvers=resolvers)
     supabase_url, supabase_key = env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY")
     store = SupabaseStore(supabase_url, supabase_key) if supabase_url and supabase_key else None
     secrets = [secret] + [s for s in [env("STRIPE_CONNECT_WEBHOOK_SECRET")] if s]

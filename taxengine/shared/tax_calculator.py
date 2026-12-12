@@ -123,7 +123,8 @@ class TaxResult:
 
 
 def pct(rate):
-    return f"{(rate * 100).normalize():f}%"
+    """Decimal('0.1055') or '0.1055' -> '10.55%'."""
+    return f"{(Decimal(rate) * 100).normalize():f}%"
 
 
 def money(value):
@@ -137,6 +138,20 @@ def normalize_zip(zip_code):
     if not text.isdigit() or len(text) > 5:
         raise ValueError(f"Not a valid US ZIP code: {zip_code!r}")
     return text.zfill(5)
+
+
+def split_zip(zip_code):
+    """'98004-1234' or '980041234' -> ('98004', '1234'); '98004' -> ('98004', None)."""
+    digits = "".join(c for c in str(zip_code) if c.isdigit())
+    if len(digits) == 9:
+        return digits[:5], digits[5:]
+    return normalize_zip(zip_code), None
+
+
+def parse_states(text):
+    """'WA, oh' -> ['WA', 'OH']; empty -> None (every state)."""
+    states = [s.strip().upper() for s in (text or "").split(",") if s.strip()]
+    return states or None
 
 
 def load_rates(rates_dir, states=None):

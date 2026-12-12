@@ -26,7 +26,6 @@ dor-files/ can hold more than one quarter (dor_update.py adds the next quarter
 as soon as DOR posts it); the resolver uses the files in effect on the day.
 """
 
-import csv
 import logging
 import urllib.parse
 import urllib.request
@@ -35,7 +34,8 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from ...shared.tax_calculator import Address, RateRow, normalize_zip  # noqa: F401  (Address re-exported)
+from ...shared.rate_files import csv_rows, dict_rows, in_effect
+from ...shared.tax_calculator import RateRow, split_zip
 
 # Drop DOR's quarterly files here, unzipped (.csv or .txt, any names).
 DEFAULT_DOR_DIR = Path(__file__).resolve().parent / "dor-files"
@@ -65,31 +65,14 @@ ZIP5_COLUMNS = ["ZIP", "CODE", "STATE", "LOCAL", "RATE", "SHARE", "EFF_START", "
 
 
 def _rows(path, columns):
-    """Rows of a DOR file as dicts keyed by upper-case column name.
-
-    Works with or without a header row; without one, columns gives the order.
-    """
-    with open(path, newline="", encoding="utf-8-sig") as f:
-        reader = csv.reader(f)
-        first = next(reader, None)
-        if first is None:
-            return
-        header = [c.strip().upper() for c in first]
-        if "CODE" in header:
-            keys = header
-        else:
-            keys = columns
-            yield dict(zip(keys, (c.strip() for c in first)))
-        for row in reader:
-            if row:
-                yield dict(zip(keys, (c.strip() for c in row)))
+    """Rows of a DOR file as dicts keyed by upper-case column name, with or without a header."""
+    return dict_rows(path, columns, "CODE")
 
 
 def _kind(path):
     """'rates', 'zip4', 'zip5' or None, from the header or the number of columns."""
     try:
-        with open(path, newline="", encoding="utf-8-sig") as f:
-            first = next(csv.reader(f), [])
+        first = next(csv_rows(path), [])
     except (OSError, UnicodeDecodeError):
         return None
     header = [c.strip().upper() for c in first]
@@ -113,14 +96,6 @@ def load_location_rates(path):
         code = rec["CODE"].zfill(4)
         out[code] = Location(code, rec["NAME"], Decimal(rec["STATE"]), Decimal(rec["LOCAL"]), Decimal(rec["RATE"]))
     return out
-
-
-def split_zip(zip_code):
-    """'98004-1234' or '980041234' -> ('98004', '1234'); '98004' -> ('98004', None)."""
-    digits = "".join(c for c in str(zip_code) if c.isdigit())
-    if len(digits) == 9:
-        return digits[:5], digits[5:]
-    return normalize_zip(zip_code), None
 
 
 class Zip4Table:
@@ -270,9 +245,7 @@ class WashingtonResolver:
 
     # The files in effect today. Kept as attributes for older callers and tests.
     def files(self):
-        today = self.today().strftime("%Y%m%d")
-        current = [q for q in self.quarters if q.effective <= today]
-        return current[-1] if current else self.quarters[0]
+        return in_effect(self.quarters, self.today())
 
     @property
     def zip4(self):

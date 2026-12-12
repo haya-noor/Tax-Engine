@@ -211,6 +211,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
     taxengine/                the engine (no platform code)
       shared/                   what every state uses
         tax_calculator.py         rate lookup by ZIP and the tax calculation
+        rate_files.py             what every state's rate files use: CSV/zip reading, downloads, quarters
         sst_files.py              rates by address from Streamlined Sales Tax rate and boundary files
         sst_update.py             downloads an SST state's files each quarter
         cart_tax.py               tax for a whole cart: lines, discounts, shipping

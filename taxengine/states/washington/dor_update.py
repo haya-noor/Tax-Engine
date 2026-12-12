@@ -18,41 +18,28 @@ For the current quarter and the next one (when it is posted) this writes:
 Files for quarters that have ended are removed. The engine picks the files in
 effect on the day it calculates (see address_rates.py), so next quarter's files
 can be added early. A GitHub Action runs this every month and opens a pull
-request when anything changed (.github/workflows/update-wa-rates.yml).
+request when anything changed (.github/workflows/update-rates.yml).
 """
 
 import argparse
-import csv
-import io
 import re
 import sys
 import urllib.parse
-import urllib.request
-import zipfile
 from collections import defaultdict
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from .address_rates import DEFAULT_DOR_DIR, RATES_COLUMNS, ZIP4_COLUMNS, _rows
+from ...shared.rate_files import dict_rows, fetch, main_area, next_quarter, quarter_of, unzip_csv, write_csv
+from ...shared.tax_calculator import pct
+from .address_rates import DEFAULT_DOR_DIR, RATES_COLUMNS, ZIP5_COLUMNS, ZIP4_COLUMNS, _rows
 
 PAGE = "https://dor.wa.gov/taxes-rates/sales-use-tax-rates/downloadable-database"
-ZIP5_COLUMNS = ["ZIP", "CODE", "STATE", "LOCAL", "RATE", "SHARE", "EFF_START", "EFF_END"]
-USER_AGENT = "taxengine-rate-update/1.0"
-
-
-def quarter_of(day):
-    """date(2026, 12, 1) -> (26, 4)."""
-    return day.year % 100, (day.month - 1) // 3 + 1
-
-
-def next_quarter(q):
-    yy, n = q
-    return (yy + 1, 1) if n == 4 else (yy, n + 1)
 
 
 def quarter_name(q):
-    return f"{q[0]:02d}Q{q[1]}"
+    """(2026, 4) -> '26Q4', as in DOR's file names."""
+    return f"{q[0] % 100:02d}Q{q[1]}"
 
 
 def find_links(html, base=PAGE):
@@ -68,70 +55,29 @@ def find_links(html, base=PAGE):
         url = urllib.parse.urljoin(base, href)
         m = re.fullmatch(r"Rates_(\d\d)Q([1-4])\.zip", name, flags=re.IGNORECASE)
         if m:
-            found[(int(m.group(1)), int(m.group(2)))]["rates"] = url
+            found[(2000 + int(m.group(1)), int(m.group(2)))]["rates"] = url
         m = re.fullmatch(r"Zip4Q([1-4])(\d\d)C\.zip", name, flags=re.IGNORECASE)
         if m:
-            found[(int(m.group(2)), int(m.group(1)))]["zip4"] = url
+            found[(2000 + int(m.group(2)), int(m.group(1)))]["zip4"] = url
     return dict(found)
-
-
-def fetch(url, timeout=60):
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read()
-
-
-def unzip_csv(data):
-    """The one CSV/TXT file inside a DOR zip, as text."""
-    with zipfile.ZipFile(io.BytesIO(data)) as z:
-        names = [n for n in z.namelist() if n.lower().endswith((".csv", ".txt"))]
-        if len(names) != 1:
-            raise ValueError(f"expected one CSV in the zip, found {names}")
-        return z.read(names[0]).decode("utf-8-sig")
 
 
 def zip5_rows(zip4_text):
     """Rows for Zip5_YYQn.csv from the text of DOR's short ZIP+4 file."""
-    tmp = io.StringIO(zip4_text)
     covered = defaultdict(lambda: defaultdict(int))     # zip5 -> code -> number of ZIP+4 codes
     info = {}                                           # (zip5, code) -> the row's rates and dates
-    for rec in _rows_from(tmp, ZIP4_COLUMNS):
+    for rec in dict_rows(zip4_text, ZIP4_COLUMNS, "CODE"):
         zip5, code = rec["ZIP"].zfill(5), rec["CODE"].zfill(4)
         low, high = int(rec["PLUS4_LOW"] or 0), int(rec["PLUS4_HIGH"] or 0)
         covered[zip5][code] += max(high - low + 1, 1)
         info[(zip5, code)] = rec
     out = []
     for zip5 in sorted(covered):
-        codes = covered[zip5]
-        total = sum(codes.values())
-        code = max(sorted(codes), key=lambda c: codes[c])     # most ZIP+4 codes; ties: lowest code
+        code, share = main_area(covered[zip5])
         rec = info[(zip5, code)]
-        share = (Decimal(codes[code]) / total).quantize(Decimal("0.0001"))
-        out.append([zip5, code, rec["STATE"], rec["LOCAL"], rec["TOT_RATE"], str(share),
-                    rec["EFF_START"], rec["EFF_END"]])
+        out.append([zip5, code, rec["STATE"], rec["LOCAL"], rec["TOT_RATE"],
+                    str(Decimal(share).quantize(Decimal("0.0001"))), rec["EFF_START"], rec["EFF_END"]])
     return out
-
-
-def _rows_from(f, columns):
-    """_rows() for an open text file (it takes a path)."""
-    reader = csv.reader(f)
-    first = next(reader, None)
-    if first is None:
-        return
-    header = [c.strip().upper() for c in first]
-    keys = header if "CODE" in header else columns
-    if keys is columns:
-        yield dict(zip(keys, (c.strip() for c in first)))
-    for row in reader:
-        if row:
-            yield dict(zip(keys, (c.strip() for c in row)))
-
-
-def write_csv(path, header, rows):
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(header)
-        w.writerows(rows)
 
 
 def rate_changes(old_rates, new_rates):
@@ -150,10 +96,6 @@ def rate_changes(old_rates, new_rates):
     for code in sorted(set(old) - set(new)):
         lines.append(f"{old[code]['NAME'].title()} ({code}): removed")
     return lines
-
-
-def pct(rate):
-    return f"{(Decimal(rate) * 100).normalize():f}%"
 
 
 def update(folder=DEFAULT_DOR_DIR, today=None, get=fetch, dry_run=False, log=print):
@@ -201,7 +143,7 @@ def update(folder=DEFAULT_DOR_DIR, today=None, get=fetch, dry_run=False, log=pri
 
 def _quarter_in_name(name):
     m = re.fullmatch(r"(?:Rates|Zip5)_(\d\d)Q([1-4])\.csv", name, flags=re.IGNORECASE)
-    return (int(m.group(1)), int(m.group(2))) if m else None
+    return (2000 + int(m.group(1)), int(m.group(2))) if m else None
 
 
 def _existing(folder, kind, before):
