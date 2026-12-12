@@ -378,7 +378,7 @@ class SstResolver:
 
     def __init__(self, state, state_fips, folder, county_names=None, special_names=None,
                  special_label="District", interstate=True, today=date.today, city_names=None,
-                 flat=False, state_name=""):
+                 flat=False, state_name="", single_article=None):
         self.state = state
         self.state_fips = state_fips
         self.folder = Path(folder)
@@ -391,6 +391,7 @@ class SstResolver:
         self.today = today
         self.flat = flat
         self.state_name = state_name or state
+        self.single_article = single_article      # SingleArticleCap, for Tennessee
 
     @property
     def quarters(self):
@@ -498,8 +499,12 @@ class SstResolver:
         for layer, rate, name in layers:
             totals[layer] += rate
             names[layer] = f"{names[layer]} + {name}" if layer in names else name
-        region = (f"{self.county_name(juris.county)} ({juris.county})" if juris.county
-                  else self.state_name if self.flat else f"{self.state} (no county)")
+        if juris.county:
+            region = f"{self.county_name(juris.county)} ({juris.county})"
+        elif juris.place:       # e.g. Tennessee, whose city rates are the whole local tax
+            region = self.city_names.get(juris.place, f"City {juris.place}")
+        else:
+            region = self.state_name if self.flat else f"{self.state} (no county)"
         return RateRow(
             state=self.state,
             zip_code=split_zip(address.zip_code)[0],

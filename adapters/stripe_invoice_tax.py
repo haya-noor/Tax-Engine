@@ -73,12 +73,13 @@ def tax_amounts_for(result):
     amounts = []
     for layer in result.balanced_layers():
         name = LAYER_NAME[layer.layer]
+        kind = "single article tax" if layer.single_article else "sales tax"
         amounts.append({
             "amount": to_cents(layer.tax),
-            "taxable_amount": to_cents(result.amount),
+            "taxable_amount": to_cents(result.amount if layer.taxable is None else layer.taxable),
             "tax_rate_data": {
-                "display_name": f"{name} sales tax",
-                "description": f"{name} sales tax, {result.region}",
+                "display_name": f"{name} {kind}",
+                "description": f"{name} {kind}, {result.region}",
                 "percentage": float(layer.rate * 100),
                 "inclusive": False,
                 "tax_type": "sales_tax",
@@ -139,7 +140,8 @@ def add_tax_to_invoice(client, engine, invoice_id, memo=None):
     lines = [plain(line) for line in client.v1.invoices.line_items.list(invoice_id, {"limit": 100}).auto_paging_iter()]
     lines = [line for line in lines if taxable_cents(line) > 0]    # credits and free lines carry no tax
     categories = {line["id"]: line_category(client, line) for line in lines}
-    goods = [CartLine(line["id"], to_dollars(taxable_cents(line)), category=categories[line["id"]])
+    goods = [CartLine(line["id"], to_dollars(taxable_cents(line)), category=categories[line["id"]],
+                      articles=line.get("quantity") or 1)
              for line in lines if categories[line["id"]] != SHIPPING]
 
     taxes = {t.line_id: t for t in calculate_cart(engine, zip_code, state, goods, address=address).lines}

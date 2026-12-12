@@ -48,33 +48,34 @@ Alternatively, give the product a Stripe tax code that is in the list.
 From each state's `taxengine/states/<state>/taxability.csv`. "Local tax only" and
 "food rate only" are the `reduced` rule: the rate file's food rate. Georgia and Arkansas
 exempt groceries from their state tax but not from county and city taxes; North Carolina
-taxes them at a flat 2% instead of 6.75% to 8.25%, and Utah at 3%.
+taxes them at a flat 2% instead of 6.75% to 8.25%, Utah at 3%, and Tennessee at a 4%
+state rate plus local tax.
 
-| Category | Basis | Ref | Taxed in WA? | Taxed in OH? | Taxed in GA? | Taxed in NC? | Taxed in IN? | Taxed in MI? | Taxed in NJ? | Taxed in WI? | Taxed in MN? | Taxed in UT? | Taxed in AR? |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| `general` | stripe | txcd_99999999 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `clothing` | sst | 20010 | yes | yes | yes | yes | yes | yes | no | yes | no | yes | yes |
-| `food_and_food_ingredients` | sst | 40030 | no | no | local tax only | food rate only | no | no | no | no | no | food rate only | food rate only |
-| `candy` | sst | 40010 | no | no | local tax only | yes | yes | no | yes | yes | yes | food rate only | yes |
-| `prepared_food` | sst | 41000 | yes | no, if sold to take away | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `soft_drinks` | sst | 40050 | yes | yes | local tax only | yes | yes | no | yes | yes | yes | food rate only | yes |
-| `bottled_water` | sst | 40060 | yes | no, unless sweetened | local tax only, unless sweetened | food rate only | no | no | no | no | no | food rate only | food rate only |
-| `dietary_supplements` | sst | 40020 | yes | yes | yes | yes | yes | no | no | yes | yes | yes | yes |
-| `prescription_drugs` | sst | 51020 | no | no | no | no | no | no | no | no | no | no | no |
-| `over_the_counter_drugs` | sst | 51130 | yes | yes | yes | yes | yes | yes | no | yes | no | yes | yes |
-| `digital_products` | sst | 31000 | yes | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) |
-| `digital_audio_visual_works` | sst | 31040 | yes | yes | yes, if bought to keep | yes | yes | no | yes | yes | yes | yes | yes |
-| `digital_audio_works` | sst | 31070 | yes | yes | yes, if bought to keep | yes | yes | no | yes | yes | yes | yes | yes |
-| `digital_books` | sst | 31100 | yes | yes | yes, if bought to keep | yes | yes | no | yes | yes | yes | yes | yes |
-| `prewritten_software` | sst | 30040 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `prewritten_software_electronic` | sst | 30050 | yes | yes | no | yes | yes | yes | yes | yes | yes | yes | no |
-| `nontaxable` | stripe | txcd_00000000 | no | no | no | no | no | no | no | no | no | no | no |
-| `software_as_a_service` | stripe | txcd_10103000 | yes | yes (treated as business use) | no | no | no | no | no | no | no | yes | no |
-| `software_as_a_service_business` | stripe | txcd_10103001 | yes | yes | no | no | no | no | no | no | no | yes | no |
-| `software_as_a_service_personal` | stripe | txcd_10103000 | yes | no | no | no | no | no | no | no | no | yes | no |
-| `digital_newspapers` | stripe | txcd_10304000 | no, if it is the electronic edition of a printed paper | no | yes, if bought to keep | yes, subscriptions too | no | no | no | no | no | no | no |
-| `printed_newspapers` | state_law | RCW 82.08.0253 (OH: R.C. 5739.02(B)(4); GA: Rule 560-12-2-.77; NC: S.L. 2013-316; IN: IC 6-2.5-5-17; MI: MCL 205.54a; NJ: N.J.S.A. 54:32B-8.7; WI: Wis. Stat. 77.54(15); MN: Minn. Stat. 297A.68 subd. 10; UT: Utah Code 59-12-104; AR: Rule GR-48) | no | no | yes | yes | no | no | no | no | no | no | no |
-| `delivery_charges` | sst | 11010 | in the same share as the taxed goods | in the same share as the taxed goods | in the same share as the taxed goods | in the same share as the taxed goods | in the same share as the taxed goods | no | in the same share as the taxed goods | in the same share as the taxed goods | in the same share as the taxed goods | no | in the same share as the taxed goods |
+| Category | Basis | Ref | Taxed in WA? | Taxed in OH? | Taxed in GA? | Taxed in NC? | Taxed in IN? | Taxed in MI? | Taxed in NJ? | Taxed in WI? | Taxed in MN? | Taxed in UT? | Taxed in AR? | Taxed in TN? |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `general` | stripe | txcd_99999999 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `clothing` | sst | 20010 | yes | yes | yes | yes | yes | yes | no | yes | no | yes | yes | yes |
+| `food_and_food_ingredients` | sst | 40030 | no | no | local tax only | food rate only | no | no | no | no | no | food rate only | food rate only | food rate only |
+| `candy` | sst | 40010 | no | no | local tax only | yes | yes | no | yes | yes | yes | food rate only | yes | yes |
+| `prepared_food` | sst | 41000 | yes | no, if sold to take away | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `soft_drinks` | sst | 40050 | yes | yes | local tax only | yes | yes | no | yes | yes | yes | food rate only | yes | food rate only |
+| `bottled_water` | sst | 40060 | yes | no, unless sweetened | local tax only, unless sweetened | food rate only | no | no | no | no | no | food rate only | food rate only | food rate only |
+| `dietary_supplements` | sst | 40020 | yes | yes | yes | yes | yes | no | no | yes | yes | yes | yes | yes |
+| `prescription_drugs` | sst | 51020 | no | no | no | no | no | no | no | no | no | no | no | no |
+| `over_the_counter_drugs` | sst | 51130 | yes | yes | yes | yes | yes | yes | no | yes | no | yes | yes | yes |
+| `digital_products` | sst | 31000 | yes | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) |
+| `digital_audio_visual_works` | sst | 31040 | yes | yes | yes, if bought to keep | yes | yes | no | yes | yes | yes | yes | yes | yes |
+| `digital_audio_works` | sst | 31070 | yes | yes | yes, if bought to keep | yes | yes | no | yes | yes | yes | yes | yes | yes |
+| `digital_books` | sst | 31100 | yes | yes | yes, if bought to keep | yes | yes | no | yes | yes | yes | yes | yes | yes |
+| `prewritten_software` | sst | 30040 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
+| `prewritten_software_electronic` | sst | 30050 | yes | yes | no | yes | yes | yes | yes | yes | yes | yes | no | yes |
+| `nontaxable` | stripe | txcd_00000000 | no | no | no | no | no | no | no | no | no | no | no | no |
+| `software_as_a_service` | stripe | txcd_10103000 | yes | yes (treated as business use) | no | no | no | no | no | no | no | yes | no | yes |
+| `software_as_a_service_business` | stripe | txcd_10103001 | yes | yes | no | no | no | no | no | no | no | yes | no | yes |
+| `software_as_a_service_personal` | stripe | txcd_10103000 | yes | no | no | no | no | no | no | no | no | yes | no | yes |
+| `digital_newspapers` | stripe | txcd_10304000 | no, if it is the electronic edition of a printed paper | no | yes, if bought to keep | yes, subscriptions too | no | no | no | no | no | no | no | no |
+| `printed_newspapers` | state_law | RCW 82.08.0253 (OH: R.C. 5739.02(B)(4); GA: Rule 560-12-2-.77; NC: S.L. 2013-316; IN: IC 6-2.5-5-17; MI: MCL 205.54a; NJ: N.J.S.A. 54:32B-8.7; WI: Wis. Stat. 77.54(15); MN: Minn. Stat. 297A.68 subd. 10; UT: Utah Code 59-12-104; AR: Rule GR-48; TN: Tenn. Code 67-6-329) | no | no | yes | yes | no | no | no | no | no | no | no | no |
+| `delivery_charges` | sst | 11010 | in the same share as the taxed goods | in the same share as the taxed goods | in the same share as the taxed goods | in the same share as the taxed goods | in the same share as the taxed goods | no | in the same share as the taxed goods | in the same share as the taxed goods | in the same share as the taxed goods | no | in the same share as the taxed goods | in the same share as the taxed goods |
 
 Each row also has a description and a link to its official source.
 

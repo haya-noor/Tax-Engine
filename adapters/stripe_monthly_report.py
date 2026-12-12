@@ -130,13 +130,15 @@ def credited(note, meta):
     if gross is None:
         gross = note.get("subtotal", 0)
     total_tax = sum(t.get("amount", 0) for t in taxes)
-    levels = []
+    levels, extra = [], []
     for t in taxes:
         rate = (t.get("tax_rate_details") or {}).get("tax_rate")
         levels.append(rate.get("jurisdiction_level") if isinstance(rate, dict) else None)
+        # Tennessee's single article tax is a second state-level tax on part of the same sale.
+        extra.append(isinstance(rate, dict) and "single article" in (rate.get("display_name") or ""))
     if taxes and all(levels):
         state = sum(t.get("amount", 0) for t, lv in zip(taxes, levels) if lv == "state")
-        taxable = sum(t.get("taxable_amount") or 0 for t, lv in zip(taxes, levels) if lv == "state")
+        taxable = sum(t.get("taxable_amount") or 0 for t, lv, x in zip(taxes, levels, extra) if lv == "state" and not x)
         return {"gross": gross, "taxable": taxable, "state": state, "local": total_tax - state}
     inv_state, inv_local = int(meta.get("state_tax_cents", 0)), int(meta.get("local_tax_cents", 0))
     inv_tax, inv_taxable = inv_state + inv_local, int(meta.get("taxable_cents", 0))
