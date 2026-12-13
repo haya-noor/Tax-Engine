@@ -11,6 +11,11 @@ Tax switched on), the reason is written on the invoice as the metadata key
 tax_engine_problem, so the business sees it on the invoice and on the app's
 settings page. It is removed once the tax is added.
 
+When a line gets no tax (an exempt product, or a state the business doesn't
+collect in), tax_engine_note says which line and why, e.g. "Not taxed: battery
+(software as a service business) is exempt in North Carolina". Metadata is not
+shown to the customer.
+
 Stripe's guide: https://docs.stripe.com/invoicing/taxes/manual-tax-amounts
 """
 
@@ -25,6 +30,8 @@ from .stripe_tax_codes import category_for_tax_code
 CATEGORY_KEY = "tax_category"
 RECORD_PREFIX = "tax_engine_"    # invoice metadata keys written by record_for(); read by the monthly report
 PROBLEM_KEY = RECORD_PREFIX + "problem"     # why tax could not be added; not part of the record
+NOTE_KEY = RECORD_PREFIX + "note"           # which lines got no tax and why; not part of the record
+NOTE_LIMIT = 500                            # Stripe's limit on a metadata value
 AUTOMATIC_TAX_PROBLEM = ("No tax added: 'Collect tax automatically' (Stripe Tax) is on for this invoice. "
                          "Turn it off so Tax Engine can add the tax.")
 STRIPE_LEVEL = {"state": "state", "county": "county", "city": "city", "special": "district", "local": "multiple"}
@@ -151,10 +158,12 @@ def add_tax_to_invoice(client, engine, invoice_id, memo=None):
                                       address=address).shipping
             taxes[line["id"]] = shipping
 
-    write_record(client, invoice, record_for(taxes.values(), lines, engine.rate_version))
+    by_id = {line["id"]: line for line in lines}
+    record = record_for(taxes.values(), lines, engine.rate_version)
+    record[NOTE_KEY] = untaxed_note(taxes.values(), by_id)
+    write_record(client, invoice, record)
 
     total = 0
-    by_id = {line["id"]: line for line in lines}
     for line_id, line_tax in taxes.items():
         amounts = tax_amounts_for(line_tax.tax) if line_tax.taxable else []
         total += sum(a["amount"] for a in amounts)
@@ -206,6 +215,30 @@ def record_for(line_taxes, lines, rate_version=""):
         "state_tax_cents": state, "local_tax_cents": local, "rates": rate_version,
     }
     return {RECORD_PREFIX + k: str(v) for k, v in values.items()}
+
+
+def untaxed_note(line_taxes, lines):
+    """Why lines got no tax, for the business: "" when every line is taxed.
+
+    lines: {line id: Stripe invoice line}. Shipping is left out: its rule follows
+    the goods it ships, and an untaxed shipping line is explained by them."""
+    from taxengine.states import state_names     # the adapter builds on the states, not the other way
+    names = state_names()
+    exempt, uncollected = [], set()
+    for t in line_taxes:
+        if t.category == SHIPPING or t.tax.total_tax:
+            continue
+        state = names.get(t.tax.state, t.tax.state)
+        if t.taxable:       # a taxable product in a state the business doesn't collect in
+            uncollected.add(state)
+            continue
+        label = (lines.get(t.line_id) or {}).get("description") or "a line"
+        exempt.append(f"{label} ({t.category.replace('_', ' ')}) is exempt in {state}")
+    parts = exempt + [f"the app isn't set to collect tax in {state} (App settings)" for state in sorted(uncollected)]
+    if not parts:
+        return ""
+    note = "Not taxed: " + "; ".join(parts) + "."
+    return note if len(note) <= NOTE_LIMIT else note[:NOTE_LIMIT - 3] + "..."
 
 
 def write_record(client, invoice, record):

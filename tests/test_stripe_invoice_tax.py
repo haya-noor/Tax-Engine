@@ -318,6 +318,35 @@ class InvoiceRecordTest(unittest.TestCase):
         add_tax_to_invoice(fake, engine, "in_1")                   # same again: nothing new to write
         self.assertEqual(len(fake.records), 1)
 
+    def seattle(self, lines):
+        return FakeStripe(chicago_invoice(customer_address={"postal_code": "98101", "state": "WA", "country": "US"}),
+                          lines)
+
+    def test_note_says_which_lines_are_exempt_and_where(self):
+        fake = self.seattle([{"id": "il_shirt", "amount": 4500, "description": "T-shirt",
+                              "metadata": {"tax_category": "clothing"}},
+                             {"id": "il_bread", "amount": 500, "description": "Bread",
+                              "metadata": {"tax_category": "food_and_food_ingredients"}}])
+        add_tax_to_invoice(fake, TaxEngine(FIXTURES), "in_1")
+        self.assertEqual(fake.invoice["metadata"]["tax_engine_note"],
+                         "Not taxed: Bread (food and food ingredients) is exempt in Washington.")
+
+    def test_note_names_states_the_business_does_not_collect_in(self):
+        fake = FakeStripe(chicago_invoice(), [{"id": "il_1", "amount": 5000, "description": "Lamp"}])
+        add_tax_to_invoice(fake, TaxEngine(FIXTURES, collect_in={"MA"}), "in_1")
+        self.assertEqual(fake.invoice["metadata"]["tax_engine_note"],
+                         "Not taxed: the app isn't set to collect tax in IL (App settings).")
+
+    def test_note_is_removed_once_every_line_is_taxed(self):
+        fake = self.seattle([{"id": "il_1", "amount": 500, "description": "Bread",
+                              "metadata": {"tax_category": "food_and_food_ingredients"}}])
+        engine = TaxEngine(FIXTURES)
+        add_tax_to_invoice(fake, engine, "in_1")
+        self.assertIn("Bread", fake.invoice["metadata"]["tax_engine_note"])
+        fake.lines[0]["metadata"] = {"tax_category": "clothing"}
+        add_tax_to_invoice(fake, engine, "in_1")
+        self.assertEqual(fake.invoice["metadata"]["tax_engine_note"], "")      # "" deletes it in Stripe
+
 
 class RealStripeObjectTest(unittest.TestCase):
     """Runs the adapter on real stripe.StripeObject values when the stripe package is installed."""
