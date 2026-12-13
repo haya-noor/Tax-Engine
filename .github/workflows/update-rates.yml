@@ -69,6 +69,26 @@ jobs:
             command: python -m taxengine.shared.sst_update WI
             folder: taxengine/states/wisconsin/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: MN
+            name: Minnesota
+            command: python -m taxengine.shared.sst_update MN
+            folder: taxengine/states/minnesota/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: UT
+            name: Utah
+            command: python -m taxengine.shared.sst_update UT
+            folder: taxengine/states/utah/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: AR
+            name: Arkansas
+            command: python -m taxengine.shared.sst_update AR
+            folder: taxengine/states/arkansas/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: TN
+            name: Tennessee
+            command: python -m taxengine.shared.sst_update TN
+            folder: taxengine/states/tennessee/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
     steps:
       - uses: actions/checkout@v4
 

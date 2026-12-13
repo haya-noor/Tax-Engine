@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; Utah Code 59-12-103),https://tax.utah.gov/pubs/pub-25/
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes; Utah has no clothing exemption,https://tax.utah.gov/pubs/pub-25/
+food_and_food_ingredients,sst,40030,reduced,"Grocery food is taxed at a 3% combined rate (1.75% state plus local), the rate file's food rate (Utah Code 59-12-103)",https://tax.utah.gov/pubs/pub-25/
+candy,sst,40010,reduced,"Candy is grocery food in Utah: its food definition leaves out only alcohol, tobacco and prepared food (Utah Code 59-12-102), so the 3% food rate",https://le.utah.gov/xcode/Title59/Chapter12/59-12-S102.html
+soft_drinks,sst,40050,reduced,"Soft drinks are grocery food in Utah (Utah Code 59-12-102), so the 3% food rate",https://le.utah.gov/xcode/Title59/Chapter12/59-12-S102.html
+bottled_water,sst,40060,reduced,Bottled water is grocery food: the 3% food rate,https://le.utah.gov/xcode/Title59/Chapter12/59-12-S102.html
+dietary_supplements,sst,40020,yes,"Dietary supplements: taxed at the full rate, as Publication 25 doesn't list them as grocery food, so tax is never under-collected; check with an adviser",https://tax.utah.gov/pubs/pub-25/
+prepared_food,sst,41000,yes,Prepared food is taxed at the full combined rate (Utah Code 59-12-102),https://tax.utah.gov/pubs/pub-25/
+prescription_drugs,sst,51020,no,Prescription drugs are exempt when the buyer presents a prescription (Utah Code 59-12-104),https://tax.utah.gov/pubs/pub-25/
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription; only prescription drugs are exempt,https://tax.utah.gov/pubs/pub-25/
+digital_audio_visual_works,sst,31040,yes,"Movies and video downloaded or streamed are taxed, subscriptions included (Publication 25)",https://tax.utah.gov/pubs/pub-25/
+digital_audio_works,sst,31070,yes,"Music and audio downloaded or streamed are taxed, subscriptions included (Publication 25)",https://tax.utah.gov/pubs/pub-25/
+digital_books,sst,31100,yes,E-books are taxed like their printed versions (Publication 25),https://tax.utah.gov/pubs/pub-25/
+prewritten_software,sst,30040,yes,Prewritten software is tangible personal property however it is delivered (Publication 64),https://files.tax.utah.gov/tax/forms/pubs/pub-64.pdf
+prewritten_software_electronic,sst,30050,yes,"Prewritten software is taxed however it is delivered, downloads included (Publication 64)",https://files.tax.utah.gov/tax/forms/pubs/pub-64.pdf
+software_as_a_service,stripe,txcd_10103001,yes,License fees for remotely accessed prewritten software used in Utah are taxed (Publication 64),https://files.tax.utah.gov/tax/forms/pubs/pub-64.pdf
+software_as_a_service_business,stripe,txcd_10103001,yes,SaaS for use in business: taxed (Publication 64),https://files.tax.utah.gov/tax/forms/pubs/pub-64.pdf
+software_as_a_service_personal,stripe,txcd_10103000,yes,SaaS for personal use: taxed (Publication 64),https://files.tax.utah.gov/tax/forms/pubs/pub-64.pdf
+digital_newspapers,stripe,txcd_10304000,no,"Newspapers and newspaper subscriptions are exempt, and Utah taxes digital products only when a physical copy would be taxed (Publication 25)",https://tax.utah.gov/pubs/pub-25/
+printed_newspapers,state_law,Utah Code 59-12-104,no,Sales of newspapers or newspaper subscriptions are exempt (Utah Code 59-12-104; magazines are taxed),https://tax.utah.gov/pubs/pub-25/
+delivery_charges,sst,11010,no,Delivery charges stated separately on the invoice are not taxed (Utah Code 59-12-102); Stripe invoices list shipping separately,https://tax.utah.gov/pubs/pub-25/

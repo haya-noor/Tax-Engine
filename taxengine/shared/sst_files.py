@@ -36,8 +36,10 @@ Each SST state's folder sets it up with its own code, FIPS number and names
 import csv
 import logging
 import re
+import sys
 from dataclasses import dataclass, field, replace
 from datetime import date
+from functools import lru_cache
 from decimal import Decimal
 from pathlib import Path
 
@@ -300,8 +302,30 @@ QUARTER_FILE = re.compile(r"^(Rates|Zip5|Zip4|Addr)_(\d{4})Q([1-4])\.csv$")
 
 
 def _dict_rows(path):
+    """The rows of a derived file, read by column name (rec["JURIS"]). Each row is a tuple
+    with its text shared (interned) across rows: a state like Arkansas has 850,000 rows,
+    and dicts of separate strings would take several times the memory."""
     with open(path, newline="", encoding="utf-8") as f:
-        yield from csv.DictReader(f)
+        reader = csv.reader(f)
+        header = next(reader, None)
+        if not header:
+            return
+        row_type = _row_type(tuple(header))
+        for row in reader:
+            yield row_type(sys.intern(v) for v in row)
+
+
+@lru_cache(maxsize=None)
+def _row_type(columns):
+    index = {name: i for i, name in enumerate(columns)}
+
+    class Row(tuple):
+        __slots__ = ()
+
+        def __getitem__(self, key):
+            return tuple.__getitem__(self, index[key] if isinstance(key, str) else key)
+
+    return Row
 
 
 def _in_effect(rec, day):
@@ -354,7 +378,7 @@ class SstResolver:
 
     def __init__(self, state, state_fips, folder, county_names=None, special_names=None,
                  special_label="District", interstate=True, today=date.today, city_names=None,
-                 flat=False, state_name=""):
+                 flat=False, state_name="", single_article=None):
         self.state = state
         self.state_fips = state_fips
         self.folder = Path(folder)
@@ -367,6 +391,7 @@ class SstResolver:
         self.today = today
         self.flat = flat
         self.state_name = state_name or state
+        self.single_article = single_article      # SingleArticleCap, for Tennessee
 
     @property
     def quarters(self):
@@ -474,8 +499,12 @@ class SstResolver:
         for layer, rate, name in layers:
             totals[layer] += rate
             names[layer] = f"{names[layer]} + {name}" if layer in names else name
-        region = (f"{self.county_name(juris.county)} ({juris.county})" if juris.county
-                  else self.state_name if self.flat else f"{self.state} (no county)")
+        if juris.county:
+            region = f"{self.county_name(juris.county)} ({juris.county})"
+        elif juris.place:       # e.g. Tennessee, whose city rates are the whole local tax
+            region = self.city_names.get(juris.place, f"City {juris.place}")
+        else:
+            region = self.state_name if self.flat else f"{self.state} (no county)"
         return RateRow(
             state=self.state,
             zip_code=split_zip(address.zip_code)[0],

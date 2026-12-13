@@ -19,6 +19,7 @@ class CartLine:
     quantity: int = 1
     discount: Decimal = Decimal("0")     # total discount on the line, not per unit
     category: str = GENERAL
+    articles: int = 0       # single articles on the line, if not quantity (see SingleArticleCap)
 
     @property
     def net(self):
@@ -64,7 +65,8 @@ def calculate_cart(engine, zip_code, state, lines, shipping=0, address=None):
     """
     state = state.upper()
     zip_code = normalize_zip(zip_code)
-    results = [_tax_line(engine, zip_code, state, line.id, line.net, line.category, address) for line in lines]
+    results = [_tax_line(engine, zip_code, state, line.id, line.net, line.category, address,
+                         line.articles or line.quantity) for line in lines]
 
     shipping_tax = None
     shipping = money(shipping)
@@ -82,10 +84,14 @@ def calculate_cart(engine, zip_code, state, lines, shipping=0, address=None):
     )
 
 
-def _tax_line(engine, zip_code, state, line_id, amount, category, address=None):
+def _tax_line(engine, zip_code, state, line_id, amount, category, address=None, articles=None):
     rule = rule_for(engine.taxability, state, category)
     if rule.taxable in ("yes", "reduced"):
-        tax = engine.calculate(zip_code, amount, state=state, address=address, reduced=rule.taxable == "reduced")
+        cap = engine.single_article(state)
+        if not cap or rule.category in cap.uncapped:
+            articles = None         # local rates on the whole amount (shipping, services, digital goods)
+        tax = engine.calculate(zip_code, amount, state=state, address=address, reduced=rule.taxable == "reduced",
+                               articles=articles)
         return LineTax(line_id, rule.category, True, tax)
     reason = f"exempt: {rule.category}"
     return LineTax(line_id, rule.category, False, untaxed(zip_code, state, amount, engine.rate_version, reason))

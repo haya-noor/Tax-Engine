@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; Ark. Code 26-52-301),https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing is taxed except during the annual sales tax holiday (Ark. Code 26-52-444),https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+food_and_food_ingredients,sst,40030,reduced,"Food and food ingredients: no state tax since January 1, 2026, but city and county taxes apply (Ark. Code 26-52-317), so taxed at the file's food rate",https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+candy,sst,40010,yes,Candy is taxed at the full rate (Act 141 of 2017),https://www.dfa.arkansas.gov/wp-content/uploads/CandySoftDrinkDigitalProducts.pdf
+soft_drinks,sst,40050,yes,Soft drinks are taxed at the full rate (Act 141 of 2017),https://www.dfa.arkansas.gov/wp-content/uploads/CandySoftDrinkDigitalProducts.pdf
+bottled_water,sst,40060,reduced,Unsweetened water is food: local taxes only (Act 141 of 2017),https://www.dfa.arkansas.gov/wp-content/uploads/CandySoftDrinkDigitalProducts.pdf
+dietary_supplements,sst,40020,yes,Dietary supplements are not food (Ark. Code 26-52-103),https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+prepared_food,sst,41000,yes,Prepared food is taxed at the full rate,https://www.dfa.arkansas.gov/wp-content/uploads/CandySoftDrinkDigitalProducts.pdf
+prescription_drugs,sst,51020,no,Prescription drugs are exempt (Ark. Code 26-52-406),https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription is taxed (Ark. Code 26-52-406),https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+digital_audio_visual_works,sst,31040,yes,"Movies, shows and other video delivered electronically (Act 141 of 2017, Ark. Code 26-52-301)",https://www.dfa.arkansas.gov/wp-content/uploads/CandySoftDrinkDigitalProducts.pdf
+digital_audio_works,sst,31070,yes,"Songs, ringtones, audiobooks and other audio delivered electronically (Act 141 of 2017)",https://www.dfa.arkansas.gov/wp-content/uploads/CandySoftDrinkDigitalProducts.pdf
+digital_books,sst,31100,yes,E-books delivered electronically (Act 141 of 2017),https://www.dfa.arkansas.gov/wp-content/uploads/CandySoftDrinkDigitalProducts.pdf
+prewritten_software,sst,30040,yes,Prewritten software on a physical medium (Ark. Code 26-52-304),https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+prewritten_software_electronic,sst,30050,no,Prewritten software delivered electronically is not taxed (Ark. Code 26-52-304; SST taxability matrix),https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+software_as_a_service,stripe,txcd_10103001,no,Software used online (SaaS) is not a sale of tangible property or a taxable service in Arkansas,https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+software_as_a_service_business,stripe,txcd_10103001,no,SaaS for use in business: not taxed,https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+software_as_a_service_personal,stripe,txcd_10103000,no,SaaS for personal use: not taxed,https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+digital_newspapers,stripe,txcd_10304000,no,"Newspapers are exempt (Rule GR-48), and Arkansas taxes only digital audio, video, books and codes",https://www.law.cornell.edu/regulations/arkansas/006-05-06-Ark-Code-R-005-GR-48
+printed_newspapers,state_law,Ark. Code R. GR-48,no,Newspapers are exempt (Arkansas Gross Receipts Tax Rule GR-48),https://www.law.cornell.edu/regulations/arkansas/006-05-06-Ark-Code-R-005-GR-48
+delivery_charges,sst,11010,proportional,"Delivery charges are part of the sales price (Ark. Code 26-52-103), so they are taxed in the same share as the goods delivered (by price)",https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf

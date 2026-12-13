@@ -12,7 +12,7 @@ adapters outside this package that call TaxEngine.calculate().
 
 import csv
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
@@ -30,6 +30,18 @@ DEFAULT_RATES_DIR = Path(
         Path(__file__).resolve().parents[2] / "data" / "zip5",
     )
 )
+
+
+@dataclass(frozen=True)
+class SingleArticleCap:
+    """Tennessee's single article rule: local taxes apply only to the first local_cap of
+    each article's price, and a state single article tax of band_rate applies to the part
+    between local_cap and band_top. uncapped: product categories taxed in full by local
+    rates (e.g. digital products and services)."""
+    local_cap: Decimal
+    band_top: Decimal
+    band_rate: Decimal
+    uncapped: frozenset = frozenset()
 
 
 class NoReducedRateError(LookupError):
@@ -84,6 +96,8 @@ class LayerTax:
     rate: Decimal
     tax: Decimal
     jurisdiction: str = ""      # the body that levies it, e.g. "Franklin County", when the source names it
+    taxable: object = None      # the amount this layer taxes, when it isn't the whole amount (Decimal)
+    single_article: bool = False    # Tennessee's state single article tax (see SingleArticleCap)
 
 
 @dataclass(frozen=True)
@@ -112,7 +126,7 @@ class TaxResult:
         if diff:
             i = max(range(len(layers)), key=lambda i: layers[i].rate)
             big = layers[i]
-            layers[i] = LayerTax(big.layer, big.rate, big.tax + diff, big.jurisdiction)
+            layers[i] = replace(big, tax=big.tax + diff)
         return layers
 
     def __str__(self):
@@ -250,10 +264,23 @@ class TaxEngine:
                                           f"{normalize_zip(zip_code)}")
         return self.find_rate(zip_code, state)
 
-    def calculate(self, zip_code, amount, state=None, address=None, reduced=False):
+    def _single_article(self, row, amount, layers, cap, articles):
+        layers = _capped_layers(amount, layers, cap, articles)
+        return TaxResult(
+            zip_code=row.zip_code, state=row.state, region=row.region, amount=amount,
+            combined_rate=row.combined, total_tax=sum((l.tax for l in layers), money(0)), layers=layers,
+            rate_version=row.version or self.rate_version, source=row.source)
+
+    def single_article(self, state):
+        """The state's SingleArticleCap (Tennessee), or None."""
+        return getattr(self.resolvers.get((state or "").upper()), "single_article", None)
+
+    def calculate(self, zip_code, amount, state=None, address=None, reduced=False, articles=None):
         """Tax on amount. Pass address (an Address) to use the street address where
         a resolver for that state is set up. reduced: use the place's reduced rate
-        (a product rule of "reduced", e.g. groceries in Georgia)."""
+        (a product rule of "reduced", e.g. groceries in Georgia). articles: how many
+        single articles amount is for, in a state with a single article rule (Tennessee);
+        None taxes the whole amount at every rate."""
         amount = money(amount)
         if state and not self.collects_in(state):
             return untaxed(normalize_zip(zip_code), state.upper(), amount, self.rate_version)
@@ -269,6 +296,9 @@ class TaxEngine:
                 for layer, rate in (("state", row.state_rate), ("county", row.county_rate),
                                     ("city", row.city_rate), ("special", row.special_rate))
             ]
+            cap = self.single_article(row.state) if articles else None
+            if cap:
+                return self._single_article(row, amount, layers, cap, articles)
         else:
             local = row.combined - row.state_rate
             layers = [
@@ -288,6 +318,19 @@ class TaxEngine:
             rate_version=row.version or self.rate_version,
             source=row.source,
         )
+
+
+def _capped_layers(amount, layers, cap, articles):
+    """Layers under a single article rule: the state rate on the whole amount, local rates
+    on the first cap.local_cap of each article, and the state single article tax."""
+    per_article = amount / articles
+    local_base = money(min(per_article, cap.local_cap) * articles)
+    band = money(max(Decimal(0), min(per_article, cap.band_top) - cap.local_cap) * articles)
+    out = [l if l.layer == "state" or local_base == amount else
+           LayerTax(l.layer, l.rate, money(local_base * l.rate), l.jurisdiction, local_base) for l in layers]
+    if band:
+        out.append(LayerTax("state", cap.band_rate, money(band * cap.band_rate), "", band, single_article=True))
+    return out
 
 
 def untaxed(zip_code, state, amount, rate_version="", reason="not collected in this state"):
