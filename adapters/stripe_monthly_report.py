@@ -21,7 +21,7 @@ import csv
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
-from .stripe_invoice_tax import PROBLEM_KEY, RECORD_PREFIX, plain
+from .stripe_invoice_tax import NOTE_KEY, PROBLEM_KEY, RECORD_PREFIX, plain
 
 REPORTED = {"open", "paid", "uncollectible"}     # finalized; "void" and "draft" are not sales
 
@@ -62,7 +62,7 @@ def finalized_at(invoice):
 def record_of(invoice):
     """The engine's record on an invoice (record_for() in stripe_invoice_tax.py), without the prefix."""
     return {k[len(RECORD_PREFIX):]: v for k, v in (invoice.get("metadata") or {}).items()
-            if k.startswith(RECORD_PREFIX) and k != PROBLEM_KEY}
+            if k.startswith(RECORD_PREFIX) and k not in (PROBLEM_KEY, NOTE_KEY)}
 
 
 def build_report(invoices, year, month, state=None, credit_notes=()):
