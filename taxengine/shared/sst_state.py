@@ -23,7 +23,7 @@ class SstState:
     address_resolver() and rates_ready(), plus what sst_update.py needs."""
 
     def __init__(self, code, name, fips, folder, special_label="District", special_names=None,
-                 city_names=None, flat=False):
+                 city_names=None, flat=False, zip_level=True):
         folder = Path(folder)
         self.STATE = code
         self.NAME = name
@@ -35,6 +35,10 @@ class SstState:
         self.special_names = special_names or {}
         self.city_names = city_names or {}
         self.flat = flat        # one rate everywhere, no local taxes: only the rate file is needed
+        # ZIP-only lookups in a ZIP that crosses a tax line: True uses the state's own
+        # ZIP-level record (the lowest rate, as SST sets it); False the area covering most
+        # of the ZIP, for states whose ZIP-level records leave out big local taxes.
+        self.zip_level = zip_level
 
     def address_resolver(self, use_web_lookup=False):     # noqa: ARG002  (SST files need no web lookup)
         """Rates from the files in sst-files/. The boundary files already place street
