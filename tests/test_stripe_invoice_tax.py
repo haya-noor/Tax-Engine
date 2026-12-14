@@ -176,6 +176,19 @@ class StripeCategoriesTest(unittest.TestCase):
             fake.product_data["prod_1"] = {"tax_code": code}
             self.assertEqual(line_category(fake, self.product_line("prod_1")), category)
 
+    def test_food_and_drink_codes(self):
+        fake = FakeStripe(self.seattle_invoice(), [])
+        for code, category in [("txcd_40040000", "food_and_food_ingredients"), ("txcd_40060003", "prepared_food"),
+                               ("txcd_40100001", "candy"), ("txcd_40100002", "food_and_food_ingredients"),
+                               ("txcd_41040002", "soft_drinks"), ("txcd_41030001", "bottled_water")]:
+            fake.product_data["prod_1"] = {"tax_code": code}
+            self.assertEqual(line_category(fake, self.product_line("prod_1")), category)
+
+    def test_grocery_code_is_exempt_in_washington(self):
+        fake = FakeStripe(self.seattle_invoice(), [self.product_line("prod_bread")])
+        fake.product_data["prod_bread"] = {"tax_code": "txcd_40040000"}
+        self.assertEqual(add_tax_to_invoice(fake, self.engine, "in_1"), 0)
+
     def test_older_price_shape_and_expanded_tax_code(self):
         fake = FakeStripe(self.seattle_invoice(), [])
         fake.product_data["prod_1"] = {"tax_code": {"id": "txcd_30011000"}}
