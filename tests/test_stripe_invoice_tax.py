@@ -56,6 +56,9 @@ class FakeStripe:
         return FakePage(StripeLike(line) for line in self.lines)
 
     def update(self, invoice_id, line_id_or_params, params=None):
+        if params is None and "automatic_tax" in line_id_or_params:     # invoices.update(id, {"automatic_tax": ...})
+            self.invoice["automatic_tax"] = line_id_or_params["automatic_tax"]
+            return
         if params is None:      # invoices.update(invoice_id, {"metadata": ...})
             self.records.append(line_id_or_params["metadata"])
             self.invoice.setdefault("metadata", {}).update(line_id_or_params["metadata"])
@@ -216,6 +219,24 @@ class WebhookEventTest(unittest.TestCase):
         event["data"]["object"]["metadata"] = fake.records[0]
         handle_event(fake, self.engine, event, {})
         self.assertEqual(len(fake.records), 1)
+
+    def test_new_stripe_tax_draft_is_switched_to_this_engine(self):
+        fake = FakeStripe(chicago_invoice(automatic_tax={"enabled": True}), [{"id": "il_1", "amount": 10000}])
+        event = self.event("invoice.created", chicago_invoice(automatic_tax={"enabled": True}))
+        note = handle_event(fake, self.engine, event, {})
+        self.assertEqual(fake.invoice["automatic_tax"], {"enabled": False})
+        self.assertEqual(sum(a["amount"] for a in fake.updates["il_1"]), 1050)
+        self.assertIn("10.50", note)
+        self.assertNotIn("tax_engine_problem", fake.invoice.get("metadata") or {})
+
+    def test_stale_tax_from_another_server_is_replaced(self):
+        # This server last wrote the tax for $100; another one then wrote it for $1,000
+        # (the quantity went up and back down). The line now shows the $1,000 tax.
+        line = {"id": "il_1", "amount": 10000, "taxes": [{"amount": 10500, "taxable_amount": 100000}]}
+        fake = FakeStripe(chicago_invoice(), [line])
+        memo = {("in_1", "il_1"): sorted((a, 10000) for a in (625, 175, 125, 125))}
+        handle_event(fake, self.engine, self.event("invoice.updated", chicago_invoice()), memo)
+        self.assertEqual(sum(a["amount"] for a in fake.updates["il_1"]), 1050)
 
     def test_missing_address_is_noted_then_cleared_once_fixed(self):
         fake = FakeStripe(chicago_invoice(customer_address=None), [{"id": "il_1", "amount": 10000}])
