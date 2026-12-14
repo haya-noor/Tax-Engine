@@ -141,6 +141,11 @@ const AppSettings = ({userContext, environment}: ExtensionContextValue) => {
           address and each product's tax category. Choose the states where you are registered to
           collect sales tax. Invoices for other states get no tax.
         </Box>
+        <Banner
+          type="default"
+          title="Set your product categories"
+          description="Tax Engine taxes each product by its Stripe tax category (Product catalog, Edit product, Product tax category). Products without one are taxed as general goods, so give food, clothing, software and digital products their own category."
+        />
         {problem && <Banner type="critical" title="Something went wrong" description={problem} />}
         {loaded && <PlanBanner plan={plan} />}
         {loaded &&
