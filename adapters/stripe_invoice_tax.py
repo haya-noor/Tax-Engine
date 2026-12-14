@@ -6,9 +6,10 @@ address and the line's product category, and writes it to the line as Stripe
 The invoice must still be a draft: Stripe doesn't allow tax changes after it
 is finalized.
 
-When tax can't be added (no address, a ZIP code the state doesn't know, Stripe
-Tax switched on), the reason is written on the invoice as the metadata key
-tax_engine_problem, so the business sees it on the invoice and on the app's
+A new draft with "Collect tax automatically" (Stripe Tax) on has it switched off,
+so this engine taxes it. When tax can't be added (no address, a ZIP code the state
+doesn't know, Stripe Tax switched back on later), the reason is written on the
+invoice as the metadata key tax_engine_problem, so the business sees it on the invoice and on the app's
 settings page. It is removed once the tax is added.
 
 When a line gets no tax (an exempt product, or a state the business doesn't
@@ -170,8 +171,11 @@ def add_tax_to_invoice(client, engine, invoice_id, memo=None):
         wanted = sorted((a["amount"], a["taxable_amount"]) for a in amounts)
         # Skip when the tax is already right. Each write makes Stripe send another
         # event, so writing the same tax again would loop. memo remembers what we
-        # last wrote, in case Stripe reports a line's tax in a shape we don't read.
-        if current_tax(by_id[line_id]) == wanted or (memo is not None and memo.get((invoice_id, line_id)) == wanted):
+        # last wrote, for a line whose tax Stripe reports in a shape we don't read.
+        # It counts only when the line shows no tax: each server instance has its own
+        # memo, which is out of date once another instance has written the line.
+        current = current_tax(by_id[line_id])
+        if current == wanted or (not current and memo is not None and memo.get((invoice_id, line_id)) == wanted):
             continue
         # An empty string removes tax that is no longer due (e.g. the item became exempt).
         client.v1.invoices.line_items.update(invoice_id, line_id, {"tax_amounts": amounts or ""})
@@ -321,6 +325,11 @@ def handle_event(client, engine, event, memo=_WRITTEN):
     """Add or refresh the tax on the invoice an event is about. Returns a log line."""
     auto = automatic_tax_draft(event)
     if auto:
+        if event["type"] == "invoice.created":
+            # Off by default: a new draft is switched to this engine. Turning Stripe
+            # Tax back on later (invoice.updated) is the business's choice, and kept.
+            client.v1.invoices.update(auto, {"automatic_tax": {"enabled": False}})
+            return tax_invoice(client, engine, auto, event, memo)
         set_problem(client, auto, AUTOMATIC_TAX_PROBLEM, event["data"]["object"].get("metadata") or {})
         return f"{auto}: no tax added: Stripe Tax is on"
     customer_drafts = changed_customer_drafts(client, event)
