@@ -230,8 +230,8 @@ class WebhookEventTest(unittest.TestCase):
         self.assertNotIn("tax_engine_problem", fake.invoice.get("metadata") or {})
 
     def test_stale_tax_from_another_server_is_replaced(self):
-        # This server last wrote the tax for $100; another one then wrote it for $1,000
-        # (the quantity went up and back down). The line now shows the $1,000 tax.
+        # This server last wrote the tax for $100; another one has since written the tax
+        # for $1,000, which the line shows. The line is $100 again: its tax is rewritten.
         line = {"id": "il_1", "amount": 10000, "taxes": [{"amount": 10500, "taxable_amount": 100000}]}
         fake = FakeStripe(chicago_invoice(), [line])
         memo = {("in_1", "il_1"): sorted((a, 10000) for a in (625, 175, 125, 125))}
