@@ -99,9 +99,16 @@ States with no file yet tax `general` and `delivery_charges`, and exempt
 | txcd_10103001, txcd_10103101 SaaS - business use | `software_as_a_service_business` |
 | txcd_10304000 to txcd_10304102 Digital Newspapers | `digital_newspapers` |
 
-The codes for food, candy, drinks and delivery are not in this list yet,
-because they still need checking against Stripe's list. Until they are added,
-give those products `tax_category` metadata.
+| txcd_40040000 Food, txcd_40040004 Baby food, txcd_40070005 Snack foods, txcd_40090005 Infant formula, txcd_40100002 Candy (contains flour), txcd_41050006 Coffee, txcd_41050008 Tea leaves | `food_and_food_ingredients` |
+| txcd_40060003 Prepared foods | `prepared_food` |
+| txcd_40100001 Candy and sweets | `candy` |
+| txcd_40090001 Dietary supplements | `dietary_supplements` |
+| txcd_41030001, txcd_41030002 Bottled water (plain or carbonated, unsweetened) | `bottled_water` |
+| txcd_41040002, txcd_41040003, txcd_41040005, txcd_41040008 Soft drinks and sweetened tea or water | `soft_drinks` |
+
+Codes whose meaning is unclear (nutritional supplements, flavored water, food
+bundles) and delivery codes are not in the list: give those products
+`tax_category` metadata.
 
 ## Adding a state
 
