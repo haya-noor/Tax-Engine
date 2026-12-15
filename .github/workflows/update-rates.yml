@@ -89,6 +89,11 @@ jobs:
             command: python -m taxengine.shared.sst_update TN
             folder: taxengine/states/tennessee/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: RI
+            name: Rhode Island
+            command: python -m taxengine.shared.sst_update RI
+            folder: taxengine/states/rhode_island/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
     steps:
       - uses: actions/checkout@v4
 
