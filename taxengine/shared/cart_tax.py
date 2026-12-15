@@ -86,6 +86,15 @@ def calculate_cart(engine, zip_code, state, lines, shipping=0, address=None):
 
 def _tax_line(engine, zip_code, state, line_id, amount, category, address=None, articles=None):
     rule = rule_for(engine.taxability, state, category)
+    threshold = rule.exempt_up_to
+    if threshold is not None:
+        # Only the part of each item's price over the threshold is taxed (Rhode Island clothing).
+        items = articles or 1
+        taxed_part = money(max(amount / items - threshold, Decimal(0)) * items)
+        if not taxed_part:
+            reason = f"exempt: {rule.category} up to ${threshold} an item"
+            return LineTax(line_id, rule.category, False, untaxed(zip_code, state, amount, engine.rate_version, reason))
+        return LineTax(line_id, rule.category, True, engine.calculate(zip_code, taxed_part, state=state, address=address))
     if rule.taxable in ("yes", "reduced"):
         cap = engine.single_article(state)
         if not cap or rule.category in cap.uncapped:
