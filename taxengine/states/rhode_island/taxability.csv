@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 7% under R.I. Gen. Laws 44-18-18),https://webserver.rilegislature.gov/statutes/TITLE44/44-18/44-18-7.htm
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,above 250,"Clothing and shoes are exempt up to $250 an item; only the part of an item's price over $250 is taxed (R.I. Gen. Laws 44-18-30(27), 280-RICR-20-70-6). Accessories such as jewelry, handbags and watches are not clothing: tag them general",https://rules.sos.ri.gov/Regulations/Part/280-20-70-6
+food_and_food_ingredients,sst,40030,no,Food and food ingredients (R.I. Gen. Laws 44-18-30(9)),https://law.justia.com/codes/rhode-island/title-44/chapter-44-18/section-44-18-30
+candy,sst,40010,yes,Candy is not exempt food (R.I. Gen. Laws 44-18-30(9)),https://law.justia.com/codes/rhode-island/title-44/chapter-44-18/section-44-18-30
+soft_drinks,sst,40050,yes,Soft drinks are not exempt food (R.I. Gen. Laws 44-18-30(9)),https://law.justia.com/codes/rhode-island/title-44/chapter-44-18/section-44-18-30
+bottled_water,sst,40060,no,Unsweetened bottled water is exempt food: 44-18-30(9) does not exclude it,https://law.justia.com/codes/rhode-island/title-44/chapter-44-18/section-44-18-30
+dietary_supplements,sst,40020,yes,Dietary supplements are not exempt food (R.I. Gen. Laws 44-18-30(9)),https://law.justia.com/codes/rhode-island/title-44/chapter-44-18/section-44-18-30
+prepared_food,sst,41000,yes,Prepared food is not exempt food (R.I. Gen. Laws 44-18-30(9)),https://law.justia.com/codes/rhode-island/title-44/chapter-44-18/section-44-18-30
+prescription_drugs,sst,51020,no,Drugs sold under a prescription (R.I. Gen. Laws 44-18-30(10)),https://law.justia.com/codes/rhode-island/title-44/chapter-44-18/section-44-18-30
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription is not exempt (R.I. Gen. Laws 44-18-30(10)),https://law.justia.com/codes/rhode-island/title-44/chapter-44-18/section-44-18-30
+digital_audio_visual_works,sst,31040,yes,"Movies, shows and other video, bought to keep, rented or streamed by subscription (specified digital products, R.I. Gen. Laws 44-18-7(16))",https://webserver.rilegislature.gov/statutes/TITLE44/44-18/44-18-7.htm
+digital_audio_works,sst,31070,yes,"Songs, audiobooks and other audio, bought to keep, rented or streamed by subscription (R.I. Gen. Laws 44-18-7(16))",https://webserver.rilegislature.gov/statutes/TITLE44/44-18/44-18-7.htm
+digital_books,sst,31100,yes,"E-books, bought to keep or rented (R.I. Gen. Laws 44-18-7(16))",https://webserver.rilegislature.gov/statutes/TITLE44/44-18/44-18-7.htm
+prewritten_software,sst,30040,yes,Prewritten (off-the-shelf) software,https://webserver.rilegislature.gov/statutes/TITLE44/44-18/44-18-7.htm
+prewritten_software_electronic,sst,30050,yes,Prewritten software delivered electronically or by load and leave (R.I. Gen. Laws 44-18-7(14)),https://webserver.rilegislature.gov/statutes/TITLE44/44-18/44-18-7.htm
+software_as_a_service,stripe,txcd_10103001,yes,Software accessed remotely (SaaS) is taxed as vendor-hosted prewritten software (R.I. Gen. Laws 44-18-7(15)),https://webserver.rilegislature.gov/statutes/TITLE44/44-18/44-18-7.htm
+software_as_a_service_business,stripe,txcd_10103001,yes,SaaS for use in business: taxed; there is no business-use exemption (R.I. Gen. Laws 44-18-7(15)),https://webserver.rilegislature.gov/statutes/TITLE44/44-18/44-18-7.htm
+software_as_a_service_personal,stripe,txcd_10103000,yes,SaaS for personal use: taxed (R.I. Gen. Laws 44-18-7(15)),https://webserver.rilegislature.gov/statutes/TITLE44/44-18/44-18-7.htm
+digital_newspapers,stripe,txcd_10304000,no,"Digital newspapers are not a specified digital product (digital books leave out newspapers and periodicals), and Rhode Island taxes only those",https://webserver.rilegislature.gov/statutes/TITLE44/44-18/44-18-7.htm
+printed_newspapers,state_law,R.I. Gen. Laws 44-18-30(2),no,Newspapers are exempt (R.I. Gen. Laws 44-18-30(2); 280-RICR-20-70-53); magazines are not newspapers: tag them general,https://rules.sos.ri.gov/Regulations/Part/280-20-70-53
+delivery_charges,sst,11010,proportional,"Delivery charges are taxed when the goods are; for a mix, in the same share as the taxed goods, by price (280-RICR-20-70-15)",https://rules.sos.ri.gov/Regulations/Part/280-20-70-15

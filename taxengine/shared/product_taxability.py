@@ -13,7 +13,9 @@ ref columns (see docs/product-categories.md):
 """
 
 import csv
+import re
 from dataclasses import dataclass
+from decimal import Decimal
 from pathlib import Path
 
 GENERAL = "general"
@@ -21,6 +23,7 @@ NONTAXABLE = "nontaxable"
 SHIPPING = "delivery_charges"
 BASES = ("sst", "stripe", "state_law")
 TAXABLE_VALUES = ("yes", "no", "reduced", "proportional")
+EXEMPT_UP_TO = re.compile(r"above (\d+(?:\.\d+)?)")   # "above 250": only the part of each item's price over $250
 
 def canonical_category(category):
     """' Candy ' -> 'candy'; empty -> 'general'."""
@@ -35,11 +38,18 @@ class UnknownCategoryError(LookupError):
 class Rule:
     category: str
     taxable: str        # "yes", "no", "reduced" (the state's lower rate, e.g. for groceries),
-                        # or for delivery charges "proportional"
+                        # "above <amount>" (only the part of each item's price over amount, e.g.
+                        # clothing in Rhode Island), or for delivery charges "proportional"
     description: str
     source: str
     basis: str = ""     # where the category is defined: sst, stripe or state_law
     ref: str = ""       # its id there: SST number, Stripe tax code, or statute
+
+    @property
+    def exempt_up_to(self):
+        """For an "above <amount>" rule, the per-item amount that is exempt (a Decimal); else None."""
+        m = EXEMPT_UP_TO.fullmatch(self.taxable)
+        return Decimal(m.group(1)) if m else None
 
 
 # States without a file: general goods and delivery charges are taxed in full.
@@ -59,8 +69,9 @@ def load_taxability(files):
             state_rules = {}
             for rec in csv.DictReader(f):
                 taxable = rec["taxable"].strip().lower()
-                if taxable not in TAXABLE_VALUES:
-                    raise ValueError(f"{path}: taxable must be one of {', '.join(TAXABLE_VALUES)}, not {taxable!r}")
+                if taxable not in TAXABLE_VALUES and not EXEMPT_UP_TO.fullmatch(taxable):
+                    raise ValueError(f"{path}: taxable must be one of {', '.join(TAXABLE_VALUES)} "
+                                     f"or 'above <amount>', not {taxable!r}")
                 basis = rec["basis"].strip()
                 if basis not in BASES:
                     raise ValueError(f"{path}: basis must be one of {', '.join(BASES)}, not {basis!r}")
