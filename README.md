@@ -12,7 +12,7 @@ sales tax for each line, broken down by state, county, city and special district
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
   (SST) definitions, so they mean the same in every state. Washington, Ohio,
   Georgia, North Carolina, Indiana, Michigan, New Jersey, Wisconsin,
-  Minnesota, Utah, Arkansas and Tennessee have rules so far.
+  Minnesota, Utah, Arkansas, Tennessee and Kentucky have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -155,7 +155,7 @@ in `taxengine/states/ohio/sst-files/`, also updated by a monthly Action; see
 North Carolina, Wisconsin, Minnesota, Utah, Arkansas and Tennessee work the same way from their own SST files (see
 [taxengine/states/georgia/README.md](taxengine/states/georgia/README.md) and
 [taxengine/states/north_carolina/README.md](taxengine/states/north_carolina/README.md)).
-Indiana, Michigan and New Jersey have one rate everywhere, so only their SST rate files are kept
+Indiana, Michigan, New Jersey and Kentucky have one rate everywhere, so only their SST rate files are kept
 (`flat=True`; see [taxengine/states/indiana/README.md](taxengine/states/indiana/README.md)). The SST
 reader is shared, so another SST member state is a folder with a one-line
 `__init__.py` (`taxengine/shared/sst_state.py`) and its `taxability.csv`. There is
@@ -243,6 +243,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         indiana/                  IN only: one rate everywhere, from its SST rate file
         michigan/                 MI only: same shape as indiana/
         new_jersey/               NJ only: same shape as indiana/
+        kentucky/                 KY only: same shape as indiana/
     adapters/                 connections to other systems
       stripe_invoice_tax.py     puts the engine's tax on Stripe invoices
       stripe_monthly_report.py  totals the taxed Stripe invoices for a month

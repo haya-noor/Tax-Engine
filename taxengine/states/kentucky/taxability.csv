@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 6% under KRS 139.200(1)(a)),https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes; Kentucky has no clothing exemption,https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186
+food_and_food_ingredients,sst,40030,no,Food and food ingredients (KRS 139.485),https://law.justia.com/codes/kentucky/chapter-139/section-139-485/
+candy,sst,40010,yes,Candy is not exempt food (KRS 139.485(2)),https://law.justia.com/codes/kentucky/chapter-139/section-139-485/
+soft_drinks,sst,40050,yes,Soft drinks (sweetened non-alcoholic drinks) are not exempt food (KRS 139.485(2)),https://law.justia.com/codes/kentucky/chapter-139/section-139-485/
+bottled_water,sst,40060,no,Unsweetened bottled water is exempt food: KRS 139.485 does not exclude it,https://law.justia.com/codes/kentucky/chapter-139/section-139-485/
+dietary_supplements,sst,40020,yes,Dietary supplements are not exempt food (KRS 139.485(2)),https://law.justia.com/codes/kentucky/chapter-139/section-139-485/
+prepared_food,sst,41000,yes,Prepared food is not exempt food (KRS 139.485(2)),https://law.justia.com/codes/kentucky/chapter-139/section-139-485/
+prescription_drugs,sst,51020,no,Drugs sold under a prescription (KRS 139.472),https://law.justia.com/codes/kentucky/chapter-139/section-139-472/
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription; only prescribed drugs are exempt (KRS 139.472),https://law.justia.com/codes/kentucky/chapter-139/section-139-472/
+digital_audio_visual_works,sst,31040,no,"Movies, shows and other video are not digital property (KRS 139.010(12)(b)); streaming falls under Kentucky's separate video programming tax, not sales tax",https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58185
+digital_audio_works,sst,31070,yes,"Songs, audiobooks and other audio, bought to keep or rented or streamed (digital property, KRS 139.010(12) and 139.200(1)(b))",https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186
+digital_books,sst,31100,yes,"E-books, bought to keep or rented (digital property, KRS 139.010(12) and 139.200(1)(b))",https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186
+prewritten_software,sst,30040,yes,Prewritten (off-the-shelf) software is tangible personal property (KRS 139.010),https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58185
+prewritten_software_electronic,sst,30050,yes,Prewritten software is taxed however it is delivered (KRS 139.010 and 139.200(1)(a)),https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186
+software_as_a_service,stripe,txcd_10103001,yes,"Software accessed remotely (SaaS) is a taxable ""prewritten computer software access service"" since January 1, 2023 (KRS 139.200(2))",https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186
+software_as_a_service_business,stripe,txcd_10103001,yes,SaaS for use in business: taxed; Kentucky has no business-use exemption (KRS 139.200(2)),https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186
+software_as_a_service_personal,stripe,txcd_10103000,yes,SaaS for personal use: taxed (KRS 139.200(2)),https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186
+digital_newspapers,stripe,txcd_10304000,yes,Newspapers delivered electronically are digital property (KRS 139.010(12)(a)),https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58185
+printed_newspapers,state_law,103 KAR 27:140,yes,Retail sales of newspapers are taxed (103 KAR 27:140),https://apps.legislature.ky.gov/law/kar/103/027/140reg.pdf
+delivery_charges,sst,11010,proportional,"Delivery charges are part of the sales price (KRS 139.010(18)), so they are taxed in the same share as the goods delivered (by price)",https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58185
