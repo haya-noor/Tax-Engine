@@ -14,9 +14,9 @@ years old; they stay in effect until a newer one is posted (quarters_to_build).
 For each quarter this writes, in the state's folder (see sst_files.py):
 
     Rates_<YYYY>Q<n>.csv   the rate file as published
-    Zip5_<YYYY>Q<n>.csv    each ZIP's main tax area and the share of the ZIP it covers
-    Zip4_<YYYY>Q<n>.csv    ZIP+4 ranges, for ZIPs that cross a tax boundary only
-    Addr_<YYYY>Q<n>.csv    street ranges, for ZIPs that cross a tax boundary only
+    Zip5_<YYYY>Q<n>.csv.gz    each ZIP's main tax area and the share of the ZIP it covers
+    Zip4_<YYYY>Q<n>.csv.gz    ZIP+4 ranges, for ZIPs that cross a tax boundary only
+    Addr_<YYYY>Q<n>.csv.gz    street ranges, for ZIPs that cross a tax boundary only
     Source_<YYYY>Q<n>.txt  which published files they were made from
 
 and removes quarters that have ended. It prints a summary of what changed.
@@ -131,7 +131,7 @@ def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sourc
         if len(set(areas) | zip_records.get(z, set())) > 1:
             split.add(z)
         zip5_rows.append([z, key, f"{areas.get(key, 0) / total:.4f}", day, OPEN_END])
-    write_csv(out_dir / f"Zip5_{quarter}.csv", ZIP5_COLUMNS, zip5_rows)
+    write_csv(out_dir / f"Zip5_{quarter}.csv.gz", ZIP5_COLUMNS, zip5_rows)
 
     # Pass 2: ZIP+4 and street ranges, only for ZIPs that cross a tax boundary.
     zip4_rows = set()
@@ -156,8 +156,8 @@ def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sourc
         else:
             for low, high, parity, key, begin, end in ranges:
                 addr_rows.append([z, low, high, parity, pre, street, suffix, post, "", key, begin, end])
-    write_csv(out_dir / f"Zip4_{quarter}.csv", ZIP4_COLUMNS, sorted(zip4_rows))
-    write_csv(out_dir / f"Addr_{quarter}.csv", ADDR_COLUMNS, sorted(addr_rows))
+    write_csv(out_dir / f"Zip4_{quarter}.csv.gz", ZIP4_COLUMNS, sorted(zip4_rows))
+    write_csv(out_dir / f"Addr_{quarter}.csv.gz", ADDR_COLUMNS, sorted(addr_rows))
     (out_dir / f"Source_{quarter}.txt").write_text("\n".join(sources) + "\n", encoding="utf-8")
     return {"zips": len(zip5_rows), "split_zips": len(split), "zip4_rows": len(zip4_rows),
             "address_rows": len(addr_rows)}

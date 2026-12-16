@@ -19,9 +19,9 @@ quarter on https://www.streamlinedsalestax.org/for-states/rate-and-boundary-file
 The full boundary file is too big to ship (every street range in the state), so
 sst_update.py turns it into three small files per quarter that this module reads:
 
-    Zip5_<YYYY>Q<n>.csv    every ZIP: the jurisdictions covering most of it, and how much (SHARE)
-    Zip4_<YYYY>Q<n>.csv    ZIP+4 ranges, only for ZIPs that cross a tax boundary
-    Addr_<YYYY>Q<n>.csv    street ranges, only for ZIPs that cross a tax boundary
+    Zip5_<YYYY>Q<n>.csv.gz    every ZIP: the jurisdictions covering most of it, and how much (SHARE)
+    Zip4_<YYYY>Q<n>.csv.gz    ZIP+4 ranges, only for ZIPs that cross a tax boundary
+    Addr_<YYYY>Q<n>.csv.gz    street ranges, only for ZIPs that cross a tax boundary
 
 plus the rate file itself as Rates_<YYYY>Q<n>.csv. A ZIP that sits in one set of
 jurisdictions needs nothing more than its Zip5 row; only ZIPs that cross a line
@@ -43,7 +43,7 @@ from functools import lru_cache
 from decimal import Decimal
 from pathlib import Path
 
-from .rate_files import csv_rows, in_effect, quarter_start
+from .rate_files import csv_rows, in_effect, open_text, quarter_start
 from .tax_calculator import RateRow, split_zip
 
 log = logging.getLogger(__name__)
@@ -298,14 +298,14 @@ ZIP5_COLUMNS = ["ZIP", "JURIS", "SHARE", "EFF_START", "EFF_END"]
 ZIP4_COLUMNS = ["ZIP", "PLUS4_LOW", "PLUS4_HIGH", "JURIS", "EFF_START", "EFF_END"]
 ADDR_COLUMNS = ["ZIP", "LOW", "HIGH", "ODDEVEN", "PREDIR", "STREET", "SUFFIX", "POSTDIR", "CITY",
                 "JURIS", "EFF_START", "EFF_END"]
-QUARTER_FILE = re.compile(r"^(Rates|Zip5|Zip4|Addr)_(\d{4})Q([1-4])\.csv$")
+QUARTER_FILE = re.compile(r"^(Rates|Zip5|Zip4|Addr)_(\d{4})Q([1-4])\.csv(?:\.gz)?$")
 
 
 def _dict_rows(path):
     """The rows of a derived file, read by column name (rec["JURIS"]). Each row is a tuple
     with its text shared (interned) across rows: a state like Arkansas has 850,000 rows,
     and dicts of separate strings would take several times the memory."""
-    with open(path, newline="", encoding="utf-8") as f:
+    with open_text(path) as f:
         reader = csv.reader(f)
         header = next(reader, None)
         if not header:
@@ -401,7 +401,7 @@ class SstResolver:
         return self._quarters
 
     def has_files(self):
-        return any(self.folder.glob("Rates_*.csv" if self.flat else "Zip5_*.csv"))
+        return any(self.folder.glob("Rates_*.csv" if self.flat else "Zip5_*.csv*"))
 
     def files(self):
         """The quarter in effect today (the earliest one before any is in effect)."""

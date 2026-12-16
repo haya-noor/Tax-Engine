@@ -8,6 +8,7 @@ from pathlib import Path
 
 from adapters.stripe_invoice_tax import location_code, tax_amounts_for
 from taxengine import Address, CartLine, TaxEngine, UnknownZipError, calculate_cart
+from taxengine.shared.rate_files import open_text, write_csv
 from taxengine.shared.sst_files import Jurisdictions, SstResolver, parse_street
 from taxengine.shared.sst_update import build_quarter, published_files, quarters_to_build, rate_changes, remove_ended
 from taxengine.states.ohio import SETUP as ohio
@@ -42,9 +43,18 @@ class SstFilesTest(unittest.TestCase):
         self.assertEqual(self.stats["split_zips"], 1)       # 43017 only; a city with no tax of its own is no line
         self.assertEqual(self.stats["zip4_rows"], 2)
         self.assertEqual(self.stats["address_rows"], 3)
-        zip5 = (self.folder / "Zip5_2026Q4.csv").read_text().splitlines()
+        with open_text(self.folder / "Zip5_2026Q4.csv.gz") as f:        # derived files are gzipped
+            zip5 = f.read().splitlines()
         self.assertIn("43017,Y|049||63:25000,0.7000,20261001,99991231", zip5)
         self.assertEqual((self.folder / "Source_2026Q4.txt").read_text().split(), [RATES.name, BOUNDARY.name])
+
+    def test_gzipped_files_are_the_same_bytes_for_the_same_rows(self):
+        # so a monthly update that changes nothing in a file doesn't show it as changed
+        paths = [self.folder / "a" / "Zip5_2026Q4.csv.gz", self.folder / "b" / "Zip5_2026Q4.csv.gz"]
+        for path in paths:
+            path.parent.mkdir()
+            write_csv(path, ["ZIP"], [["43017"]])
+        self.assertEqual(paths[0].read_bytes(), paths[1].read_bytes())
 
     def test_zip_only_uses_the_area_covering_most_of_it(self):
         result = self.engine().calculate("43017", "100", "OH")

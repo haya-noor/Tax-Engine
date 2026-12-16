@@ -6,6 +6,7 @@ SST states). Each state's own code only knows its file layout; the plumbing is h
 """
 
 import csv
+import gzip
 import io
 import urllib.request
 import zipfile
@@ -62,9 +63,20 @@ def dict_rows(source, columns, header_marker):
             yield dict(zip(keys, (c.strip() for c in row)))
 
 
+def open_text(path, mode="r"):
+    """Open a text file for csv, gzip-compressed when its name ends in .gz."""
+    path = Path(path)
+    if path.suffix == ".gz":
+        # mtime=0: the same rows give the same bytes, so an unchanged file isn't a change in git
+        raw = gzip.GzipFile(path, mode + "b", mtime=0) if "w" in mode else gzip.open(path, "rb")
+        return io.TextIOWrapper(raw, encoding="utf-8", newline="")
+    return open(path, mode, newline="", encoding="utf-8")
+
+
 def write_csv(path, header, rows):
-    """Write a CSV with Unix line endings, so files diff cleanly in pull requests."""
-    with open(path, "w", newline="", encoding="utf-8") as f:
+    """Write a CSV with Unix line endings, so files diff cleanly in pull requests;
+    gzip-compressed when the name ends in .gz."""
+    with open_text(path, "w") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(header)
         w.writerows(rows)
