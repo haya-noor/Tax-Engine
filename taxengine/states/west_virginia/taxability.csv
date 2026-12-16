@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; W. Va. Code 11-15-3),https://sst.streamlinedsalestax.org/TM/Form/14962
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes; West Virginia has no clothing exemption outside its yearly back-to-school holiday (W. Va. Code 11-15-3),https://sst.streamlinedsalestax.org/TM/Form/14962
+food_and_food_ingredients,sst,40030,no,Food for home consumption is exempt from state and city sales tax (W. Va. Code 11-15-3a),https://sst.streamlinedsalestax.org/TM/Form/14962
+candy,sst,40010,no,Candy is exempt food in West Virginia (W. Va. Code 11-15-3a),https://sst.streamlinedsalestax.org/TM/Form/14962
+soft_drinks,sst,40050,yes,Soft drinks are taxed (W. Va. Code 11-15-3b and 11-15B-2(b)(57)),https://sst.streamlinedsalestax.org/TM/Form/14962
+bottled_water,sst,40060,no,Bottled water is exempt food (W. Va. Code 11-15B-2(b)(23)),https://sst.streamlinedsalestax.org/TM/Form/14962
+dietary_supplements,sst,40020,no,Dietary supplements are exempt food in West Virginia (W. Va. Code 11-15-3a),https://sst.streamlinedsalestax.org/TM/Form/14962
+prepared_food,sst,41000,yes,Prepared food is taxed (W. Va. Code 11-15-3b and 11-15B-2(b)(40)),https://sst.streamlinedsalestax.org/TM/Form/14962
+prescription_drugs,sst,51020,no,Drugs sold under a prescription (W. Va. Code 11-15-9(a)(11)),https://sst.streamlinedsalestax.org/TM/Form/14962
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription is taxed (W. Va. Code 11-15B-2(b)(37)),https://sst.streamlinedsalestax.org/TM/Form/14962
+digital_audio_visual_works,sst,31040,no,West Virginia does not tax digital movies and video as specified digital products,https://sst.streamlinedsalestax.org/TM/Form/14962
+digital_audio_works,sst,31070,no,West Virginia does not tax digital music and audio as specified digital products,https://sst.streamlinedsalestax.org/TM/Form/14962
+digital_books,sst,31100,no,West Virginia does not tax e-books as specified digital products,https://sst.streamlinedsalestax.org/TM/Form/14962
+prewritten_software,sst,30040,yes,Prewritten (off-the-shelf) software is taxed (W. Va. Code 11-15B-2(b)(42)),https://sst.streamlinedsalestax.org/TM/Form/14962
+prewritten_software_electronic,sst,30050,yes,Prewritten software is taxed however it is delivered (W. Va. Code 11-15-3 and 11-15B-2(b)(42)),https://sst.streamlinedsalestax.org/TM/Form/14962
+software_as_a_service,stripe,txcd_10103001,yes,The West Virginia Tax Division treats software accessed remotely (SaaS) as taxable software use,https://www.mtc.gov/wp-content/uploads/2023/02/Digital-Goods-Paper-N-Garrett.pdf
+software_as_a_service_business,stripe,txcd_10103001,yes,SaaS for use in business: taxed,https://www.mtc.gov/wp-content/uploads/2023/02/Digital-Goods-Paper-N-Garrett.pdf
+software_as_a_service_personal,stripe,txcd_10103000,yes,SaaS for personal use: taxed,https://www.mtc.gov/wp-content/uploads/2023/02/Digital-Goods-Paper-N-Garrett.pdf
+digital_newspapers,stripe,txcd_10304000,no,West Virginia does not tax digital products such as online newspapers,https://sst.streamlinedsalestax.org/TM/Form/14962
+printed_newspapers,state_law,W. Va. Code 11-15-9(a)(10),yes,"Newspapers are taxed unless delivered by a route carrier (110 CSR 15-9.2.6); tag carrier-delivered papers nontaxable",https://law.cornell.edu/regulations/west-virginia/W-Va-C-S-R-SS-110-15-9
+delivery_charges,sst,11010,proportional,"Delivery charges are part of the sales price (W. Va. Code 11-15B-2(b)(49)), so they are taxed in the same share as the goods delivered (by price)",https://sst.streamlinedsalestax.org/TM/Form/14962
