@@ -374,11 +374,15 @@ class SstResolver:
     state); False for the intrastate rate. In most states they are the same.
     flat: the state has one rate everywhere and no local taxes (e.g. Indiana), so only
     its rate file is kept and every address gets the state rate; state_name names it.
+    statewide: for a state whose rate file puts the whole rate in each county's rate and
+    gives the state 0% (Nevada), the part of every county rate that is the statewide
+    rate; it is shown as the state's layer and the rest as the county's. The total is
+    the same either way.
     """
 
     def __init__(self, state, state_fips, folder, county_names=None, special_names=None,
                  special_label="District", interstate=True, today=date.today, city_names=None,
-                 flat=False, state_name="", single_article=None):
+                 flat=False, state_name="", single_article=None, statewide=None):
         self.state = state
         self.state_fips = state_fips
         self.folder = Path(folder)
@@ -392,6 +396,7 @@ class SstResolver:
         self.flat = flat
         self.state_name = state_name or state
         self.single_article = single_article      # SingleArticleCap, for Tennessee
+        self.statewide = statewide
 
     @property
     def quarters(self):
@@ -471,7 +476,18 @@ class SstResolver:
             found = rate(jtype, code) if jtype else self._special_rate(files.rates, code, day, food)
             if found:
                 out.append(("special", found, self.special_names.get(code, f"{self.special_label} {code}")))
-        return out
+        return self._split_statewide(out)
+
+    def _split_statewide(self, layers):
+        """Show the statewide part of a county rate as the state's (see statewide)."""
+        if not self.statewide:
+            return layers
+        rates = dict((layer, rate) for layer, rate, _ in layers)
+        if rates.get("state") or rates.get("county", 0) < self.statewide:
+            return layers
+        others = [(layer, rate - self.statewide if layer == "county" else rate, name)
+                  for layer, rate, name in layers if layer != "state"]
+        return [("state", self.statewide, self.state)] + others
 
     def _special_rate(self, rates, code, day, food=False):
         """The boundary file may leave a district's type out: any non-state/county/city row with its code."""
