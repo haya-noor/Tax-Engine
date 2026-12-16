@@ -99,6 +99,11 @@ jobs:
             command: python -m taxengine.shared.sst_update KY
             folder: taxengine/states/kentucky/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: NV
+            name: Nevada
+            command: python -m taxengine.shared.sst_update NV
+            folder: taxengine/states/nevada/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
     steps:
       - uses: actions/checkout@v4
 
