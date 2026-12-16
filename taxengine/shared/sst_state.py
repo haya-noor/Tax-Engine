@@ -23,7 +23,7 @@ class SstState:
     address_resolver() and rates_ready(), plus what sst_update.py needs."""
 
     def __init__(self, code, name, fips, folder, special_label="District", special_names=None,
-                 city_names=None, flat=False, zip_level=True, single_article=None):
+                 city_names=None, flat=False, zip_level=True, single_article=None, statewide=None):
         folder = Path(folder)
         self.STATE = code
         self.NAME = name
@@ -34,6 +34,7 @@ class SstState:
         self.special_label = special_label
         self.special_names = special_names or {}
         self.city_names = city_names or {}
+        self.statewide = statewide     # Nevada: the statewide part of each county rate (see SstResolver)
         self.flat = flat        # one rate everywhere, no local taxes: only the rate file is needed
         # ZIP-only lookups in a ZIP that crosses a tax line: True uses the state's own
         # ZIP-level record (the lowest rate, as SST sets it); False the area covering most
@@ -47,7 +48,7 @@ class SstState:
         return SstResolver(self.STATE, self.STATE_FIPS, self.SST_DIR, county_names=self.COUNTY_NAMES,
                            special_names=self.special_names, special_label=self.special_label,
                            city_names=self.city_names, flat=self.flat, state_name=self.NAME,
-                           single_article=self.single_article)
+                           single_article=self.single_article, statewide=self.statewide)
 
     def rates_ready(self):
         """True once sst-files/ holds a quarter's files; until then the app doesn't offer the state."""
