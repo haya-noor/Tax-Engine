@@ -104,6 +104,11 @@ jobs:
             command: python -m taxengine.shared.sst_update NV
             folder: taxengine/states/nevada/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: WY
+            name: Wyoming
+            command: python -m taxengine.shared.sst_update WY
+            folder: taxengine/states/wyoming/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
     steps:
       - uses: actions/checkout@v4
 
