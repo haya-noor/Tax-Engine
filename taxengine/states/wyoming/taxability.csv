@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; W.S. 39-15-103(a)(i)(A)),https://sst.streamlinedsalestax.org/TM/Form/14936
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes; Wyoming has no clothing exemption (W.S. 39-15-103(a)(i)(A)),https://sst.streamlinedsalestax.org/TM/Form/14936
+food_and_food_ingredients,sst,40030,no,Food for domestic home consumption (W.S. 39-15-105(a)(vi)(E)),https://sst.streamlinedsalestax.org/TM/Form/14936
+candy,sst,40010,no,Candy is exempt food in Wyoming (W.S. 39-15-101(a)(xli) and 39-15-105(a)(vi)(E)),https://sst.streamlinedsalestax.org/TM/Form/14936
+soft_drinks,sst,40050,no,Soft drinks are exempt food in Wyoming unless sold as prepared food (W.S. 39-15-105(a)(vi)(E)),https://sst.streamlinedsalestax.org/TM/Form/14936
+bottled_water,sst,40060,no,Bottled water is exempt food (W.S. 39-15-105(a)(vi)(E)),https://sst.streamlinedsalestax.org/TM/Form/14936
+dietary_supplements,sst,40020,no,Dietary supplements are exempt food in Wyoming (W.S. 39-15-101(a)(xli) and 39-15-105(a)(vi)(E)),https://sst.streamlinedsalestax.org/TM/Form/14936
+prepared_food,sst,41000,yes,Prepared food is taxed (W.S. 39-15-101(a)(xlvi)),https://sst.streamlinedsalestax.org/TM/Form/14936
+prescription_drugs,sst,51020,no,Drugs sold under a prescription (W.S. 39-15-105(a)(vi)(B)),https://sst.streamlinedsalestax.org/TM/Form/14936
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription is taxed (W.S. 39-15-103(a)(i)(A)),https://sst.streamlinedsalestax.org/TM/Form/14936
+digital_audio_visual_works,sst,31040,yes,"Movies, shows and other video bought for permanent use (W.S. 39-15-103(a)(i)(P)); rentals and subscriptions are not taxed, so tag those nontaxable",https://sst.streamlinedsalestax.org/TM/Form/14936
+digital_audio_works,sst,31070,yes,"Songs, audiobooks and other audio bought for permanent use (W.S. 39-15-103(a)(i)(P)); rentals and subscriptions are not taxed, so tag those nontaxable",https://sst.streamlinedsalestax.org/TM/Form/14936
+digital_books,sst,31100,yes,"E-books bought for permanent use (W.S. 39-15-103(a)(i)(P)); rentals and subscriptions are not taxed, so tag those nontaxable",https://sst.streamlinedsalestax.org/TM/Form/14936
+prewritten_software,sst,30040,yes,Prewritten (off-the-shelf) software (W.S. 39-15-103(a)(i)(A); Rules ch. 2 s. 12(d)(i)),https://www.law.cornell.edu/regulations/wyoming/011-2-Wyo-Code-R-SS-2-12
+prewritten_software_electronic,sst,30050,yes,Prewritten software is taxed however it is delivered (Rules ch. 2 s. 12(d)(i)),https://www.law.cornell.edu/regulations/wyoming/011-2-Wyo-Code-R-SS-2-12
+software_as_a_service,stripe,txcd_10103001,no,Software accessed remotely (SaaS) is a service with no permanent use; Wyoming has no tax on it,https://wyoleg.gov/InterimCommittee/2025/03-202508211WYDOR-JointRevenueCommittee_8.21.25_SUTaxExemptions.pdf
+software_as_a_service_business,stripe,txcd_10103001,no,SaaS for use in business: not taxed,https://wyoleg.gov/InterimCommittee/2025/03-202508211WYDOR-JointRevenueCommittee_8.21.25_SUTaxExemptions.pdf
+software_as_a_service_personal,stripe,txcd_10103000,no,SaaS for personal use: not taxed,https://wyoleg.gov/InterimCommittee/2025/03-202508211WYDOR-JointRevenueCommittee_8.21.25_SUTaxExemptions.pdf
+digital_newspapers,stripe,txcd_10304000,no,"Digital newspapers are not a specified digital product (digital books leave out newspapers), and newspapers are exempt (W.S. 39-15-105(a)(viii)(D))",https://wyoleg.gov/InterimCommittee/2025/03-202508211WYDOR-JointRevenueCommittee_8.21.25_SUTaxExemptions.pdf
+printed_newspapers,state_law,W.S. 39-15-105(a)(viii)(D),no,Sales of newspapers are exempt (W.S. 39-15-105(a)(viii)(D)),https://wyoleg.gov/InterimCommittee/2025/03-202508211WYDOR-JointRevenueCommittee_8.21.25_SUTaxExemptions.pdf
+delivery_charges,sst,11010,no,Delivery charges stated separately on the invoice are not part of the sales price (W.S. 39-15-101(a)(viii)); Stripe invoices list shipping separately,https://sst.streamlinedsalestax.org/TM/Form/14936
