@@ -48,7 +48,9 @@ an API key, so it isn't used.
 
 downloads the latest posted files for this quarter and the next, writes
 `Rates_`, `Zip5_`, `Zip4_`, `Addr_` and `Source_` files per quarter (see
-`taxengine/shared/sst_files.py`) and removes ended quarters. With files you
+`taxengine/shared/sst_files.py`) and removes ended quarters. The `Zip5_`, `Zip4_` and
+`Addr_` files are gzipped (`.csv.gz`), which makes them about 10 times smaller, to keep
+the deployed app well under Vercel's 250 MB limit; read one with `zcat`. With files you
 downloaded yourself:
 
     python -m taxengine.shared.sst_update OH --rates OHR2026Q4SEP17.csv --boundary OHB2026Q4SEP17.zip
