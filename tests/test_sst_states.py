@@ -30,6 +30,7 @@ RATE_RANGES = {
     "SD": ("0.042", "0.072"),
     "KS": ("0.065", "0.1135"),
     "OK": ("0.0485", "0.115"),
+    "NE": ("0.055", "0.075"),
 }
 FLAT_RATES = {"IN": "0.07", "MI": "0.06", "NJ": "0.06625", "RI": "0.07", "KY": "0.06"}
 SAMPLES = 40        # street ranges and ZIP+4 ranges tried per state
@@ -49,7 +50,7 @@ def split_zips(table):
 def address_line(rec):
     """A street address inside a street-range row: '101 N MAIN ST'."""
     number = int(rec["LOW"])
-    if rec["ODDEVEN"] in "OE" and number % 2 != (rec["ODDEVEN"] == "O"):
+    if rec["LOW"] != rec["HIGH"] and rec["ODDEVEN"] in "OE" and number % 2 != (rec["ODDEVEN"] == "O"):
         number += 1
     return " ".join(p for p in (str(number), rec["PREDIR"], rec["STREET"], rec["SUFFIX"], rec["POSTDIR"]) if p)
 

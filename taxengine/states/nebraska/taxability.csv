@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; Neb. Rev. Stat. 77-2703(1)),https://sst.streamlinedsalestax.org/TM/Form/14914
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed; Nebraska has no clothing exemption (Neb. Rev. Stat. 77-2703(1)),https://sst.streamlinedsalestax.org/TM/Form/14914
+food_and_food_ingredients,sst,40030,no,Food for home consumption is exempt (Neb. Rev. Stat. 77-2704.24(1)),https://sst.streamlinedsalestax.org/TM/Form/14914
+candy,sst,40010,no,Candy is exempt food in Nebraska (Reg-1-087.01A(1)),https://sst.streamlinedsalestax.org/TM/Form/14914
+soft_drinks,sst,40050,no,Soft drinks are exempt food in Nebraska (Reg-1-087.01A(1)),https://sst.streamlinedsalestax.org/TM/Form/14914
+bottled_water,sst,40060,no,Bottled water is exempt food (Reg-1-087.01A(1)),https://sst.streamlinedsalestax.org/TM/Form/14914
+dietary_supplements,sst,40020,yes,Dietary supplements are not food and are taxed (Neb. Rev. Stat. 77-2704.24(2)(c)),https://sst.streamlinedsalestax.org/TM/Form/14914
+prepared_food,sst,41000,yes,Prepared food is taxed (Neb. Rev. Stat. 77-2704.24(1)),https://sst.streamlinedsalestax.org/TM/Form/14914
+prescription_drugs,sst,51020,no,Drugs sold under a prescription (Neb. Rev. Stat. 77-2704.09(1)),https://sst.streamlinedsalestax.org/TM/Form/14914
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription is taxed (Reg-1-050.04A),https://sst.streamlinedsalestax.org/TM/Form/14914
+digital_audio_visual_works,sst,31040,yes,Digital movies and video are taxed (Neb. Rev. Stat. 77-2701.16(9)),https://sst.streamlinedsalestax.org/TM/Form/14914
+digital_audio_works,sst,31070,yes,Digital music and audio are taxed (Neb. Rev. Stat. 77-2701.16(9)),https://sst.streamlinedsalestax.org/TM/Form/14914
+digital_books,sst,31100,yes,E-books are taxed (Neb. Rev. Stat. 77-2701.16(9)),https://sst.streamlinedsalestax.org/TM/Form/14914
+prewritten_software,sst,30040,yes,Prewritten (off-the-shelf) software is taxed (Neb. Rev. Stat. 77-2701.16(3)(a)),https://sst.streamlinedsalestax.org/TM/Form/14914
+prewritten_software_electronic,sst,30050,yes,Prewritten software is taxed however it is delivered (Reg-1-088.01),https://sst.streamlinedsalestax.org/TM/Form/14914
+software_as_a_service,stripe,txcd_10103001,no,"Nebraska's computer software guide (6-511) treats cloud computing, using software run by the seller over the internet, as an exempt service",https://revenue.nebraska.gov/about/information-guides
+software_as_a_service_business,stripe,txcd_10103001,no,SaaS for use in business: not taxed,https://revenue.nebraska.gov/about/information-guides
+software_as_a_service_personal,stripe,txcd_10103000,no,SaaS for personal use: not taxed,https://revenue.nebraska.gov/about/information-guides
+digital_newspapers,stripe,txcd_10304000,no,"Newspapers are exempt (Reg-1-054); Nebraska taxes digital music, video and books, not newspapers",https://revenue.nebraska.gov/about/information-guides/nebraska-sales-tax-exemptions
+printed_newspapers,state_law,Reg-1-054,no,Newspapers issued at least once a week are exempt,https://revenue.nebraska.gov/about/information-guides/nebraska-sales-tax-exemptions
+delivery_charges,sst,11010,proportional,"Delivery charges are part of the sales price (Neb. Rev. Stat. 77-2701.35(1)(d)), so they are taxed in the same share as the goods delivered (by price)",https://sst.streamlinedsalestax.org/TM/Form/14914
