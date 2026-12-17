@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; K.S.A. 79-3603(a)),https://sst.streamlinedsalestax.org/TM/Form/14978
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed; Kansas has no clothing exemption (K.S.A. 79-3603(a)),https://sst.streamlinedsalestax.org/TM/Form/14978
+food_and_food_ingredients,sst,40030,reduced,"Food for home consumption: 0% state tax since January 2025 but full local taxes (K.S.A. 79-3603d), so taxed at the file's food rate",https://sst.streamlinedsalestax.org/TM/Form/14978
+candy,sst,40010,reduced,"Candy is food in Kansas: 0% state tax, full local taxes (K.S.A. 79-3603d)",https://sst.streamlinedsalestax.org/TM/Form/14978
+soft_drinks,sst,40050,reduced,"Soft drinks are food in Kansas: 0% state tax, full local taxes (K.S.A. 79-3603d)",https://sst.streamlinedsalestax.org/TM/Form/14978
+bottled_water,sst,40060,reduced,"Bottled water is food: 0% state tax, full local taxes (K.S.A. 79-3603d)",https://sst.streamlinedsalestax.org/TM/Form/14978
+dietary_supplements,sst,40020,reduced,"Dietary supplements not prescribed are taxed like food: 0% state tax, full local taxes (K.S.A. 79-3603d)",https://sst.streamlinedsalestax.org/TM/Form/14978
+prepared_food,sst,41000,yes,Prepared food is taxed at the full state and local rate (K.S.A. 79-3602),https://sst.streamlinedsalestax.org/TM/Form/14978
+prescription_drugs,sst,51020,no,Drugs sold under a prescription (K.S.A. 79-3606(p)),https://sst.streamlinedsalestax.org/TM/Form/14978
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription is taxed (K.S.A. 79-3603(a)),https://sst.streamlinedsalestax.org/TM/Form/14978
+digital_audio_visual_works,sst,31040,no,Kansas does not tax digital movies and video,https://sst.streamlinedsalestax.org/TM/Form/14978
+digital_audio_works,sst,31070,no,Kansas does not tax digital music and audio,https://sst.streamlinedsalestax.org/TM/Form/14978
+digital_books,sst,31100,no,Kansas does not tax e-books (printed matter delivered electronically is exempt),https://sst.streamlinedsalestax.org/TM/Form/14978
+prewritten_software,sst,30040,yes,Prewritten (off-the-shelf) software is taxed (K.S.A. 79-3603(s)),https://sst.streamlinedsalestax.org/TM/Form/14978
+prewritten_software_electronic,sst,30050,yes,Prewritten software is taxed however it is delivered (K.S.A. 79-3603(s)),https://sst.streamlinedsalestax.org/TM/Form/14978
+software_as_a_service,stripe,txcd_10103001,no,"Kansas taxes software that is sold or licensed and delivered, not fees to use material stored on the internet",https://www.ksrevenue.gov/factsheets/fspublishers.pdf
+software_as_a_service_business,stripe,txcd_10103001,no,SaaS for use in business: not taxed,https://www.ksrevenue.gov/factsheets/fspublishers.pdf
+software_as_a_service_personal,stripe,txcd_10103000,no,SaaS for personal use: not taxed,https://www.ksrevenue.gov/factsheets/fspublishers.pdf
+digital_newspapers,stripe,txcd_10304000,no,Printed matter delivered electronically and fees to access material on the internet are exempt,https://www.ksrevenue.gov/factsheets/fspublishers.pdf
+printed_newspapers,state_law,K.A.R. 92-19-12,yes,"Newspapers and newspaper subscriptions delivered in Kansas are taxed",https://www.ksrevenue.gov/factsheets/fspublishers.pdf
+delivery_charges,sst,11010,no,"Delivery charges are not part of the sales price since July 2023 (K.S.A. 79-3602(ll)), so shipping is not taxed",https://sst.streamlinedsalestax.org/TM/Form/14978
