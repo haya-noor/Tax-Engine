@@ -24,7 +24,7 @@ class SstState:
 
     def __init__(self, code, name, fips, folder, special_label="District", special_names=None,
                  city_names=None, flat=False, zip_level=True, single_article=None, statewide=None,
-                 zip4_has_local_taxes=True):
+                 zip4_has_local_taxes=True, replaces_state=()):
         folder = Path(folder)
         self.STATE = code
         self.NAME = name
@@ -45,6 +45,7 @@ class SstState:
         # covering most of a ZIP is then judged by its street ranges.
         self.zip4_has_local_taxes = zip4_has_local_taxes
         self.single_article = single_article       # SingleArticleCap (Tennessee), or None
+        self.replaces_state = replaces_state       # district types taxed in place of the state (South Dakota)
 
     def address_resolver(self, use_web_lookup=False):     # noqa: ARG002  (SST files need no web lookup)
         """Rates from the files in sst-files/. The boundary files already place street
@@ -52,7 +53,8 @@ class SstState:
         return SstResolver(self.STATE, self.STATE_FIPS, self.SST_DIR, county_names=self.COUNTY_NAMES,
                            special_names=self.special_names, special_label=self.special_label,
                            city_names=self.city_names, flat=self.flat, state_name=self.NAME,
-                           single_article=self.single_article, statewide=self.statewide)
+                           single_article=self.single_article, statewide=self.statewide,
+                           replaces_state=self.replaces_state)
 
     def rates_ready(self):
         """True once sst-files/ holds a quarter's files; until then the app doesn't offer the state."""
