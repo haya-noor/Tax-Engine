@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 32 V.S.A. 9771),https://sst.streamlinedsalestax.org/TM/Form/14951
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,no,Clothing is exempt (32 V.S.A. 9741(45)); clothing accessories and equipment are not,https://legislature.vermont.gov/statutes/section/32/233/09741
+food_and_food_ingredients,sst,40030,no,Food sold to eat off the premises is exempt (32 V.S.A. 9741(13)),https://legislature.vermont.gov/statutes/section/32/233/09741
+candy,sst,40010,no,Candy is exempt food in Vermont (32 V.S.A. 9741(13)),https://sst.streamlinedsalestax.org/TM/Form/14951
+soft_drinks,sst,40050,yes,Soft drinks are taxed since July 1 2015 (32 V.S.A. 9701(31)),https://sst.streamlinedsalestax.org/TM/Form/14951
+bottled_water,sst,40060,no,Bottled water is exempt food (32 V.S.A. 9741(13)),https://sst.streamlinedsalestax.org/TM/Form/14951
+dietary_supplements,sst,40020,no,Dietary supplements are exempt food in Vermont (32 V.S.A. 9741(13)),https://sst.streamlinedsalestax.org/TM/Form/14951
+prepared_food,sst,41000,no,"Not under the sales tax: Vermont taxes meals under its separate 9% meals and rooms tax, which this engine does not collect",https://sst.streamlinedsalestax.org/TM/Form/14951
+prescription_drugs,sst,51020,no,Drugs sold under a prescription (32 V.S.A. 9741(2)),https://sst.streamlinedsalestax.org/TM/Form/14951
+over_the_counter_drugs,sst,51130,no,Medicine sold without a prescription is exempt too (32 V.S.A. 9741(2)),https://sst.streamlinedsalestax.org/TM/Form/14951
+digital_audio_visual_works,sst,31040,yes,"Movies, shows and other video, bought to keep or rented (32 V.S.A. 9771(8))",https://sst.streamlinedsalestax.org/TM/Form/14951
+digital_audio_works,sst,31070,yes,"Songs, audiobooks and other audio, bought to keep or rented (32 V.S.A. 9771(8))",https://sst.streamlinedsalestax.org/TM/Form/14951
+digital_books,sst,31100,yes,"E-books, bought to keep or rented (32 V.S.A. 9771(8))",https://sst.streamlinedsalestax.org/TM/Form/14951
+prewritten_software,sst,30040,yes,Prewritten (off-the-shelf) software (32 V.S.A. 9771(1) and 9701(7)),https://sst.streamlinedsalestax.org/TM/Form/14951
+prewritten_software_electronic,sst,30050,yes,Prewritten software is taxed however it is delivered (32 V.S.A. 9701(7)),https://legislature.vermont.gov/statutes/section/32/233/09701
+software_as_a_service,stripe,txcd_10103001,yes,"Since July 1 2024 prewritten software is taxed however it is accessed, so SaaS is taxed (32 V.S.A. 9701(7); Act 183 of 2024)",https://sst.streamlinedsalestax.org/TM/Form/14951
+software_as_a_service_business,stripe,txcd_10103001,yes,SaaS for use in business: taxed,https://sst.streamlinedsalestax.org/TM/Form/14951
+software_as_a_service_personal,stripe,txcd_10103000,yes,SaaS for personal use: taxed,https://sst.streamlinedsalestax.org/TM/Form/14951
+digital_newspapers,stripe,txcd_10304000,no,"Digital newspapers are not a specified digital product (digital books leave out newspapers), and newspapers are exempt (32 V.S.A. 9741(15))",https://legislature.vermont.gov/statutes/section/32/233/09741
+printed_newspapers,state_law,32 V.S.A. 9741(15),no,Sales of newspapers are exempt (32 V.S.A. 9741(15)),https://legislature.vermont.gov/statutes/section/32/233/09741
+delivery_charges,sst,11010,proportional,"Delivery charges are part of the sales price (32 V.S.A. 9701(4)), so they are taxed in the same share as the goods delivered (by price)",https://sst.streamlinedsalestax.org/TM/Form/14951
