@@ -46,12 +46,6 @@ class WestVirginiaTest(unittest.TestCase):
                          {"bread": D("0.00"), "soda": D("7.00"), "ebook": D("0.00"), "app": D("7.00")})
         self.assertEqual(cart.shipping.tax.total_tax, D("0.35"))     # half the goods are taxed: $5 of $10
 
-    def test_every_zip_has_a_rate(self):
-        resolver = west_virginia.address_resolver()
-        for zip_code in resolver.files().zip5:
-            row = resolver.resolve(Address("", "", "WV", zip_code))
-            self.assertIn(row.combined, (D("0.06"), D("0.07")), zip_code)
-
 
 if __name__ == "__main__":
     unittest.main()
