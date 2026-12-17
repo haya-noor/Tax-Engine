@@ -24,7 +24,7 @@ class SstState:
 
     def __init__(self, code, name, fips, folder, special_label="District", special_names=None,
                  city_names=None, flat=False, zip_level=True, single_article=None, statewide=None,
-                 replaces_state=()):
+                 zip4_has_local_taxes=True, replaces_state=()):
         folder = Path(folder)
         self.STATE = code
         self.NAME = name
@@ -41,6 +41,9 @@ class SstState:
         # ZIP-level record (the lowest rate, as SST sets it); False the area covering most
         # of the ZIP, for states whose ZIP-level records leave out big local taxes.
         self.zip_level = zip_level
+        # False when the state's ZIP+4 records leave local taxes out (Vermont): the area
+        # covering most of a ZIP is then judged by its street ranges.
+        self.zip4_has_local_taxes = zip4_has_local_taxes
         self.single_article = single_article       # SingleArticleCap (Tennessee), or None
         self.replaces_state = replaces_state       # district types taxed in place of the state (South Dakota)
 

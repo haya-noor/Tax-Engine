@@ -78,12 +78,14 @@ def _plus4_count(low, high):
 
 
 def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sources=(), as_of=None,
-                  zip_level=True):
+                  zip_level=True, zip4_has_local_taxes=True):
     """Write the derived files for one quarter. Returns counts of what was written.
     as_of: the quarter whose tax areas to keep, when later than quarter (files posted
     years ago that are still in effect); default quarter.
     zip_level: for a ZIP that crosses a tax line, use the state's own ZIP-level record
-    (usually the lowest rate in the ZIP); False: the area covering most of the ZIP."""
+    (usually the lowest rate in the ZIP); False: the area covering most of the ZIP.
+    zip4_has_local_taxes: False for a state whose ZIP+4 records leave local taxes out
+    (Vermont): the area covering most of a ZIP is then judged by its street ranges."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     as_of = max(quarter, as_of or quarter)
@@ -107,6 +109,7 @@ def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sourc
     # Pass 1: the state's ZIP-level record for each ZIP, and how much of each ZIP each
     # tax area covers (ZIP+4 values and street ranges), to find ZIPs that cross a line.
     cover = defaultdict(lambda: defaultdict(int))
+    street_cover = defaultdict(lambda: defaultdict(int))
     zip_records = defaultdict(set)
     for rec in read_boundary(boundary_file, state_fips):
         if not current(rec):
@@ -116,6 +119,7 @@ def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sourc
                 cover[z][area(rec)] += _plus4_count(rec.plus4_low, rec.plus4_high)
         elif rec.kind == "A":
             cover[rec.zip_code][area(rec)] += 1
+            street_cover[rec.zip_code][area(rec)] += 1
         else:
             for z in _zips(rec.zip_code, rec.zip_high):
                 zip_records[z].add(area(rec))
@@ -123,13 +127,15 @@ def build_quarter(rates_file, boundary_file, state_fips, out_dir, quarter, sourc
     zip5_rows, split = [], set()
     for z in sorted(set(cover) | set(zip_records)):
         areas = cover.get(z) or {k: 1 for k in zip_records[z]}
+        if len(set(areas) | zip_records.get(z, set())) > 1:
+            split.add(z)
+        if not zip4_has_local_taxes and z in street_cover:
+            areas = street_cover[z]
         total = sum(areas.values())
         if zip_level and len(zip_records.get(z, ())) == 1:
             key = next(iter(zip_records[z]))          # the state's own ZIP-level assignment
         else:
             key = main_area(areas)[0]
-        if len(set(areas) | zip_records.get(z, set())) > 1:
-            split.add(z)
         zip5_rows.append([z, key, f"{areas.get(key, 0) / total:.4f}", day, OPEN_END])
     write_csv(out_dir / f"Zip5_{quarter}.csv.gz", ZIP5_COLUMNS, zip5_rows)
 
@@ -249,7 +255,8 @@ def update(state_package, today=None, get=fetch):
             previous = sorted(out_dir.glob("Rates_*.csv"))
             stats = build_quarter(paths[0], None if flat else paths[1], state_package.STATE_FIPS, out_dir,
                                   quarter, names, as_of=max(quarter, quarter_name(today)),
-                                  zip_level=getattr(state_package, "zip_level", True))
+                                  zip_level=getattr(state_package, "zip_level", True),
+                                  zip4_has_local_taxes=getattr(state_package, "zip4_has_local_taxes", True))
         summary.append(f"{state} {quarter}: built from {' and '.join(names)}"
                        + ("" if flat else f" ({stats['zips']} ZIPs, {stats['split_zips']} cross a tax boundary)"))
         earlier = [p for p in previous if p.name != f"Rates_{quarter}.csv"]
@@ -283,7 +290,8 @@ def main(argv=None):
             parser.error("say which quarter with --quarter, e.g. 2026Q4")
         names = [Path(args.rates).name] + ([] if flat else [Path(args.boundary).name])
         stats = build_quarter(args.rates, None if flat else args.boundary, package.STATE_FIPS, package.SST_DIR,
-                              quarter, names, zip_level=getattr(package, "zip_level", True))
+                              quarter, names, zip_level=getattr(package, "zip_level", True),
+                              zip4_has_local_taxes=getattr(package, "zip4_has_local_taxes", True))
         print(f"{package.STATE} {quarter}: {stats}")
         return 0
     for line in update(package) or ["no new files"]:
