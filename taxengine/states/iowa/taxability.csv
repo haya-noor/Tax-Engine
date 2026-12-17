@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; Iowa Code 423.2),https://sst.streamlinedsalestax.org/TM/Form/14956
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed; Iowa has no clothing exemption (Iowa Code 423.2),https://sst.streamlinedsalestax.org/TM/Form/14956
+food_and_food_ingredients,sst,40030,no,Food for home consumption is exempt (Iowa Code 423.3(57)),https://sst.streamlinedsalestax.org/TM/Form/14956
+candy,sst,40010,yes,Candy is not exempt food (Iowa Code 423.3(57)),https://sst.streamlinedsalestax.org/TM/Form/14956
+soft_drinks,sst,40050,yes,Soft drinks are not exempt food (Iowa Code 423.3(57)(g)),https://sst.streamlinedsalestax.org/TM/Form/14956
+bottled_water,sst,40060,no,Bottled water is exempt food (Iowa Code 423.3(57)),https://sst.streamlinedsalestax.org/TM/Form/14956
+dietary_supplements,sst,40020,yes,Dietary supplements are not exempt food (Iowa Code 423.3(57)(c)),https://sst.streamlinedsalestax.org/TM/Form/14956
+prepared_food,sst,41000,yes,Prepared food is taxed (Iowa Code 423.3(57)(f)),https://sst.streamlinedsalestax.org/TM/Form/14956
+prescription_drugs,sst,51020,no,Drugs sold under a prescription (Iowa Code 423.3(60)),https://sst.streamlinedsalestax.org/TM/Form/14956
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription is taxed (Iowa Code 423.2(1)),https://sst.streamlinedsalestax.org/TM/Form/14956
+digital_audio_visual_works,sst,31040,yes,Digital movies and video are taxed when sold to end users (Iowa Code 423.2(10)),https://sst.streamlinedsalestax.org/TM/Form/14956
+digital_audio_works,sst,31070,yes,Digital music and audio are taxed when sold to end users (Iowa Code 423.2(10)),https://sst.streamlinedsalestax.org/TM/Form/14956
+digital_books,sst,31100,yes,E-books are taxed when sold to end users (Iowa Code 423.2(10)),https://sst.streamlinedsalestax.org/TM/Form/14956
+prewritten_software,sst,30040,yes,"Prewritten software is taxed, except when bought only for use by a business (commercial enterprise, Iowa Code 423.3(104))",https://sst.streamlinedsalestax.org/TM/Form/14956
+prewritten_software_electronic,sst,30050,yes,"Prewritten software is taxed however it is delivered or accessed, except for business use (Iowa Code 423.3(104))",https://sst.streamlinedsalestax.org/TM/Form/14956
+software_as_a_service,stripe,txcd_10103001,yes,"Software used online (SaaS) with no business or personal tag: taxed as for personal use, so tax is never under-collected; tag business-use products software_as_a_service_business",https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/taxation-specified-digital-products-software-and-related-services
+software_as_a_service_business,stripe,txcd_10103001,no,"SaaS bought only for use by a business (commercial enterprise) is exempt (Iowa Code 423.3(104))",https://www.legis.iowa.gov/docs/code//423.3.pdf
+software_as_a_service_personal,stripe,txcd_10103000,yes,SaaS for personal use is taxed (Iowa Code 423.2(6)),https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/taxation-specified-digital-products-software-and-related-services
+digital_newspapers,stripe,txcd_10304000,yes,"Iowa's newspaper exemption covers papers printed on newsprint (701 IAC 285.11), so online editions are taxed as specified digital products",https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.701.285.11.pdf
+printed_newspapers,state_law,Iowa Code 423.3(55),no,Sales of newspapers and shoppers' guides are exempt (701 IAC 285.11),https://www.legis.iowa.gov/docs/iac/rule/02-05-2025.701.285.11.pdf
+delivery_charges,sst,11010,no,"Delivery charges stated separately are not part of the sales price (Iowa Code 423.1(51)(c)), so shipping is not taxed",https://sst.streamlinedsalestax.org/TM/Form/14956
