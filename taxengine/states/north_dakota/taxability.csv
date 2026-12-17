@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; NDCC 57-39.2-02.1),https://sst.streamlinedsalestax.org/TM/Form/14970
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed; North Dakota has no clothing exemption (NDCC 57-39.2-02.1(1)(a)),https://sst.streamlinedsalestax.org/TM/Form/14970
+food_and_food_ingredients,sst,40030,no,Food for home consumption is exempt (NDCC 57-39.2-04.1),https://sst.streamlinedsalestax.org/TM/Form/14970
+candy,sst,40010,yes,Candy is taxed (NDCC 57-39.2-04.1),https://sst.streamlinedsalestax.org/TM/Form/14970
+soft_drinks,sst,40050,yes,Soft drinks are taxed (NDCC 57-39.2-04.1),https://sst.streamlinedsalestax.org/TM/Form/14970
+bottled_water,sst,40060,no,Bottled water is exempt food unless sold as prepared food or through a vending machine (NDCC 57-39.2-04.1),https://sst.streamlinedsalestax.org/TM/Form/14970
+dietary_supplements,sst,40020,yes,Dietary supplements are taxed (NDCC 57-39.2-04.1),https://sst.streamlinedsalestax.org/TM/Form/14970
+prepared_food,sst,41000,yes,Prepared food is taxed (NDCC 57-39.2-04.1),https://sst.streamlinedsalestax.org/TM/Form/14970
+prescription_drugs,sst,51020,no,Drugs sold under a prescription (NDCC 57-39.2-04(7)),https://sst.streamlinedsalestax.org/TM/Form/14970
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription is taxed (NDCC 57-39.2-02.1(1)(a)),https://sst.streamlinedsalestax.org/TM/Form/14970
+digital_audio_visual_works,sst,31040,no,Digital movies and video are exempt specified digital products (NDCC 57-39.2-04(54)),https://sst.streamlinedsalestax.org/TM/Form/14970
+digital_audio_works,sst,31070,no,Digital music and audio are exempt specified digital products (NDCC 57-39.2-04(54)),https://sst.streamlinedsalestax.org/TM/Form/14970
+digital_books,sst,31100,no,E-books are exempt specified digital products (NDCC 57-39.2-04(54)),https://sst.streamlinedsalestax.org/TM/Form/14970
+prewritten_software,sst,30040,yes,Prewritten (off-the-shelf) software is taxed (NDCC 57-39.2-02.1(1)(g)),https://sst.streamlinedsalestax.org/TM/Form/14970
+prewritten_software_electronic,sst,30050,yes,Prewritten software is taxed however it is delivered (NDCC 57-39.2-02.1(1)(g)),https://sst.streamlinedsalestax.org/TM/Form/14970
+software_as_a_service,stripe,txcd_10103001,no,"North Dakota taxes software that is sold and transferred, not access to software run by the seller (computer time is a nontaxable service in the Tax Commissioner's guideline)",https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/gl-21825-1.pdf
+software_as_a_service_business,stripe,txcd_10103001,no,SaaS for use in business: not taxed,https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/gl-21825-1.pdf
+software_as_a_service_personal,stripe,txcd_10103000,no,SaaS for personal use: not taxed,https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/gl-21825-1.pdf
+digital_newspapers,stripe,txcd_10304000,no,North Dakota exempts newspapers and specified digital products,https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/guideline-exemptions.pdf
+printed_newspapers,state_law,NDCC 57-39.2-04,no,Sales of newspapers are exempt (Tax Commissioner's exemptions guideline),https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/guideline-exemptions.pdf
+delivery_charges,sst,11010,proportional,"Delivery charges are part of the sales price (NDCC 57-39.2-01(12)), so they are taxed in the same share as the goods delivered (by price)",https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/gl-21825-1.pdf
