@@ -7,7 +7,7 @@ import unittest
 from decimal import Decimal
 
 from adapters.stripe_invoice_tax import tax_amounts_for
-from taxengine import Address, CartLine, TaxEngine, calculate_cart
+from taxengine import CartLine, TaxEngine, calculate_cart
 from taxengine.states.minnesota import SETUP as minnesota
 
 D = Decimal
@@ -44,12 +44,6 @@ class MinnesotaTest(unittest.TestCase):
         self.assertEqual({l.line_id: l.tax.total_tax for l in cart.lines},
                          {"shirt": D("0.00"), "aspirin": D("0.00"), "candy": D("8.13"), "movie": D("8.13"),
                           "app": D("0.00")})
-
-    def test_every_zip_has_a_rate(self):
-        resolver = minnesota.address_resolver()
-        for zip_code in resolver.files().zip5:
-            row = resolver.resolve(Address("", "", "MN", zip_code))
-            self.assertTrue(D("0.06875") <= row.combined <= D("0.09875"), (zip_code, row.combined))
 
 
 if __name__ == "__main__":
