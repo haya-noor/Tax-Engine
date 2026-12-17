@@ -10,7 +10,7 @@ import unittest
 from decimal import Decimal
 
 from taxengine import Address, TaxEngine
-from taxengine.shared.sst_files import _in_effect, parse_street, street_matches
+from taxengine.shared.sst_files import _in_effect, parse_street, street_matches, street_matches_as_spelled
 from taxengine.shared.sst_state import SstState
 from taxengine.states import STATES
 
@@ -50,22 +50,26 @@ def address_line(rec):
 
 
 class EveryStateTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.resolvers = {code: state.address_resolver() for code, state in SST_STATES.items()}    # files load once
+
     def test_every_state_has_its_expected_rates_listed(self):
         self.assertEqual(set(RATE_RANGES), set(LOCAL), "add the new state's lowest and highest rate")
         self.assertEqual(set(FLAT_RATES), set(FLAT), "add the new state's rate")
 
     def test_every_zip_has_a_rate_in_the_states_range(self):
-        for code, state in LOCAL.items():
+        for code in LOCAL:
             low, high = map(D, RATE_RANGES[code])
-            resolver = state.address_resolver()
+            resolver = self.resolvers[code]
             for zip_code in resolver.files().zip5:
                 with self.subTest(code, zip_code=zip_code):
                     row = resolver.resolve(Address("", "", code, zip_code))
                     self.assertTrue(low <= row.combined <= high, row.combined)
 
     def test_flat_states_charge_one_rate_for_any_address(self):
-        for code, state in FLAT.items():
-            resolver = state.address_resolver()
+        for code in FLAT:
+            resolver = self.resolvers[code]
             for address in (Address("", "", code, "00501"), Address("1 Main St", "Anytown", code, "12345-6789")):
                 with self.subTest(code, address=address):
                     self.assertEqual(resolver.resolve(address).combined, D(FLAT_RATES[code]))
@@ -73,8 +77,8 @@ class EveryStateTest(unittest.TestCase):
     def test_street_addresses_on_both_sides_of_a_tax_line(self):
         """In a ZIP that crosses a county or city line, a street address gets its own side's
         rate, or the ZIP's rate only where the state's file itself puts that address on two sides."""
-        for code, state in LOCAL.items():
-            resolver = state.address_resolver()
+        for code in LOCAL:
+            resolver = self.resolvers[code]
             files = resolver.files()
             day = max(resolver.today().strftime("%Y%m%d"), files.effective)
             rows = [rec for z, recs in sorted(split_zips(files.addr).items()) for rec in recs
@@ -92,15 +96,16 @@ class EveryStateTest(unittest.TestCase):
                     else:       # only when the file lists the address in more than one area
                         self.assertEqual(source, "sst-zip5")
                         street = parse_street(line)
-                        covering = {r["JURIS"] for r in files.addr[rec["ZIP"]]
-                                    if _in_effect(r, day) and street_matches(r, street)}
+                        rows_here = [r for r in files.addr[rec["ZIP"]] if _in_effect(r, day)]
+                        covering = ({r["JURIS"] for r in rows_here if street_matches(r, street)}
+                                    or {r["JURIS"] for r in rows_here if street_matches_as_spelled(r, street)})
                         self.assertGreater(len(covering), 1)
             with self.subTest(code):
                 self.assertGreater(len(areas), 1, "the sampled addresses should lie in different tax areas")
 
     def test_zip_plus_4_on_both_sides_of_a_tax_line(self):
-        for code, state in LOCAL.items():
-            resolver = state.address_resolver()
+        for code in LOCAL:
+            resolver = self.resolvers[code]
             files = resolver.files()
             day = max(resolver.today().strftime("%Y%m%d"), files.effective)
             rows = [rec for z, recs in sorted(split_zips(files.zip4).items()) for rec in recs
@@ -116,7 +121,7 @@ class EveryStateTest(unittest.TestCase):
                     self.assertIn(juris.key(), covering)
 
     def test_a_zip_from_another_state_is_not_guessed(self):
-        engine = TaxEngine(collect_in=set(LOCAL), resolvers={c: s.address_resolver() for c, s in LOCAL.items()})
+        engine = TaxEngine(collect_in=set(LOCAL), resolvers={code: self.resolvers[code] for code in LOCAL})
         for code in LOCAL:
             other = "10001" if code != "NY" else "60601"        # New York City; Chicago
             with self.subTest(code):
@@ -124,11 +129,11 @@ class EveryStateTest(unittest.TestCase):
                     engine.calculate(other, "100", code)
 
     def test_a_malformed_zip_is_an_error(self):
-        for code, state in SST_STATES.items():
+        for code, resolver in self.resolvers.items():
             for zip_code in ("123456", "ABCDE", ""):
                 with self.subTest(code, zip_code=zip_code):
                     with self.assertRaises(ValueError):
-                        state.address_resolver().resolve(Address("", "", code, zip_code))
+                        resolver.resolve(Address("", "", code, zip_code))
 
 
 if __name__ == "__main__":

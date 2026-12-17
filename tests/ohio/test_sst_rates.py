@@ -9,7 +9,7 @@ from pathlib import Path
 from adapters.stripe_invoice_tax import location_code, tax_amounts_for
 from taxengine import Address, CartLine, TaxEngine, UnknownZipError, calculate_cart
 from taxengine.shared.rate_files import open_text, write_csv
-from taxengine.shared.sst_files import Jurisdictions, SstResolver, parse_street, street_matches
+from taxengine.shared.sst_files import Jurisdictions, SstResolver, parse_street, street_matches, street_matches_as_spelled
 from taxengine.shared.sst_update import build_quarter, published_files, quarters_to_build, rate_changes, remove_ended
 from taxengine.states.ohio import SETUP as ohio
 
@@ -134,9 +134,11 @@ class StreetParsingTest(unittest.TestCase):
                           ("12 N Waggoner Radl", row("WAGGONER", "RADL", "N")),  # a suffix the parser doesn't know
                           ("12 West Ridge", row("RIDGE", pre="W"))]:         # a street named like a suffix
             with self.subTest(line):
-                self.assertTrue(street_matches(rec, parse_street(line)))
-        self.assertFalse(street_matches(row("MAIN", "ST"), parse_street("12 Main Ave")))
-        self.assertFalse(street_matches(row("MAIN", "ST", "W"), parse_street("12 E Main St")))
+                self.assertFalse(street_matches(rec, parse_street(line)))
+                self.assertTrue(street_matches_as_spelled(rec, parse_street(line)))
+        for line in ("12 Main Ave", "12 E Main St", "1000 Main St"):        # another street, or out of range
+            with self.subTest(line):
+                self.assertFalse(street_matches_as_spelled(row("MAIN", "ST", "W"), parse_street(line)))
 
     def test_jurisdiction_key_round_trip(self):
         j = Jurisdictions(True, "049", "18000", (("63", "25000"), ("", "7")))
