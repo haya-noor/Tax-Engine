@@ -242,6 +242,14 @@ class Street:
     post_dir: str
 
 
+def _is_direction(word):
+    return DIRECTIONS.get(word, word) in DIRECTIONS.values()
+
+
+def _is_suffix(word):
+    return SUFFIXES.get(word, word) in SUFFIX_ABBREVIATIONS
+
+
 def parse_street(line1):
     """'450 N. Main Street Apt 2' -> Street(450, 'N', 'MAIN', 'ST', ''); None without a house number."""
     text = re.sub(r"[.,]", " ", (line1 or "").upper()).replace("#", " # ")
@@ -253,16 +261,17 @@ def parse_street(line1):
         return None
     tokens = tokens[1:]
     for i, t in enumerate(tokens):         # drop the unit: "APT 2", "# 5"
-        if t in UNIT_WORDS:
+        # ...but not a word of the name: "Floor Alley", "School Lot Rd".
+        if t in UNIT_WORDS and i > 0 and not (i == len(tokens) - 2 and _is_suffix(tokens[-1])):
             tokens = tokens[:i]
             break
     pre = post = suffix = ""
     # From the end inwards, so "7 North Ave" is North Avenue, not "Ave" with a direction.
-    if len(tokens) > 1 and DIRECTIONS.get(tokens[-1], tokens[-1]) in DIRECTIONS.values():
+    if len(tokens) > 1 and _is_direction(tokens[-1]):
         post, tokens = DIRECTIONS.get(tokens[-1], tokens[-1]), tokens[:-1]
-    if len(tokens) > 1 and SUFFIXES.get(tokens[-1], tokens[-1]) in SUFFIX_ABBREVIATIONS:
+    if len(tokens) > 1 and _is_suffix(tokens[-1]):
         suffix, tokens = SUFFIXES.get(tokens[-1], tokens[-1]), tokens[:-1]
-    if len(tokens) > 1 and DIRECTIONS.get(tokens[0], tokens[0]) in DIRECTIONS.values():
+    if len(tokens) > 1 and _is_direction(tokens[0]):
         pre, tokens = DIRECTIONS.get(tokens[0], tokens[0]), tokens[1:]
     if not tokens:
         return None
@@ -278,6 +287,14 @@ def _number(text):
     return int(found.group(0)) if found else None
 
 
+def _covers_number(rec, number):
+    low, high = _number(rec["LOW"]), _number(rec["HIGH"])
+    if low is None or high is None or not low <= number <= high:
+        return False
+    parity = rec["ODDEVEN"]
+    return not (parity == "O" and number % 2 == 0 or parity == "E" and number % 2 == 1)
+
+
 def street_matches(rec, street):
     """Does a street-range record (as a dict from Addr_*.csv) cover this street address?"""
     if rec["STREET"] != street.name:
@@ -285,11 +302,22 @@ def street_matches(rec, street):
     for key, value in (("SUFFIX", street.suffix), ("PREDIR", street.pre_dir), ("POSTDIR", street.post_dir)):
         if rec[key] and value and rec[key] != value:
             return False
-    low, high = _number(rec["LOW"]), _number(rec["HIGH"])
-    if low is None or high is None or not low <= street.number <= high:
-        return False
-    parity = rec["ODDEVEN"]
-    return not (parity == "O" and street.number % 2 == 0 or parity == "E" and street.number % 2 == 1)
+    return _covers_number(rec, street.number)
+
+
+def _spelled_alike(*parts):
+    """'W', 'RIDGE' and 'WEST', 'RDG' -> 'W RDG': every word abbreviated the same way."""
+    words = (DIRECTIONS.get(w, w) for w in re.sub(r"[.,]", " ", " ".join(parts)).split())
+    return " ".join(SUFFIXES.get(w, w) for w in words)
+
+
+def street_matches_as_spelled(rec, street):
+    """street_matches for a street the files split differently from how people write it:
+    the suffix kept in the name ("BEAVER TRAIL"), one the parser doesn't know ("WAGGONER"
+    + "RADL"), or a street named like a suffix ("W" + "RIDGE"). Compares the whole street."""
+    return (_covers_number(rec, street.number)
+            and _spelled_alike(rec["PREDIR"], rec["STREET"], rec["SUFFIX"], rec["POSTDIR"])
+            == _spelled_alike(street.pre_dir, street.name, street.suffix, street.post_dir))
 
 
 # ------------------------------------------------------------- derived files
@@ -433,7 +461,9 @@ class SstResolver:
 
         street = parse_street(address.line1) if address.line1 else None
         if street and zip5 in files.addr:
-            matches = [rec for rec in files.addr[zip5] if _in_effect(rec, day) and street_matches(rec, street)]
+            rows = [rec for rec in files.addr[zip5] if _in_effect(rec, day)]
+            matches = ([rec for rec in rows if street_matches(rec, street)]
+                       or [rec for rec in rows if street_matches_as_spelled(rec, street)])
             found = {rec["JURIS"] for rec in matches}
             if len(found) > 1:
                 # "GA Highway 112" matches both "GA HIGHWAY 112" and "GA HIGHWAY 112 S":

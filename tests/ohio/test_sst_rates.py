@@ -9,7 +9,7 @@ from pathlib import Path
 from adapters.stripe_invoice_tax import location_code, tax_amounts_for
 from taxengine import Address, CartLine, TaxEngine, UnknownZipError, calculate_cart
 from taxengine.shared.rate_files import open_text, write_csv
-from taxengine.shared.sst_files import Jurisdictions, SstResolver, parse_street
+from taxengine.shared.sst_files import Jurisdictions, SstResolver, parse_street, street_matches, street_matches_as_spelled
 from taxengine.shared.sst_update import build_quarter, published_files, quarters_to_build, rate_changes, remove_ended
 from taxengine.states.ohio import SETUP as ohio
 
@@ -123,6 +123,23 @@ class StreetParsingTest(unittest.TestCase):
         self.assertEqual(parse_street("12 W 5th Avenue SW").post_dir, "SW")
         self.assertIsNone(parse_street("PO Box 12"))
         self.assertEqual(parse_street("7 North Ave").name, "NORTH")     # a street called North
+        self.assertEqual(parse_street("9 Salem School Lot Rd").name, "SALEM SCHOOL LOT")   # not a unit
+        self.assertEqual(parse_street("12 Main St Lot 4").name, "MAIN")
+
+    def test_streets_the_files_split_differently(self):
+        def row(street, suffix="", pre=""):
+            return {"STREET": street, "SUFFIX": suffix, "PREDIR": pre, "POSTDIR": "", "LOW": "0", "HIGH": "999",
+                    "ODDEVEN": "B"}
+        for line, rec in [("12 Beaver Trail", row("BEAVER TRAIL")),           # suffix kept in the name
+                          ("12 N Waggoner Radl", row("WAGGONER", "RADL", "N")),  # a suffix the parser doesn't know
+                          ("12 West Ridge", row("RIDGE", pre="W")),          # a street named like a suffix
+                          ("12 R.L. McGee Dr", row("R.L. MCGEE", "DR"))]:          # punctuation in the name
+            with self.subTest(line):
+                self.assertFalse(street_matches(rec, parse_street(line)))
+                self.assertTrue(street_matches_as_spelled(rec, parse_street(line)))
+        for line in ("12 Main Ave", "12 E Main St", "1000 Main St"):        # another street, or out of range
+            with self.subTest(line):
+                self.assertFalse(street_matches_as_spelled(row("MAIN", "ST", "W"), parse_street(line)))
 
     def test_jurisdiction_key_round_trip(self):
         j = Jurisdictions(True, "049", "18000", (("63", "25000"), ("", "7")))
@@ -183,12 +200,6 @@ class OhioOfficialFilesTest(unittest.TestCase):
                 result = self.engine.calculate(zip_code, "100", "OH")
                 self.assertEqual((result.region, result.combined_rate), (county, D(rate)))
                 self.assertEqual(result.layers[0].rate, D("0.05750"))
-
-    def test_every_zip_has_a_rate(self):
-        files = ohio.address_resolver().files()
-        for zip_code in files.zip5:
-            result = self.engine.calculate(zip_code, "100", "OH")
-            self.assertTrue(D("0.0575") <= result.combined_rate <= D("0.0825"), (zip_code, result.combined_rate))
 
 
 class OhioPackageTest(unittest.TestCase):

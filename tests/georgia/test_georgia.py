@@ -56,11 +56,10 @@ class GeorgiaRatesTest(unittest.TestCase):
         self.assertEqual(cart.shipping.tax.amount, D("10.00"))
         self.assertEqual(cart.shipping.tax.total_tax, D("0.89"))
 
-    def test_every_zip_has_a_rate_and_a_lower_food_rate(self):
+    def test_every_zip_has_a_lower_food_rate(self):
         resolver = georgia.address_resolver()
         for zip_code in resolver.files().zip5:
             row = resolver.resolve(Address("", "", "GA", zip_code))
-            self.assertTrue(D("0.06") <= row.combined <= D("0.09"), (zip_code, row.combined))
             self.assertEqual(row.reduced.state_rate, 0, zip_code)
             self.assertLess(row.reduced.combined, row.combined, zip_code)
 

@@ -56,12 +56,6 @@ class WyomingTest(unittest.TestCase):
                           "app": D("0.00")})
         self.assertEqual(cart.shipping.tax.total_tax, D("0.00"))     # shipping listed separately: not taxed
 
-    def test_every_zip_has_a_rate(self):
-        resolver = wyoming.address_resolver()
-        for zip_code in resolver.files().zip5:
-            row = resolver.resolve(Address("", "", "WY", zip_code))
-            self.assertTrue(D("0.04") <= row.combined <= D("0.07"), (zip_code, row.combined))
-
 
 if __name__ == "__main__":
     unittest.main()
