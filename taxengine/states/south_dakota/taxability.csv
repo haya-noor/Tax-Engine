@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; SDCL 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed; South Dakota has no clothing exemption (SDCL 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
+food_and_food_ingredients,sst,40030,yes,Food for home consumption is taxed at the full rate (SDCL 10-45-1(5) and 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
+candy,sst,40010,yes,Candy is taxed (SDCL 10-45-1(3) and 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
+soft_drinks,sst,40050,yes,Soft drinks are taxed (SDCL 10-45-1(13) and 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
+bottled_water,sst,40060,yes,Bottled water is taxed (SDCL 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
+dietary_supplements,sst,40020,yes,Dietary supplements are taxed (SDCL 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
+prepared_food,sst,41000,yes,Prepared food is taxed (SDCL 10-45-1(8) and 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
+prescription_drugs,sst,51020,no,Drugs sold under a prescription (SDCL 10-45-14.10),https://sst.streamlinedsalestax.org/TM/Form/14940
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription is taxed (SDCL 10-45-2 and 10-45-14.10),https://sst.streamlinedsalestax.org/TM/Form/14940
+digital_audio_visual_works,sst,31040,yes,Digital movies and video are taxed (SDCL 10-45-2.4),https://sst.streamlinedsalestax.org/TM/Form/14940
+digital_audio_works,sst,31070,yes,Digital music and audio are taxed (SDCL 10-45-2.4),https://sst.streamlinedsalestax.org/TM/Form/14940
+digital_books,sst,31100,yes,E-books are taxed (SDCL 10-45-2.4),https://sst.streamlinedsalestax.org/TM/Form/14940
+prewritten_software,sst,30040,yes,Prewritten (off-the-shelf) software is taxed (SDCL 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
+prewritten_software_electronic,sst,30050,yes,Prewritten software is taxed however it is delivered (SDCL 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
+software_as_a_service,stripe,txcd_10103001,yes,"South Dakota taxes all services unless the law exempts them (SDCL 10-45-4), and products used over the internet (SDCL 10-45-2.4)",https://dor.sd.gov/media/argitevb/products-transferred-electronically.pdf
+software_as_a_service_business,stripe,txcd_10103001,yes,SaaS for use in business: taxed,https://dor.sd.gov/media/argitevb/products-transferred-electronically.pdf
+software_as_a_service_personal,stripe,txcd_10103000,yes,SaaS for personal use: taxed,https://dor.sd.gov/media/argitevb/products-transferred-electronically.pdf
+digital_newspapers,stripe,txcd_10304000,yes,Products delivered over the internet are taxed (SDCL 10-45-2.4),https://dor.sd.gov/media/y25hdjd2/tax-fact-internet.pdf
+printed_newspapers,state_law,SDCL 10-45-2,yes,Sales of newspapers are taxed (Department of Revenue's newspapers fact sheet),https://dor.sd.gov/media/jefgkomm/printers-and-newspapers.pdf
+delivery_charges,sst,11010,proportional,"Delivery charges are part of the sales price (SDCL 10-45-1.14), so they are taxed in the same share as the goods delivered (by price)",https://sst.streamlinedsalestax.org/TM/Form/14940
