@@ -291,6 +291,8 @@ def _covers_number(rec, number):
     low, high = _number(rec["LOW"]), _number(rec["HIGH"])
     if low is None or high is None or not low <= number <= high:
         return False
+    if low == high:         # one address: Nebraska's files mark some with the wrong odd/even flag
+        return True
     parity = rec["ODDEVEN"]
     return not (parity == "O" and number % 2 == 0 or parity == "E" and number % 2 == 1)
 
