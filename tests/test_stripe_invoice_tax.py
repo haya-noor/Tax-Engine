@@ -261,6 +261,18 @@ class WebhookEventTest(unittest.TestCase):
         self.assertEqual(fake.records[-1]["tax_engine_problem"], "")       # "" deletes the key in Stripe
         self.assertEqual(fake.records[-1]["tax_engine_state"], "IL")
 
+    def test_customers_outside_the_us_get_no_tax(self):
+        toronto = {"line1": "100 King St W", "postal_code": "M5X 1A9", "state": "ON", "country": "CA"}
+        for invoice in (chicago_invoice(customer_address=toronto),
+                        # billed in the US but shipped abroad: the shipping address decides
+                        chicago_invoice(customer_shipping={"address": toronto})):
+            with self.subTest(invoice.get("customer_shipping")):
+                fake = FakeStripe(invoice, [{"id": "il_1", "amount": 10000}])
+                note = handle_event(fake, self.engine, self.event("invoice.updated", invoice), {})
+                self.assertIn("no tax added", note)
+                self.assertIn("no US address", fake.invoice["metadata"]["tax_engine_problem"])
+                self.assertEqual(fake.updates, {})
+
     def customer_updated(self, previous):
         event = self.event("customer.updated", {"id": "cus_1", "object": "customer"})
         event["data"]["previous_attributes"] = previous

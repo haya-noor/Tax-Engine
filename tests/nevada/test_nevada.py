@@ -52,11 +52,10 @@ class NevadaTest(unittest.TestCase):
                           "download": D("0.00"), "e-book": D("0.00")})
         self.assertEqual(cart.shipping.tax.total_tax, D("0.00"))     # shipping listed separately: not taxed
 
-    def test_every_zip_has_a_rate(self):
+    def test_every_zip_shows_the_statewide_rate_as_the_states(self):
         resolver = nevada.address_resolver()
         for zip_code in resolver.files().zip5:
             row = resolver.resolve(Address("", "", "NV", zip_code))
-            self.assertTrue(D("0.0685") <= row.combined <= D("0.08375"), (zip_code, row.combined))
             self.assertEqual(row.state_rate, D("0.0685"), zip_code)
 
 

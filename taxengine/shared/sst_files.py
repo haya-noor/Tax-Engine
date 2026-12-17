@@ -242,6 +242,14 @@ class Street:
     post_dir: str
 
 
+def _is_direction(word):
+    return DIRECTIONS.get(word, word) in DIRECTIONS.values()
+
+
+def _is_suffix(word):
+    return SUFFIXES.get(word, word) in SUFFIX_ABBREVIATIONS
+
+
 def parse_street(line1):
     """'450 N. Main Street Apt 2' -> Street(450, 'N', 'MAIN', 'ST', ''); None without a house number."""
     text = re.sub(r"[.,]", " ", (line1 or "").upper()).replace("#", " # ")
@@ -253,16 +261,17 @@ def parse_street(line1):
         return None
     tokens = tokens[1:]
     for i, t in enumerate(tokens):         # drop the unit: "APT 2", "# 5"
-        if t in UNIT_WORDS:
+        # ...but not a word of the name: "Floor Alley", "School Lot Rd".
+        if t in UNIT_WORDS and i > 0 and not (i == len(tokens) - 2 and _is_suffix(tokens[-1])):
             tokens = tokens[:i]
             break
     pre = post = suffix = ""
     # From the end inwards, so "7 North Ave" is North Avenue, not "Ave" with a direction.
-    if len(tokens) > 1 and DIRECTIONS.get(tokens[-1], tokens[-1]) in DIRECTIONS.values():
+    if len(tokens) > 1 and _is_direction(tokens[-1]):
         post, tokens = DIRECTIONS.get(tokens[-1], tokens[-1]), tokens[:-1]
-    if len(tokens) > 1 and SUFFIXES.get(tokens[-1], tokens[-1]) in SUFFIX_ABBREVIATIONS:
+    if len(tokens) > 1 and _is_suffix(tokens[-1]):
         suffix, tokens = SUFFIXES.get(tokens[-1], tokens[-1]), tokens[:-1]
-    if len(tokens) > 1 and DIRECTIONS.get(tokens[0], tokens[0]) in DIRECTIONS.values():
+    if len(tokens) > 1 and _is_direction(tokens[0]):
         pre, tokens = DIRECTIONS.get(tokens[0], tokens[0]), tokens[1:]
     if not tokens:
         return None
@@ -278,13 +287,24 @@ def _number(text):
     return int(found.group(0)) if found else None
 
 
+def _spelled_alike(*parts):
+    """'W', 'RIDGE' and 'WEST', 'RDG' -> 'W RDG': every word abbreviated the same way."""
+    words = (DIRECTIONS.get(w, w) for w in " ".join(parts).split())
+    return " ".join(SUFFIXES.get(w, w) for w in words)
+
+
 def street_matches(rec, street):
     """Does a street-range record (as a dict from Addr_*.csv) cover this street address?"""
-    if rec["STREET"] != street.name:
+    if rec["STREET"] == street.name:
+        for key, value in (("SUFFIX", street.suffix), ("PREDIR", street.pre_dir), ("POSTDIR", street.post_dir)):
+            if rec[key] and value and rec[key] != value:
+                return False
+    # The files sometimes split a street differently from how people write it: the suffix
+    # kept in the name ("BEAVER TRAIL"), one the parser doesn't know ("WAGGONER" + "RADL"),
+    # or a street named like a suffix ("W" + "RIDGE"). Then compare the whole street.
+    elif (_spelled_alike(rec["PREDIR"], rec["STREET"], rec["SUFFIX"], rec["POSTDIR"])
+          != _spelled_alike(street.pre_dir, street.name, street.suffix, street.post_dir)):
         return False
-    for key, value in (("SUFFIX", street.suffix), ("PREDIR", street.pre_dir), ("POSTDIR", street.post_dir)):
-        if rec[key] and value and rec[key] != value:
-            return False
     low, high = _number(rec["LOW"]), _number(rec["HIGH"])
     if low is None or high is None or not low <= street.number <= high:
         return False

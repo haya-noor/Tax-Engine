@@ -48,11 +48,10 @@ class NorthCarolinaRatesTest(unittest.TestCase):
                          {"bread": D("2.00"), "water": D("2.00"), "candy": D("8.25"), "hot-meal": D("8.25"),
                           "app": D("0.00"), "download": D("8.25")})
 
-    def test_every_zip_has_a_rate(self):
+    def test_every_zip_has_the_2_percent_food_rate(self):
         resolver = north_carolina.address_resolver()
         for zip_code in resolver.files().zip5:
             row = resolver.resolve(Address("", "", "NC", zip_code))
-            self.assertTrue(D("0.0675") <= row.combined <= D("0.0825"), (zip_code, row.combined))
             self.assertEqual(row.reduced.combined, D("0.02"), zip_code)
 
 

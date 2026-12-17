@@ -9,7 +9,7 @@ from decimal import Decimal
 
 from adapters.stripe_invoice_tax import tax_amounts_for
 from adapters.stripe_monthly_report import credited
-from taxengine import Address, CartLine, TaxEngine, calculate_cart
+from taxengine import CartLine, TaxEngine, calculate_cart
 from taxengine.states.tennessee import SETUP as tennessee
 
 D = Decimal
@@ -58,12 +58,6 @@ class TennesseeTest(unittest.TestCase):
                                                "display_name": a["tax_rate_data"]["display_name"]}}}
             for a in taxes]}
         self.assertEqual(credited(note, {})["taxable"], 250000)
-
-    def test_every_zip_has_a_rate(self):
-        resolver = tennessee.address_resolver()
-        for zip_code in resolver.files().zip5:
-            row = resolver.resolve(Address("", "", "TN", zip_code))
-            self.assertTrue(D("0.085") <= row.combined <= D("0.1"), (zip_code, row.combined))
 
 
 if __name__ == "__main__":

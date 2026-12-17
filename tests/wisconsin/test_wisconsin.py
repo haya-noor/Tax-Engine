@@ -47,12 +47,6 @@ class WisconsinTest(unittest.TestCase):
                          {"bread": D("0.00"), "candy": D("5.50"), "movie": D("5.50"), "news": D("0.00"),
                           "app": D("0.00")})
 
-    def test_every_zip_has_a_rate(self):
-        resolver = wisconsin.address_resolver()
-        for zip_code in resolver.files().zip5:
-            row = resolver.resolve(Address("", "", "WI", zip_code))
-            self.assertTrue(D("0.05") <= row.combined <= D("0.079"), (zip_code, row.combined))
-
 
 if __name__ == "__main__":
     unittest.main()

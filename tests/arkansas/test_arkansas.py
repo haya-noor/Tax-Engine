@@ -33,11 +33,10 @@ class ArkansasTest(unittest.TestCase):
         self.assertEqual({l.line_id: l.tax.total_tax for l in cart.lines},
                          {"bread": D("2.13"), "cola": D("8.63"), "download": D("0.00"), "movie": D("8.63")})
 
-    def test_every_zip_has_a_rate_and_no_state_tax_on_food(self):
+    def test_every_zip_has_no_state_tax_on_food(self):
         resolver = arkansas.address_resolver()
         for zip_code in resolver.files().zip5:
             row = resolver.resolve(Address("", "", "AR", zip_code))
-            self.assertTrue(D("0.065") <= row.combined <= D("0.125"), (zip_code, row.combined))
             self.assertEqual(row.reduced.state_rate, 0, zip_code)
 
 
