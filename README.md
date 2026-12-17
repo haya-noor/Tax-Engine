@@ -12,7 +12,7 @@ sales tax for each line, broken down by state, county, city and special district
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
   (SST) definitions, so they mean the same in every state. Washington, Ohio,
   Georgia, North Carolina, Indiana, Michigan, New Jersey, Wisconsin,
-  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont and Oklahoma have rules so far.
+  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota and Oklahoma have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -152,7 +152,7 @@ Action (see the next section). Ohio rates come only from the rate and boundary
 files Ohio publishes through the Streamlined Sales Tax (SST) site each quarter,
 in `taxengine/states/ohio/sst-files/`, also updated by a monthly Action; see
 [taxengine/states/ohio/README.md](taxengine/states/ohio/README.md). Georgia,
-North Carolina, Wisconsin, Minnesota, Utah, Arkansas, Tennessee, Nevada, Wyoming, West Virginia, Vermont and Oklahoma work the same way from their own SST files (see
+North Carolina, Wisconsin, Minnesota, Utah, Arkansas, Tennessee, Nevada, Wyoming, West Virginia, Vermont, North Dakota and Oklahoma work the same way from their own SST files (see
 [taxengine/states/georgia/README.md](taxengine/states/georgia/README.md) and
 [taxengine/states/north_carolina/README.md](taxengine/states/north_carolina/README.md)).
 Indiana, Michigan, New Jersey, Rhode Island and Kentucky have one rate everywhere, so only their SST rate files are kept
@@ -244,6 +244,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         wyoming/                  WY only, same shape as ohio/ (see its README.md)
         west_virginia/            WV only, same shape as ohio/ (see its README.md)
         oklahoma/                 OK only, same shape as ohio/ (see its README.md)
+        north_dakota/             ND only, same shape as ohio/ (see its README.md)
         vermont/                  VT only, same shape as ohio/ (see its README.md)
         indiana/                  IN only: one rate everywhere, from its SST rate file
         michigan/                 MI only: same shape as indiana/
