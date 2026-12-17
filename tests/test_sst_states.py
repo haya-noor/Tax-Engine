@@ -46,7 +46,7 @@ def split_zips(table):
 def address_line(rec):
     """A street address inside a street-range row: '101 N MAIN ST'."""
     number = int(rec["LOW"])
-    if rec["ODDEVEN"] in "OE" and number % 2 != (rec["ODDEVEN"] == "O"):
+    if rec["LOW"] != rec["HIGH"] and rec["ODDEVEN"] in "OE" and number % 2 != (rec["ODDEVEN"] == "O"):
         number += 1
     return " ".join(p for p in (str(number), rec["PREDIR"], rec["STREET"], rec["SUFFIX"], rec["POSTDIR"]) if p)
 
