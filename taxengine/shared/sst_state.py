@@ -23,7 +23,8 @@ class SstState:
     address_resolver() and rates_ready(), plus what sst_update.py needs."""
 
     def __init__(self, code, name, fips, folder, special_label="District", special_names=None,
-                 city_names=None, flat=False, zip_level=True, single_article=None, statewide=None):
+                 city_names=None, flat=False, zip_level=True, single_article=None, statewide=None,
+                 zip4_has_local_taxes=True):
         folder = Path(folder)
         self.STATE = code
         self.NAME = name
@@ -40,6 +41,9 @@ class SstState:
         # ZIP-level record (the lowest rate, as SST sets it); False the area covering most
         # of the ZIP, for states whose ZIP-level records leave out big local taxes.
         self.zip_level = zip_level
+        # False when the state's ZIP+4 records leave local taxes out (Vermont): the area
+        # covering most of a ZIP is then judged by its street ranges.
+        self.zip4_has_local_taxes = zip4_has_local_taxes
         self.single_article = single_article       # SingleArticleCap (Tennessee), or None
 
     def address_resolver(self, use_web_lookup=False):     # noqa: ARG002  (SST files need no web lookup)
