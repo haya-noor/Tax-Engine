@@ -307,7 +307,7 @@ def street_matches(rec, street):
 
 def _spelled_alike(*parts):
     """'W', 'RIDGE' and 'WEST', 'RDG' -> 'W RDG': every word abbreviated the same way."""
-    words = (DIRECTIONS.get(w, w) for w in " ".join(parts).split())
+    words = (DIRECTIONS.get(w, w) for w in re.sub(r"[.,]", " ", " ".join(parts)).split())
     return " ".join(SUFFIXES.get(w, w) for w in words)
 
 

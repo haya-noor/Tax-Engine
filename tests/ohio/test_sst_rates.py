@@ -132,7 +132,8 @@ class StreetParsingTest(unittest.TestCase):
                     "ODDEVEN": "B"}
         for line, rec in [("12 Beaver Trail", row("BEAVER TRAIL")),           # suffix kept in the name
                           ("12 N Waggoner Radl", row("WAGGONER", "RADL", "N")),  # a suffix the parser doesn't know
-                          ("12 West Ridge", row("RIDGE", pre="W"))]:         # a street named like a suffix
+                          ("12 West Ridge", row("RIDGE", pre="W")),          # a street named like a suffix
+                          ("12 R.L. McGee Dr", row("R.L. MCGEE", "DR"))]:          # punctuation in the name
             with self.subTest(line):
                 self.assertFalse(street_matches(rec, parse_street(line)))
                 self.assertTrue(street_matches_as_spelled(rec, parse_street(line)))
