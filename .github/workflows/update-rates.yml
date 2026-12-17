@@ -119,6 +119,11 @@ jobs:
             command: python -m taxengine.shared.sst_update OK
             folder: taxengine/states/oklahoma/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: VT
+            name: Vermont
+            command: python -m taxengine.shared.sst_update VT
+            folder: taxengine/states/vermont/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
     steps:
       - uses: actions/checkout@v4
 
