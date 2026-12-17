@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 68 O.S. 1354),https://sst.streamlinedsalestax.org/TM/Form/14968
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed; Oklahoma has no clothing exemption outside its August sales tax holiday (68 O.S. 1354(1)),https://sst.streamlinedsalestax.org/TM/Form/14968
+food_and_food_ingredients,sst,40030,reduced,"Food for home consumption: exempt from the 4.5% state tax since August 29 2024 but city and county taxes apply (68 O.S. 1357.11), so taxed at the file's food rate",https://sst.streamlinedsalestax.org/TM/Form/14968
+candy,sst,40010,reduced,"Candy is food in Oklahoma: city and county taxes only (68 O.S. 1357.11)",https://sst.streamlinedsalestax.org/TM/Form/14968
+soft_drinks,sst,40050,reduced,"Soft drinks are food in Oklahoma: city and county taxes only (68 O.S. 1357.11)",https://sst.streamlinedsalestax.org/TM/Form/14968
+bottled_water,sst,40060,reduced,"Bottled water is food: city and county taxes only (68 O.S. 1357.11)",https://sst.streamlinedsalestax.org/TM/Form/14968
+dietary_supplements,sst,40020,yes,Dietary supplements are not food: taxed at the full state and local rate (68 O.S. 1352),https://sst.streamlinedsalestax.org/TM/Form/14968
+prepared_food,sst,41000,yes,Prepared food is not food: taxed at the full state and local rate (68 O.S. 1352),https://sst.streamlinedsalestax.org/TM/Form/14968
+prescription_drugs,sst,51020,no,Drugs sold under a prescription (68 O.S. 1357(9)),https://sst.streamlinedsalestax.org/TM/Form/14968
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription is taxed (68 O.S. 1354(1) and OAC 710:65-13-170),https://sst.streamlinedsalestax.org/TM/Form/14968
+digital_audio_visual_works,sst,31040,no,Digital movies and video delivered electronically are exempt (OAC 710:65-19-156(b)(6)),https://sst.streamlinedsalestax.org/TM/Form/14968
+digital_audio_works,sst,31070,no,Digital music and audio delivered electronically are exempt (OAC 710:65-19-156(b)(6)),https://sst.streamlinedsalestax.org/TM/Form/14968
+digital_books,sst,31100,no,E-books delivered electronically are exempt (OAC 710:65-19-156(b)(6)),https://sst.streamlinedsalestax.org/TM/Form/14968
+prewritten_software,sst,30040,yes,Prewritten software on a disk or other tangible medium is taxed (68 O.S. 1352(24)),https://sst.streamlinedsalestax.org/TM/Form/14968
+prewritten_software_electronic,sst,30050,no,Prewritten software delivered electronically is exempt (68 O.S. 1357(32) and OAC 710:65-19-156(b)(5)),https://sst.streamlinedsalestax.org/TM/Form/14968
+software_as_a_service,stripe,txcd_10103001,no,"Oklahoma taxes software only when a copy is transferred on a tangible medium, so access to software run by the seller is not taxed",https://law.cornell.edu/regulations/oklahoma/OAC-710-65-19-156
+software_as_a_service_business,stripe,txcd_10103001,no,SaaS for use in business: not taxed,https://law.cornell.edu/regulations/oklahoma/OAC-710-65-19-156
+software_as_a_service_personal,stripe,txcd_10103000,no,SaaS for personal use: not taxed,https://law.cornell.edu/regulations/oklahoma/OAC-710-65-19-156
+digital_newspapers,stripe,txcd_10304000,no,Newspapers and periodicals are exempt (OAC 710:65-13-190) and digital products delivered electronically are exempt,https://regulations.justia.com/states/oklahoma/title-710/chapter-65/subchapter-13/part-35/section-710-65-13-190
+printed_newspapers,state_law,OAC 710:65-13-190,no,Sales of newspapers and periodicals are exempt singly or by subscription,https://regulations.justia.com/states/oklahoma/title-710/chapter-65/subchapter-13/part-35/section-710-65-13-190
+delivery_charges,sst,11010,no,"Delivery charges stated separately are not part of the sales price (68 O.S. 1352(12)), so shipping is not taxed",https://sst.streamlinedsalestax.org/TM/Form/14968
