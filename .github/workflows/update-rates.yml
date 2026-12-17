@@ -109,6 +109,11 @@ jobs:
             command: python -m taxengine.shared.sst_update WY
             folder: taxengine/states/wyoming/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: WV
+            name: West Virginia
+            command: python -m taxengine.shared.sst_update WV
+            folder: taxengine/states/west_virginia/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
     steps:
       - uses: actions/checkout@v4
 
