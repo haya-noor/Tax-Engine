@@ -406,11 +406,14 @@ class SstResolver:
     gives the state 0% (Nevada), the part of every county rate that is the statewide
     rate; it is shown as the state's layer and the rest as the county's. The total is
     the same either way.
+    replaces_state: special district types whose tax is collected in place of the state's
+    (South Dakota's Indian country, type 49: its 4.2% tribal tax is the whole state-level
+    tax there, so the state's 4.2% is left out).
     """
 
     def __init__(self, state, state_fips, folder, county_names=None, special_names=None,
                  special_label="District", interstate=True, today=date.today, city_names=None,
-                 flat=False, state_name="", single_article=None, statewide=None):
+                 flat=False, state_name="", single_article=None, statewide=None, replaces_state=()):
         self.state = state
         self.state_fips = state_fips
         self.folder = Path(folder)
@@ -425,6 +428,7 @@ class SstResolver:
         self.state_name = state_name or state
         self.single_article = single_article      # SingleArticleCap, for Tennessee
         self.statewide = statewide
+        self.replaces_state = set(replaces_state)
 
     @property
     def quarters(self):
@@ -493,7 +497,8 @@ class SstResolver:
             return rate_on(files.rates, jtype, code, day, self.interstate, food)
 
         out = []
-        if juris.state_applies:
+        in_place = any(jtype in self.replaces_state and rate(jtype, code) for jtype, code in juris.specials)
+        if juris.state_applies and not in_place:
             state_rate = rate(STATE_TYPE, self.state_fips)
             if state_rate is None:
                 raise LookupError(f"{self.state}: the rate file has no state rate for {day}")
