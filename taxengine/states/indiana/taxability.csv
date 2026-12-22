@@ -2,6 +2,8 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-2/section-6-2-5-2-1/
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,yes,Clothing and shoes; Indiana has no clothing exemption,https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-2/section-6-2-5-2-1/
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-2/section-6-2-5-2-1/
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-2/section-6-2-5-2-1/
 food_and_food_ingredients,sst,40030,no,Food for human consumption (IC 6-2.5-5-20),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-5/section-6-2-5-5-20/
 candy,sst,40010,yes,Candy is not exempt food (IC 6-2.5-5-20(c)),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-5/section-6-2-5-5-20/
 soft_drinks,sst,40050,yes,Soft drinks are not exempt food (IC 6-2.5-5-20(c)),https://law.justia.com/codes/indiana/title-6/article-2-5/chapter-5/section-6-2-5-5-20/

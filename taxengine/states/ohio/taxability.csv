@@ -2,6 +2,8 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category),https://codes.ohio.gov/ohio-revised-code/section-5739.02
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,yes,Clothing and shoes; Ohio has no year-round clothing exemption,https://codes.ohio.gov/ohio-revised-code/section-5739.02
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://codes.ohio.gov/ohio-revised-code/section-5739.02
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://codes.ohio.gov/ohio-revised-code/section-5739.02
 food_and_food_ingredients,sst,40030,no,Food for human consumption off the premises where sold (R.C. 5739.02(B)(2)),https://codes.ohio.gov/ohio-revised-code/section-5739.02
 candy,sst,40010,no,Candy and gum; Ohio's food definition does not exclude candy (R.C. 5739.01(CCC)),https://codes.ohio.gov/ohio-revised-code/section-5739.01
 soft_drinks,sst,40050,yes,Sweetened non-alcoholic drinks; not drinks with milk or over 50% juice (excluded from food by R.C. 5739.01(CCC)),https://codes.ohio.gov/ohio-revised-code/section-5739.01

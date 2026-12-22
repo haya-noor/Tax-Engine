@@ -2,6 +2,8 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 6% under MCL 205.52),https://www.legislature.mi.gov/documents/mcl/pdf/mcl-205-52.pdf
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,yes,Clothing and shoes; Michigan has no clothing exemption,https://www.legislature.mi.gov/documents/mcl/pdf/mcl-205-52.pdf
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://www.legislature.mi.gov/documents/mcl/pdf/mcl-205-52.pdf
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://www.legislature.mi.gov/documents/mcl/pdf/mcl-205-52.pdf
 food_and_food_ingredients,sst,40030,no,Food and food ingredients (MCL 205.54g(1)(a)),https://www.legislature.mi.gov/documents/mcl/pdf/mcl-205-54g.pdf
 candy,sst,40010,no,Candy is food in Michigan: the definition excludes only alcoholic beverages and tobacco (MCL 205.54g(3)(c)),https://www.legislature.mi.gov/documents/mcl/pdf/mcl-205-54g.pdf
 soft_drinks,sst,40050,no,Soft drinks are food in Michigan: the definition excludes only alcoholic beverages and tobacco (MCL 205.54g(3)(c)),https://www.legislature.mi.gov/documents/mcl/pdf/mcl-205-54g.pdf

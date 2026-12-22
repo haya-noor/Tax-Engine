@@ -2,6 +2,8 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 32 V.S.A. 9771),https://sst.streamlinedsalestax.org/TM/Form/14951
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,no,Clothing is exempt (32 V.S.A. 9741(45)); clothing accessories and equipment are not,https://legislature.vermont.gov/statutes/section/32/233/09741
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://sst.streamlinedsalestax.org/TM/Form/14951
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://sst.streamlinedsalestax.org/TM/Form/14951
 food_and_food_ingredients,sst,40030,no,Food sold to eat off the premises is exempt (32 V.S.A. 9741(13)),https://legislature.vermont.gov/statutes/section/32/233/09741
 candy,sst,40010,no,Candy is exempt food in Vermont (32 V.S.A. 9741(13)),https://sst.streamlinedsalestax.org/TM/Form/14951
 soft_drinks,sst,40050,yes,Soft drinks are taxed since July 1 2015 (32 V.S.A. 9701(31)),https://sst.streamlinedsalestax.org/TM/Form/14951

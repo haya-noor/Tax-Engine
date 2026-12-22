@@ -2,6 +2,8 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; Utah Code 59-12-103),https://tax.utah.gov/pubs/pub-25/
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,yes,Clothing and shoes; Utah has no clothing exemption,https://tax.utah.gov/pubs/pub-25/
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://tax.utah.gov/pubs/pub-25/
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://tax.utah.gov/pubs/pub-25/
 food_and_food_ingredients,sst,40030,reduced,"Grocery food is taxed at a 3% combined rate (1.75% state plus local), the rate file's food rate (Utah Code 59-12-103)",https://tax.utah.gov/pubs/pub-25/
 candy,sst,40010,reduced,"Candy is grocery food in Utah: its food definition leaves out only alcohol, tobacco and prepared food (Utah Code 59-12-102), so the 3% food rate",https://le.utah.gov/xcode/Title59/Chapter12/59-12-S102.html
 soft_drinks,sst,40050,reduced,"Soft drinks are grocery food in Utah (Utah Code 59-12-102), so the 3% food rate",https://le.utah.gov/xcode/Title59/Chapter12/59-12-S102.html

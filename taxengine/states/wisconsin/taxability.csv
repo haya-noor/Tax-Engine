@@ -2,6 +2,8 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; Wis. Stat. 77.52),https://docs.legis.wisconsin.gov/statutes/statutes/77/iii/52
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,yes,Clothing and shoes; Wisconsin has no clothing exemption,https://docs.legis.wisconsin.gov/statutes/statutes/77/iii/52
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://docs.legis.wisconsin.gov/statutes/statutes/77/iii/52
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://docs.legis.wisconsin.gov/statutes/statutes/77/iii/52
 food_and_food_ingredients,sst,40030,no,Food and food ingredients (Wis. Stat. 77.54(20n)),https://docs.legis.wisconsin.gov/statutes/statutes/77/iii/54
 candy,sst,40010,yes,"Candy is taxed: the food exemption leaves out candy, soft drinks, dietary supplements and prepared food (Wis. Stat. 77.54(20n))",https://docs.legis.wisconsin.gov/statutes/statutes/77/iii/54
 soft_drinks,sst,40050,yes,Soft drinks are taxed (Wis. Stat. 77.54(20n)),https://docs.legis.wisconsin.gov/statutes/statutes/77/iii/54

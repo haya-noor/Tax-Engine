@@ -2,6 +2,8 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; Ark. Code 26-52-301),https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,yes,Clothing is taxed except during the annual sales tax holiday (Ark. Code 26-52-444),https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
 food_and_food_ingredients,sst,40030,reduced,"Food and food ingredients: no state tax since January 1, 2026, but city and county taxes apply (Ark. Code 26-52-317), so taxed at the file's food rate",https://dfa.arkansas.gov/wp-content/uploads/2018TaxabilityMatrix.pdf
 candy,sst,40010,yes,Candy is taxed at the full rate (Act 141 of 2017),https://www.dfa.arkansas.gov/wp-content/uploads/CandySoftDrinkDigitalProducts.pdf
 soft_drinks,sst,40050,yes,Soft drinks are taxed at the full rate (Act 141 of 2017),https://www.dfa.arkansas.gov/wp-content/uploads/CandySoftDrinkDigitalProducts.pdf
