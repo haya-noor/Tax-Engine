@@ -12,7 +12,7 @@ To add a state, make its folder and add it to STATES below. A Streamlined Sales 
 taxengine/shared/sst_state.py); a state with its own source looks like washington/.
 """
 
-from . import arkansas, georgia, indiana, kansas, kentucky, michigan, minnesota, nevada, new_jersey, north_carolina, north_dakota, ohio, oklahoma, rhode_island, south_dakota, tennessee, utah, vermont, washington, west_virginia, wisconsin, wyoming
+from . import arkansas, georgia, indiana, kansas, kentucky, michigan, minnesota, nebraska, nevada, new_jersey, north_carolina, north_dakota, ohio, oklahoma, rhode_island, south_dakota, tennessee, utah, vermont, washington, west_virginia, wisconsin, wyoming
 
 # State code -> its setup: an object with STATE, NAME, TAXABILITY_FILE and optionally
 # address_resolver(use_web_lookup) and rates_ready().
@@ -20,7 +20,7 @@ STATES = {s.STATE: s for s in (washington, ohio.SETUP, georgia.SETUP, north_caro
                                michigan.SETUP, new_jersey.SETUP, wisconsin.SETUP, minnesota.SETUP,
                                utah.SETUP, arkansas.SETUP, tennessee.SETUP, rhode_island.SETUP,
                                kentucky.SETUP, nevada.SETUP, wyoming.SETUP,
-                               west_virginia.SETUP, vermont.SETUP, north_dakota.SETUP, south_dakota.SETUP, kansas.SETUP, oklahoma.SETUP)}
+                               west_virginia.SETUP, vermont.SETUP, north_dakota.SETUP, south_dakota.SETUP, kansas.SETUP, oklahoma.SETUP, nebraska.SETUP)}
 
 
 def taxability_files():
