@@ -99,11 +99,12 @@ def _tax_line(engine, zip_code, state, line_id, amount, category, address=None, 
         # A rate of the category's own (meals in Connecticut).
         return LineTax(line_id, rule.category, True,
                        engine.calculate(zip_code, amount, state=state, address=address, rate=rule.rate))
-    if rule.taxable in ("yes", "reduced"):
+    if rule.taxable in ("yes", "reduced", "meals"):
         cap = engine.single_article(state)
         if not cap or rule.category in cap.uncapped:
             articles = None         # local rates on the whole amount (shipping, services, digital goods)
         tax = engine.calculate(zip_code, amount, state=state, address=address, reduced=rule.taxable == "reduced",
+                               meals=rule.taxable == "meals",
                                articles=articles)
         return LineTax(line_id, rule.category, True, tax)
     reason = f"exempt: {rule.category}"

@@ -159,7 +159,9 @@ Indiana, Michigan, New Jersey, Rhode Island and Kentucky have one rate everywher
 (`flat=True`; see [taxengine/states/indiana/README.md](taxengine/states/indiana/README.md)).
 Connecticut, Maine, Maryland, Massachusetts and DC are not SST members: each has one rate set in statute and no local
 taxes, so the rate is in its `__init__.py` with the law it comes from (`taxengine/shared/flat_state.py`;
-see [taxengine/states/connecticut/README.md](taxengine/states/connecticut/README.md)). The SST
+see [taxengine/states/connecticut/README.md](taxengine/states/connecticut/README.md)). Massachusetts
+also has a local meals excise by town, kept in its folder (`taxengine/shared/local_meals_tax.py`;
+see [taxengine/states/massachusetts/README.md](taxengine/states/massachusetts/README.md)). The SST
 reader is shared, so another SST member state is a folder with a one-line
 `__init__.py` (`taxengine/shared/sst_state.py`) and its `taxability.csv`. There is
 no other rate table in the repo. For
@@ -226,6 +228,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         sst_update.py             downloads an SST state's files each quarter
         sst_state.py              sets up an SST state from its code, name and FIPS number
         flat_state.py             sets up a state with one rate set in statute and no local taxes
+        local_meals_tax.py        a local tax on meals set by each town (Massachusetts)
         county_names.csv          county names by FIPS code, for every state
         cart_tax.py               tax for a whole cart: lines, discounts, shipping
         product_taxability.py     reads each state's product rules
@@ -262,7 +265,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         connecticut/              CT only: one rate set in statute (see its README.md)
         maine/                    ME only: same shape as connecticut/
         maryland/                 MD only: same shape as connecticut/
-        massachusetts/            MA only: same shape as connecticut/
+        massachusetts/            MA only: like connecticut/, plus the local meals excise by town
         district_of_columbia/     DC only: same shape as connecticut/, with a dated rate change
     adapters/                 connections to other systems
       stripe_invoice_tax.py     puts the engine's tax on Stripe invoices

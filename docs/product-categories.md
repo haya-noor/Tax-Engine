@@ -53,7 +53,9 @@ state rate plus local tax. "Above $250 an item" is the `above 250` rule: only th
 each item's price over $250 is taxed (clothing in Rhode Island; a $275 suit is taxed on $25).
 A percentage such as "7.35%" is the `at 7.35%` rule: the category has a state rate of its
 own, used in place of the general one (meals in Connecticut). It is only for states with no
-local taxes; anywhere else the engine refuses it.
+local taxes; anywhere else the engine refuses it. "Plus 0.75% in towns with a
+meals excise" is the `meals` rule: the state rate plus the town's local meals tax
+(Massachusetts; see its README).
 
 | Category | Basis | Ref | Taxed in WA? | Taxed in OH? | Taxed in GA? | Taxed in NC? | Taxed in IN? | Taxed in MI? | Taxed in NJ? | Taxed in WI? | Taxed in MN? | Taxed in UT? | Taxed in AR? | Taxed in TN? | Taxed in RI? | Taxed in KY? | Taxed in NV? | Taxed in WY? | Taxed in WV? | Taxed in VT? | Taxed in ND? | Taxed in SD? | Taxed in KS? | Taxed in OK? | Taxed in NE? | Taxed in IA? | Taxed in CT? | Taxed in ME? | Taxed in MD? | Taxed in MA? | Taxed in DC? |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -61,7 +63,7 @@ local taxes; anywhere else the engine refuses it.
 | `clothing` | sst | 20010 | yes | yes | yes | yes | yes | yes | no | yes | no | yes | yes | yes | above $250 an item | yes | yes | yes | yes | no | yes | yes | yes | yes | yes | yes | yes | yes | yes | above 175 | yes |
 | `food_and_food_ingredients` | sst | 40030 | no | no | local tax only | food rate only | no | no | no | no | no | food rate only | food rate only | food rate only | no | no | no | no | no | no | no | yes | local tax only | local tax only | no | no | no | no | no | no | no |
 | `candy` | sst | 40010 | no | no | local tax only | yes | yes | no | yes | yes | yes | food rate only | yes | yes | yes | yes | no | no | no | no | yes | yes | local tax only | local tax only | no | yes | yes | yes | yes | no | no |
-| `prepared_food` | sst | 41000 | yes | no, if sold to take away | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | no (separate 9% meals tax) | yes | yes | yes | yes | yes | yes | 7.35% | 8% | yes | yes | 10% |
+| `prepared_food` | sst | 41000 | yes | no, if sold to take away | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | no (separate 9% meals tax) | yes | yes | yes | yes | yes | yes | 7.35% | 8% | yes | 6.25%, plus 0.75% in towns with a meals excise | 10% |
 | `soft_drinks` | sst | 40050 | yes | yes | local tax only | yes | yes | no | yes | yes | yes | food rate only | yes | food rate only | yes | yes | no | no | yes | yes | yes | yes | local tax only | local tax only | no | yes | yes | yes | yes | no | 8% |
 | `bottled_water` | sst | 40060 | yes | no, unless sweetened | local tax only, unless sweetened | food rate only | no | no | no | no | no | food rate only | food rate only | food rate only | no | no | no | no | no | no | no | yes | local tax only | local tax only | no | no | no | yes | no | no | no |
 | `dietary_supplements` | sst | 40020 | yes | yes | yes | yes | yes | no | no | yes | yes | yes | yes | yes | yes | yes | yes | no | no | no | yes | yes | local tax only | yes | yes | yes | no | yes | yes | yes | yes |

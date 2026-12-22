@@ -7,7 +7,7 @@ candy,sst,40010,no,"Packaged candy and snacks sold to take away are grocery food
 soft_drinks,sst,40050,no,"Drinks in unopened containers sold to take away are exempt (G.L. c. 64H s. 6(h); DOR meals guide)",https://www.mass.gov/guides/sales-tax-on-meals
 bottled_water,sst,40060,no,"Water is exempt, in containers or otherwise (G.L. c. 64H s. 6(i))",https://budget.digital.mass.gov/govbudget/fy27/tax-expenditure-budget/sales-tax/exempt-products-services
 dietary_supplements,sst,40020,yes,Vitamins and food supplements are taxed (DOR sales and use tax guide),https://www.mass.gov/guides/sales-use-tax
-prepared_food,sst,41000,yes,"Meals are taxed at 6.25% (G.L. c. 64H s. 6(h)); the 0.75% local meals excise some cities and towns add is not included (see README)",https://www.mass.gov/guides/sales-tax-on-meals
+prepared_food,sst,41000,meals,"Meals are taxed at 6.25%, plus 0.75% in the cities and towns that have adopted the local meals excise (G.L. c. 64H s. 6(h); c. 64L s. 2)",https://www.mass.gov/guides/sales-tax-on-meals
 prescription_drugs,sst,51020,no,Prescription medicine is exempt (G.L. c. 64H s. 6(l)),https://budget.digital.mass.gov/govbudget/fy27/tax-expenditure-budget/sales-tax/exempt-products-services
 over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription is taxed (DOR sales and use tax guide),https://www.mass.gov/guides/sales-use-tax
 digital_audio_visual_works,sst,31040,no,"Music, video and reading material delivered electronically are not taxed (DOR sales and use tax guide)",https://www.mass.gov/guides/sales-use-tax

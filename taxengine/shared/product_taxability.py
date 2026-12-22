@@ -22,7 +22,7 @@ GENERAL = "general"
 NONTAXABLE = "nontaxable"
 SHIPPING = "delivery_charges"
 BASES = ("sst", "stripe", "state_law")
-TAXABLE_VALUES = ("yes", "no", "reduced", "proportional")
+TAXABLE_VALUES = ("yes", "no", "reduced", "meals", "proportional")
 EXEMPT_UP_TO = re.compile(r"above (\d+(?:\.\d+)?)")   # "above 250": only the part of each item's price over $250
 AT_RATE = re.compile(r"at (\d+(?:\.\d+)?)%")            # "at 7.35%": taxed at the state's own rate for it
 
@@ -39,6 +39,7 @@ class UnknownCategoryError(LookupError):
 class Rule:
     category: str
     taxable: str        # "yes", "no", "reduced" (the state's lower rate, e.g. for groceries),
+                        # "meals" (the state rate plus the town's meals tax, e.g. Massachusetts),
                         # "above <amount>" (only the part of each item's price over amount, e.g.
                         # clothing in Rhode Island), "at <percent>%" (a rate of its own, e.g.
                         # meals in Connecticut), or for delivery charges "proportional"
