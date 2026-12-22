@@ -119,6 +119,11 @@ jobs:
             command: python -m taxengine.shared.sst_update IA
             folder: taxengine/states/iowa/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: NE
+            name: Nebraska
+            command: python -m taxengine.shared.sst_update NE
+            folder: taxengine/states/nebraska/sst-files/
+            source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
           - state: OK
             name: Oklahoma
             command: python -m taxengine.shared.sst_update OK
