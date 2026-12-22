@@ -1,0 +1,78 @@
+"""A state with one sales tax rate everywhere, no local taxes, and no rate files to read.
+
+Connecticut, Maine, Maryland, Massachusetts and DC set their rate in statute and have
+no county or city sales taxes, so the rate lives in the state's __init__.py with the
+law it comes from, and the only lookup is whether a ZIP code is in the state:
+
+    from pathlib import Path
+    from ...shared.flat_state import FlatState
+
+    SETUP = FlatState("CT", "Connecticut", "0.0635", Path(__file__).resolve().parent,
+                      zip_prefixes=("06",), source="Conn. Gen. Stat. 12-408(1)")
+
+Categories with a rate of their own (meals in Connecticut) say so in taxability.csv
+("at 7.35%"). taxengine/states/__init__.py then registers SETUP like any other state.
+"""
+
+from decimal import Decimal
+from pathlib import Path
+
+from .tax_calculator import RateRow, split_zip
+
+
+class FlatState:
+    """Has what taxengine/states/ expects of a state: STATE, NAME, TAXABILITY_FILE and
+    address_resolver().
+
+    rate: the general rate; source: the law that sets it.
+    zip_prefixes: the ZIP code prefixes USPS gives the state ("06" for Connecticut).
+    extra_zips: ZIPs with another state's prefix that reach into this one (Census ZCTAs);
+    other_zips: ZIPs with this state's prefix that lie wholly in another state."""
+
+    def __init__(self, code, name, rate, folder, zip_prefixes, source, extra_zips=(), other_zips=()):
+        self.STATE = code
+        self.NAME = name
+        self.TAXABILITY_FILE = Path(folder) / "taxability.csv"
+        self.rate = Decimal(rate)
+        self.source = source
+        self.zip_prefixes = tuple(zip_prefixes)
+        self.extra_zips = frozenset(extra_zips)
+        self.other_zips = frozenset(other_zips)
+
+    def has_zip(self, zip5):
+        if zip5 in self.other_zips:
+            return False
+        return zip5 in self.extra_zips or zip5.startswith(self.zip_prefixes)
+
+    def address_resolver(self, use_web_lookup=False):     # noqa: ARG002  (nothing to look up)
+        return FlatResolver(self)
+
+    def __repr__(self):
+        return f"FlatState({self.STATE!r}, {self.NAME!r})"
+
+
+class FlatResolver:
+    """The state rate for any address in the state; None (an unknown ZIP) for one outside it."""
+
+    strict = True       # the rate comes only from the state's law
+
+    def __init__(self, state):
+        self.state = state
+
+    def resolve(self, address):
+        zip5 = split_zip(address.zip_code)[0]
+        if not self.state.has_zip(zip5):
+            return None
+        return RateRow(
+            state=self.state.STATE,
+            zip_code=zip5,
+            region=self.state.NAME,
+            combined=self.state.rate,
+            state_rate=self.state.rate,
+            county_rate=Decimal(0),
+            city_rate=Decimal(0),
+            special_rate=Decimal(0),
+            source="state-rate",
+            version=f"{self.state.STATE.lower()}-law",      # set in statute, not a rate file
+            layered=True,
+        )

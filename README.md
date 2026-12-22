@@ -12,7 +12,7 @@ sales tax for each line, broken down by state, county, city and special district
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
   (SST) definitions, so they mean the same in every state. Washington, Ohio,
   Georgia, North Carolina, Indiana, Michigan, New Jersey, Wisconsin,
-  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska and Iowa have rules so far.
+  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa and Connecticut have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -156,7 +156,10 @@ North Carolina, Wisconsin, Minnesota, Utah, Arkansas, Tennessee, Nevada, Wyoming
 [taxengine/states/georgia/README.md](taxengine/states/georgia/README.md) and
 [taxengine/states/north_carolina/README.md](taxengine/states/north_carolina/README.md)).
 Indiana, Michigan, New Jersey, Rhode Island and Kentucky have one rate everywhere, so only their SST rate files are kept
-(`flat=True`; see [taxengine/states/indiana/README.md](taxengine/states/indiana/README.md)). The SST
+(`flat=True`; see [taxengine/states/indiana/README.md](taxengine/states/indiana/README.md)).
+Connecticut is not an SST member: it has one rate set in statute and no local taxes, so
+its rate is in its `__init__.py` with the law it comes from (`taxengine/shared/flat_state.py`;
+see [taxengine/states/connecticut/README.md](taxengine/states/connecticut/README.md)). The SST
 reader is shared, so another SST member state is a folder with a one-line
 `__init__.py` (`taxengine/shared/sst_state.py`) and its `taxability.csv`. There is
 no other rate table in the repo. For
@@ -222,6 +225,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         sst_files.py              rates by address from Streamlined Sales Tax rate and boundary files
         sst_update.py             downloads an SST state's files each quarter
         sst_state.py              sets up an SST state from its code, name and FIPS number
+        flat_state.py             sets up a state with one rate set in statute and no local taxes
         county_names.csv          county names by FIPS code, for every state
         cart_tax.py               tax for a whole cart: lines, discounts, shipping
         product_taxability.py     reads each state's product rules
@@ -255,6 +259,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         new_jersey/               NJ only: same shape as indiana/
         kentucky/                 KY only: same shape as indiana/
         rhode_island/             RI only: same shape as indiana/, clothing taxed above $250 an item
+        connecticut/              CT only: one rate set in statute (see its README.md)
     adapters/                 connections to other systems
       stripe_invoice_tax.py     puts the engine's tax on Stripe invoices
       stripe_monthly_report.py  totals the taxed Stripe invoices for a month
