@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 5.5% under 36 M.R.S. 1811),https://legislature.maine.gov/statutes/36/title36sec1811.html
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes; Maine has no clothing exemption,https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/Business%20Guide%20for%20December%202025%20FINAL.pdf
+food_and_food_ingredients,sst,40030,no,Grocery staples are exempt (36 M.R.S. 1760(3); defined in 1752(3-B)),https://legislature.maine.gov/statutes/36/title36sec1752.html
+candy,sst,40010,yes,Candy and confections are not grocery staples (36 M.R.S. 1752(3-B)(E)),https://legislature.maine.gov/statutes/36/title36sec1752.html
+soft_drinks,sst,40050,yes,Soft drinks and drink mixes are not grocery staples (36 M.R.S. 1752(3-B)(G)),https://legislature.maine.gov/statutes/36/title36sec1752.html
+bottled_water,sst,40060,yes,"Water, including bottled, mineral and carbonated water, is not a grocery staple (36 M.R.S. 1752(3-B)(C))",https://legislature.maine.gov/statutes/36/title36sec1752.html
+dietary_supplements,sst,40020,yes,"Vitamins and dietary supplements are not grocery staples unless sold on prescription (36 M.R.S. 1752(3-B)(B))",https://legislature.maine.gov/statutes/36/title36sec1752.html
+prepared_food,sst,41000,at 8%,Prepared food is taxed at 8% (36 M.R.S. 1811(1)(B); defined in 1752(8-A)),https://legislature.maine.gov/statutes/36/title36sec1811.html
+prescription_drugs,sst,51020,no,Prescription medicines are exempt (36 M.R.S. 1760(5)),https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/Business%20Guide%20for%20December%202025%20FINAL.pdf
+over_the_counter_drugs,sst,51130,yes,"Only prescription medicines are exempt (36 M.R.S. 1760(5)), so medicine sold without one is taxed",https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/Business%20Guide%20for%20December%202025%20FINAL.pdf
+digital_audio_visual_works,sst,31040,yes,"Products transferred electronically are taxed like their physical form (36 M.R.S. 1752(9-E), (17))",https://legislature.maine.gov/statutes/36/title36sec1752.html
+digital_audio_works,sst,31070,yes,"Products transferred electronically are taxed like their physical form (36 M.R.S. 1752(9-E), (17))",https://legislature.maine.gov/statutes/36/title36sec1752.html
+digital_books,sst,31100,yes,"Products transferred electronically are taxed like their physical form (36 M.R.S. 1752(9-E), (17))",https://legislature.maine.gov/statutes/36/title36sec1752.html
+prewritten_software,sst,30040,yes,Software is tangible personal property (36 M.R.S. 1752(17)),https://legislature.maine.gov/statutes/36/title36sec1752.html
+prewritten_software_electronic,sst,30050,yes,"Downloaded software is a product transferred electronically (36 M.R.S. 1752(9-E), (17))",https://legislature.maine.gov/statutes/36/title36sec1752.html
+software_as_a_service,stripe,txcd_10103001,no,"Software used online with nothing transferred is a service, and Maine does not tax services in general (Business Guide to Sales and Use Tax)",https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/Business%20Guide%20for%20December%202025%20FINAL.pdf
+software_as_a_service_business,stripe,txcd_10103001,no,"SaaS for use in business: a service, not taxed (Business Guide to Sales and Use Tax)",https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/Business%20Guide%20for%20December%202025%20FINAL.pdf
+software_as_a_service_personal,stripe,txcd_10103000,no,"SaaS for personal use: a service, not taxed (Business Guide to Sales and Use Tax)",https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/Business%20Guide%20for%20December%202025%20FINAL.pdf
+digital_newspapers,stripe,txcd_10304000,yes,"Digital publications that can be downloaded are taxed; view-only online access is not, so tag that nontaxable (MRS guidance for publications, 2013)",https://www.maine.gov/REVENUE/salesuse/Guidanceforpublications09242013.pdf
+printed_newspapers,state_law,36 M.R.S. 1811,yes,"Newspapers and periodicals are taxed at 5.5% since October 1, 2013, when their exemption was repealed (MRS guidance for publications)",https://www.maine.gov/REVENUE/salesuse/Guidanceforpublications09242013.pdf
+delivery_charges,sst,11010,no,"Shipping by common carrier or mail straight to the buyer, stated separately, is not part of the taxable price (Business Guide, Bulletin 39); Stripe invoices list shipping separately",https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/Business%20Guide%20for%20December%202025%20FINAL.pdf
