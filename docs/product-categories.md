@@ -53,20 +53,24 @@ state rate plus local tax. "Above $250 an item" is the `above 250` rule: only th
 each item's price over $250 is taxed (clothing in Rhode Island; a $275 suit is taxed on $25).
 A percentage such as "7.35%" is the `at 7.35%` rule: the category has a state rate of its
 own, used in place of the general one (meals in Connecticut). It is only for states with no
-local taxes; anywhere else the engine refuses it. "Plus 0.75% in towns with a
-meals excise" is the `meals` rule: the state rate plus the town's local meals tax
-(Massachusetts; see its README).
+local taxes; anywhere else the engine refuses it. "7.75% on the whole price over
+$1,000 an item" is the `at 7.75% over 1000` rule: an item priced over $1,000 is taxed at
+7.75% on its whole price, and one at or under $1,000 at the general rate (luxury goods in
+Connecticut). "Plus 0.75% in towns with a meals excise" is the `meals` rule: the state
+rate plus the town's local meals tax (Massachusetts; see its README).
 
 | Category | Basis | Ref | Taxed in WA? | Taxed in OH? | Taxed in GA? | Taxed in NC? | Taxed in IN? | Taxed in MI? | Taxed in NJ? | Taxed in WI? | Taxed in MN? | Taxed in UT? | Taxed in AR? | Taxed in TN? | Taxed in RI? | Taxed in KY? | Taxed in NV? | Taxed in WY? | Taxed in WV? | Taxed in VT? | Taxed in ND? | Taxed in SD? | Taxed in KS? | Taxed in OK? | Taxed in NE? | Taxed in IA? | Taxed in CT? | Taxed in ME? | Taxed in MD? | Taxed in MA? | Taxed in DC? |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `general` | stripe | txcd_99999999 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes |
-| `clothing` | sst | 20010 | yes | yes | yes | yes | yes | yes | no | yes | no | yes | yes | yes | above $250 an item | yes | yes | yes | yes | no | yes | yes | yes | yes | yes | yes | yes | yes | yes | above 175 | yes |
+| `clothing` | sst | 20010 | yes | yes | yes | yes | yes | yes | no | yes | no | yes | yes | yes | above $250 an item | yes | yes | yes | yes | no | yes | yes | yes | yes | yes | yes | 7.75% on the whole price over $1,000 an item | yes | yes | above 175 | yes |
+| `clothing_accessories` | sst | 20020 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | 7.75% on the whole price over $1,000 an item | yes | yes | yes | yes |
+| `jewelry` | stripe | txcd_30060007 | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | 7.75% on the whole price over $5,000 an item | yes | yes | yes | yes |
 | `food_and_food_ingredients` | sst | 40030 | no | no | local tax only | food rate only | no | no | no | no | no | food rate only | food rate only | food rate only | no | no | no | no | no | no | no | yes | local tax only | local tax only | no | no | no | no | no | no | no |
 | `candy` | sst | 40010 | no | no | local tax only | yes | yes | no | yes | yes | yes | food rate only | yes | yes | yes | yes | no | no | no | no | yes | yes | local tax only | local tax only | no | yes | yes | yes | yes | no | no |
 | `prepared_food` | sst | 41000 | yes | no, if sold to take away | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | yes | no (separate 9% meals tax) | yes | yes | yes | yes | yes | yes | 7.35% | 8% | yes | 6.25%, plus 0.75% in towns with a meals excise | 10% |
 | `soft_drinks` | sst | 40050 | yes | yes | local tax only | yes | yes | no | yes | yes | yes | food rate only | yes | food rate only | yes | yes | no | no | yes | yes | yes | yes | local tax only | local tax only | no | yes | yes | yes | yes | no | 8% |
 | `bottled_water` | sst | 40060 | yes | no, unless sweetened | local tax only, unless sweetened | food rate only | no | no | no | no | no | food rate only | food rate only | food rate only | no | no | no | no | no | no | no | yes | local tax only | local tax only | no | no | no | yes | no | no | no |
-| `dietary_supplements` | sst | 40020 | yes | yes | yes | yes | yes | no | no | yes | yes | yes | yes | yes | yes | yes | yes | no | no | no | yes | yes | local tax only | yes | yes | yes | no | yes | yes | yes | yes |
+| `dietary_supplements` | sst | 40020 | yes | yes | yes | yes | yes | no | no | yes | yes | yes | yes | yes | yes | yes | yes | no | no | no | yes | yes | local tax only | yes | yes | yes | no | yes | no | yes | no |
 | `prescription_drugs` | sst | 51020 | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no | no |
 | `over_the_counter_drugs` | sst | 51130 | yes | yes | yes | yes | yes | yes | no | yes | no | yes | yes | yes | yes | yes | yes | yes | yes | no | yes | yes | yes | yes | yes | yes | no | yes | no | yes | no |
 | `digital_products` | sst | 31000 | yes | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) | no rule (refused) |
@@ -95,6 +99,8 @@ States with no file yet tax `general` and `delivery_charges`, and exempt
 | txcd_99999999 General - Tangible Goods | `general` |
 | txcd_00000000 Nontaxable | `nontaxable` |
 | txcd_30011000 Clothing and Footwear | `clothing` |
+| txcd_30060001 Purses and Handbags, txcd_30060015 Luggage, txcd_30060013 Umbrellas, txcd_30060101 Wallets, txcd_30060016 Watches, txcd_30060018 Watches - Smart | `clothing_accessories` |
+| txcd_30060007 Jewelry | `jewelry` |
 | txcd_32020001 Prescription Drugs | `prescription_drugs` |
 | txcd_32020002 Drugs - Over the Counter | `over_the_counter_drugs` |
 | txcd_10302000 Digital Books | `digital_books` |

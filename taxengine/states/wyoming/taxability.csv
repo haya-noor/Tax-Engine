@@ -2,6 +2,8 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; W.S. 39-15-103(a)(i)(A)),https://sst.streamlinedsalestax.org/TM/Form/14936
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,yes,Clothing and shoes; Wyoming has no clothing exemption (W.S. 39-15-103(a)(i)(A)),https://sst.streamlinedsalestax.org/TM/Form/14936
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://sst.streamlinedsalestax.org/TM/Form/14936
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://sst.streamlinedsalestax.org/TM/Form/14936
 food_and_food_ingredients,sst,40030,no,Food for domestic home consumption (W.S. 39-15-105(a)(vi)(E)),https://sst.streamlinedsalestax.org/TM/Form/14936
 candy,sst,40010,no,Candy is exempt food in Wyoming (W.S. 39-15-101(a)(xli) and 39-15-105(a)(vi)(E)),https://sst.streamlinedsalestax.org/TM/Form/14936
 soft_drinks,sst,40050,no,Soft drinks are exempt food in Wyoming unless sold as prepared food (W.S. 39-15-105(a)(vi)(E)),https://sst.streamlinedsalestax.org/TM/Form/14936

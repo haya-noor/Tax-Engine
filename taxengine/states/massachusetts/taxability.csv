@@ -2,6 +2,8 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 6.25% under G.L. c. 64H s. 2),https://www.mass.gov/guides/sales-use-tax
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,above 175,"Clothing and shoes are exempt up to $175 an item; only the amount over $175 is taxed (G.L. c. 64H s. 6(k))",https://www.mass.gov/guides/sales-use-tax
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://www.mass.gov/guides/sales-use-tax
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://www.mass.gov/guides/sales-use-tax
 food_and_food_ingredients,sst,40030,no,Grocery food is exempt (G.L. c. 64H s. 6(h)),https://budget.digital.mass.gov/govbudget/fy27/tax-expenditure-budget/sales-tax/exempt-products-services
 candy,sst,40010,no,"Packaged candy and snacks sold to take away are grocery food, so exempt (G.L. c. 64H s. 6(h); DOR meals guide)",https://www.mass.gov/guides/sales-tax-on-meals
 soft_drinks,sst,40050,no,"Drinks in unopened containers sold to take away are exempt (G.L. c. 64H s. 6(h); DOR meals guide)",https://www.mass.gov/guides/sales-tax-on-meals

@@ -2,6 +2,8 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 6% under KRS 139.200(1)(a)),https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,yes,Clothing and shoes; Kentucky has no clothing exemption,https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=58186
 food_and_food_ingredients,sst,40030,no,Food and food ingredients (KRS 139.485),https://law.justia.com/codes/kentucky/chapter-139/section-139-485/
 candy,sst,40010,yes,Candy is not exempt food (KRS 139.485(2)),https://law.justia.com/codes/kentucky/chapter-139/section-139-485/
 soft_drinks,sst,40050,yes,Soft drinks (sweetened non-alcoholic drinks) are not exempt food (KRS 139.485(2)),https://law.justia.com/codes/kentucky/chapter-139/section-139-485/

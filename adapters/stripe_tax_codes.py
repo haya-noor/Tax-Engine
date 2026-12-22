@@ -16,6 +16,14 @@ STRIPE_TAX_CODES = {
     "txcd_99999999": GENERAL,                           # General - Tangible Goods
     "txcd_00000000": "nontaxable",                      # Nontaxable
     "txcd_30011000": "clothing",                        # Clothing and Footwear
+    # Accessories Connecticut taxes at 7.75% over $1,000 (briefcases are left out: not in its list).
+    "txcd_30060001": "clothing_accessories",            # Purses and Handbags
+    "txcd_30060015": "clothing_accessories",            # Luggage
+    "txcd_30060013": "clothing_accessories",            # Umbrellas
+    "txcd_30060101": "clothing_accessories",            # Wallets
+    "txcd_30060016": "clothing_accessories",            # Watches
+    "txcd_30060018": "clothing_accessories",            # Watches - Smart
+    "txcd_30060007": "jewelry",                         # Jewelry
     "txcd_32020001": "prescription_drugs",              # Prescription Drugs
     "txcd_32020002": "over_the_counter_drugs",          # Drugs - Over the Counter
     "txcd_10302000": "digital_books",                   # Digital Books - downloaded, permanent rights

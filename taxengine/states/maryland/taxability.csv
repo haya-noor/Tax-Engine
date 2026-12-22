@@ -2,11 +2,13 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 6% under Tax-General 11-104),https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,yes,Clothing and shoes; Maryland has no clothing exemption outside its yearly tax-free week,https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
 food_and_food_ingredients,sst,40030,no,Grocery food sold for use off the premises is exempt (Tax-General 11-206(c)),https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-206/
 candy,sst,40010,yes,Candy and confectionery are not food for the exemption (Tax-General 11-206(a)(3)(iii)),https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-206/
 soft_drinks,sst,40050,yes,Soft drinks and carbonated beverages are not food for the exemption (Tax-General 11-206(a)(3)(iii)),https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-206/
 bottled_water,sst,40060,no,"Food includes beverages, and still water is not excluded (Tax-General 11-206(a)(3)(ii)); carbonated water is taxed",https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-206/
-dietary_supplements,sst,40020,yes,"Not named in the food or medicine exemptions (Tax-General 11-206, 11-211); taxed here to be safe, check with an adviser",https://regs.maryland.gov/us/md/exec/comar/03.06.01.09
+dietary_supplements,sst,40020,no,"Vitamins and supplements are treated as food for the exemption (Tax-General 11-206), as TaxJar and Numeral both apply it; no Comptroller ruling names them",https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-206/
 prepared_food,sst,41000,yes,Food for immediate use or eaten on the premises is not exempt (Tax-General 11-206(c)(2)),https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-206/
 prescription_drugs,sst,51020,no,Medicine is exempt (Tax-General 11-211(a)(2)),https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-211/
 over_the_counter_drugs,sst,51130,no,"Medicine is exempt, including drugs sold without a prescription (Tax-General 11-211(a)(2); COMAR 03.06.01.09)",https://regs.maryland.gov/us/md/exec/comar/03.06.01.09

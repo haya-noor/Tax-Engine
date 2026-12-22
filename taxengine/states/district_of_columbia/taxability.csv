@@ -2,11 +2,13 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category; 6%, 7% from October 1, 2027, under D.C. Code 47-2002(a))",https://code.dccouncil.gov/us/dc/council/code/sections/47-2002
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,yes,Clothing and shoes; DC has no clothing exemption,https://code.dccouncil.gov/us/dc/council/code/sections/47-2001
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://code.dccouncil.gov/us/dc/council/code/sections/47-2002
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://code.dccouncil.gov/us/dc/council/code/sections/47-2002
 food_and_food_ingredients,sst,40030,no,"Groceries that SNAP benefits can buy (""eligible foods"", 7 CFR 271.2) are not a retail sale (D.C. Code 47-2001(n)(2)(E))",https://code.dccouncil.gov/us/dc/council/code/sections/47-2001
 candy,sst,40010,no,"Candy is an eligible food under 7 CFR 271.2, so not a retail sale (D.C. Code 47-2001(n)(2)(E))",https://code.dccouncil.gov/us/dc/council/code/sections/47-2001
 soft_drinks,sst,40050,at 8%,Soft drinks are taxed at 8% (D.C. Code 47-2001(n)(1)(A)(iv); 47-2002(a)(8)),https://otr.cfo.dc.gov/page/sales-and-use-tax-faqs
 bottled_water,sst,40060,no,"Water is an eligible food under 7 CFR 271.2 (D.C. Code 47-2001(n)(2)(E)); water for coolers sold by the gallon is taxed: tag it general",https://code.dccouncil.gov/us/dc/council/code/sections/47-2001
-dietary_supplements,sst,40020,yes,"Supplements labelled with Supplement Facts are not eligible foods under 7 CFR 271.2, so they are taxed; check with an adviser",https://code.dccouncil.gov/us/dc/council/code/sections/47-2001
+dietary_supplements,sst,40020,no,"Vitamins, nutritional supplements and dietary supplements are not subject to DC sales tax (OTR Tax Guide for Food, items 3, 4 and 6); vitamins are food under D.C. Code 47-2001(g)",https://preview-otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/tax_guide_food.pdf
 prepared_food,sst,41000,at 10%,Restaurant meals and food prepared for immediate use are taxed at 10% (OTR sales and use tax FAQs),https://otr.cfo.dc.gov/page/sales-and-use-tax-faqs
 prescription_drugs,sst,51020,no,"Medicines are exempt whether or not prescribed (D.C. Code 47-2005(14))",https://codes.findlaw.com/dc/division-viii-general-laws/dc-code-sect-47-2005/
 over_the_counter_drugs,sst,51130,no,"Medicines are exempt whether or not prescribed (D.C. Code 47-2005(14))",https://codes.findlaw.com/dc/division-viii-general-laws/dc-code-sect-47-2005/

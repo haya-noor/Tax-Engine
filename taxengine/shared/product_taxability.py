@@ -24,7 +24,9 @@ SHIPPING = "delivery_charges"
 BASES = ("sst", "stripe", "state_law")
 TAXABLE_VALUES = ("yes", "no", "reduced", "meals", "proportional")
 EXEMPT_UP_TO = re.compile(r"above (\d+(?:\.\d+)?)")   # "above 250": only the part of each item's price over $250
-AT_RATE = re.compile(r"at (\d+(?:\.\d+)?)%")            # "at 7.35%": taxed at the state's own rate for it
+AT_RATE = re.compile(r"at (\d+(?:\.\d+)?)%(?: over (\d+(?:\.\d+)?))?")
+# "at 7.35%": taxed at a rate of its own; "at 7.75% over 1000": the whole price of an item
+# over $1,000 is taxed at 7.75%, and an item at or under $1,000 at the general rate
 
 def canonical_category(category):
     """' Candy ' -> 'candy'; empty -> 'general'."""
@@ -42,7 +44,8 @@ class Rule:
                         # "meals" (the state rate plus the town's meals tax, e.g. Massachusetts),
                         # "above <amount>" (only the part of each item's price over amount, e.g.
                         # clothing in Rhode Island), "at <percent>%" (a rate of its own, e.g.
-                        # meals in Connecticut), or for delivery charges "proportional"
+                        # meals in Connecticut), "at <percent>% over <amount>" (that rate on the
+                        # whole price of an item over amount, e.g. luxury goods in Connecticut), or for delivery charges "proportional"
     description: str
     source: str
     basis: str = ""     # where the category is defined: sst, stripe or state_law
@@ -59,6 +62,13 @@ class Rule:
         """For an "at <percent>%" rule, the rate as a fraction (Decimal("0.0735")); else None."""
         m = AT_RATE.fullmatch(self.taxable)
         return Decimal(m.group(1)) / 100 if m else None
+
+    @property
+    def rate_over(self):
+        """For an "at <percent>% over <amount>" rule, the per-item price the rate applies above
+        (a Decimal); else None."""
+        m = AT_RATE.fullmatch(self.taxable)
+        return Decimal(m.group(2)) if m and m.group(2) else None
 
 
 # States without a file: general goods and delivery charges are taxed in full.
@@ -81,7 +91,7 @@ def load_taxability(files):
                 if taxable not in TAXABLE_VALUES and not (EXEMPT_UP_TO.fullmatch(taxable)
                                                           or AT_RATE.fullmatch(taxable)):
                     raise ValueError(f"{path}: taxable must be one of {', '.join(TAXABLE_VALUES)}, "
-                                     f"'above <amount>' or 'at <percent>%', not {taxable!r}")
+                                     f"'above <amount>', 'at <percent>%' or 'at <percent>% over <amount>', not {taxable!r}")
                 basis = rec["basis"].strip()
                 if basis not in BASES:
                     raise ValueError(f"{path}: basis must be one of {', '.join(BASES)}, not {basis!r}")
