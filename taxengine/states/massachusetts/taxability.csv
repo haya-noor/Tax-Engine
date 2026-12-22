@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 6.25% under G.L. c. 64H s. 2),https://www.mass.gov/guides/sales-use-tax
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,above 175,"Clothing and shoes are exempt up to $175 an item; only the amount over $175 is taxed (G.L. c. 64H s. 6(k))",https://www.mass.gov/guides/sales-use-tax
+food_and_food_ingredients,sst,40030,no,Grocery food is exempt (G.L. c. 64H s. 6(h)),https://budget.digital.mass.gov/govbudget/fy27/tax-expenditure-budget/sales-tax/exempt-products-services
+candy,sst,40010,no,"Packaged candy and snacks sold to take away are grocery food, so exempt (G.L. c. 64H s. 6(h); DOR meals guide)",https://www.mass.gov/guides/sales-tax-on-meals
+soft_drinks,sst,40050,no,"Drinks in unopened containers sold to take away are exempt (G.L. c. 64H s. 6(h); DOR meals guide)",https://www.mass.gov/guides/sales-tax-on-meals
+bottled_water,sst,40060,no,"Water is exempt, in containers or otherwise (G.L. c. 64H s. 6(i))",https://budget.digital.mass.gov/govbudget/fy27/tax-expenditure-budget/sales-tax/exempt-products-services
+dietary_supplements,sst,40020,yes,Vitamins and food supplements are taxed (DOR sales and use tax guide),https://www.mass.gov/guides/sales-use-tax
+prepared_food,sst,41000,yes,"Meals are taxed at 6.25% (G.L. c. 64H s. 6(h)); the 0.75% local meals excise some cities and towns add is not included (see README)",https://www.mass.gov/guides/sales-tax-on-meals
+prescription_drugs,sst,51020,no,Prescription medicine is exempt (G.L. c. 64H s. 6(l)),https://budget.digital.mass.gov/govbudget/fy27/tax-expenditure-budget/sales-tax/exempt-products-services
+over_the_counter_drugs,sst,51130,yes,Medicine sold without a prescription is taxed (DOR sales and use tax guide),https://www.mass.gov/guides/sales-use-tax
+digital_audio_visual_works,sst,31040,no,"Music, video and reading material delivered electronically are not taxed (DOR sales and use tax guide)",https://www.mass.gov/guides/sales-use-tax
+digital_audio_works,sst,31070,no,"Music, video and reading material delivered electronically are not taxed (DOR sales and use tax guide)",https://www.mass.gov/guides/sales-use-tax
+digital_books,sst,31100,no,"Music, video and reading material delivered electronically are not taxed (DOR sales and use tax guide)",https://www.mass.gov/guides/sales-use-tax
+prewritten_software,sst,30040,yes,Standardized software is taxed however it is delivered (DOR sales and use tax guide),https://www.mass.gov/guides/sales-use-tax
+prewritten_software_electronic,sst,30050,yes,Standardized software is taxed however it is delivered (DOR sales and use tax guide),https://www.mass.gov/guides/sales-use-tax
+software_as_a_service,stripe,txcd_10103001,yes,Charges to use software on a remote server are taxed (DOR sales and use tax guide),https://www.mass.gov/guides/sales-use-tax
+software_as_a_service_business,stripe,txcd_10103001,yes,"SaaS for business use: taxed like any remote software (DOR sales and use tax guide)",https://www.mass.gov/guides/sales-use-tax
+software_as_a_service_personal,stripe,txcd_10103000,yes,"SaaS for personal use: taxed like any remote software (DOR sales and use tax guide)",https://www.mass.gov/guides/sales-use-tax
+digital_newspapers,stripe,txcd_10304000,no,"Reading material delivered electronically is not taxed (DOR sales and use tax guide)",https://www.mass.gov/guides/sales-use-tax
+printed_newspapers,state_law,G.L. c. 64H s. 6(m),no,Newspapers and magazines are exempt (G.L. c. 64H s. 6(m)),https://budget.digital.mass.gov/govbudget/fy27/tax-expenditure-budget/sales-tax/exempt-products-services
+delivery_charges,sst,11010,no,"Delivery charges stated separately on the invoice that reflect the real cost of delivery are not taxed (Directive 04-5); Stripe invoices list shipping separately",https://www.mass.gov/directive/directive-04-5-transportation-charges
