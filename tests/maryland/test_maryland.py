@@ -24,6 +24,7 @@ class MarylandTest(unittest.TestCase):
             CartLine("bread", D("100"), category="food_and_food_ingredients"),
             CartLine("candy", D("100"), category="candy"),
             CartLine("water", D("100"), category="bottled_water"),
+            CartLine("vitamins", D("100"), category="dietary_supplements"),
             CartLine("aspirin", D("100"), category="over_the_counter_drugs"),
             CartLine("hot-meal", D("100"), category="prepared_food"),
             CartLine("e-book", D("100"), category="digital_books"),
@@ -32,7 +33,7 @@ class MarylandTest(unittest.TestCase):
             CartLine("newspaper", D("100"), category="printed_newspapers"),
         ], shipping="10")
         self.assertEqual({l.line_id: l.tax.total_tax for l in cart.lines},
-                         {"bread": D("0.00"), "candy": D("6.00"), "water": D("0.00"), "aspirin": D("0.00"),
+                         {"bread": D("0.00"), "candy": D("6.00"), "water": D("0.00"), "vitamins": D("0.00"), "aspirin": D("0.00"),
                           "hot-meal": D("6.00"), "e-book": D("6.00"), "app": D("6.00"), "business-app": D("3.00"),
                           "newspaper": D("6.00")})
         self.assertEqual(cart.shipping.tax.total_tax, D("0.00"))     # shipping listed separately: not taxed

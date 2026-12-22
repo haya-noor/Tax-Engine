@@ -19,8 +19,8 @@ An address is in DC when its ZIP starts with 200, 202 to 205 or 569. Any other Z
 - Groceries that SNAP can buy are exempt, and that includes candy and bottled water.
   Soft drinks are taxed at 8% (the `at 8%` rule), and restaurant meals and other food
   prepared to eat right away at 10% (`at 10%`).
-- Medicine is exempt with or without a prescription. Supplements are taxed, because
-  SNAP can't buy them.
+- Medicine is exempt with or without a prescription, and so are vitamins and
+  supplements (OTR Tax Guide for Food).
 - Digital goods, software, SaaS and newspapers (printed or digital) are taxed.
 - Shipping is taxed: a delivery in DC with its own charge is a taxable sale.
 
