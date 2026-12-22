@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category; 6%, 7% from October 1, 2027, under D.C. Code 47-2002(a))",https://code.dccouncil.gov/us/dc/council/code/sections/47-2002
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes; DC has no clothing exemption,https://code.dccouncil.gov/us/dc/council/code/sections/47-2001
+food_and_food_ingredients,sst,40030,no,"Groceries that SNAP benefits can buy (""eligible foods"", 7 CFR 271.2) are not a retail sale (D.C. Code 47-2001(n)(2)(E))",https://code.dccouncil.gov/us/dc/council/code/sections/47-2001
+candy,sst,40010,no,"Candy is an eligible food under 7 CFR 271.2, so not a retail sale (D.C. Code 47-2001(n)(2)(E))",https://code.dccouncil.gov/us/dc/council/code/sections/47-2001
+soft_drinks,sst,40050,at 8%,Soft drinks are taxed at 8% (D.C. Code 47-2001(n)(1)(A)(iv); 47-2002(a)(8)),https://otr.cfo.dc.gov/page/sales-and-use-tax-faqs
+bottled_water,sst,40060,no,"Water is an eligible food under 7 CFR 271.2 (D.C. Code 47-2001(n)(2)(E)); water for coolers sold by the gallon is taxed: tag it general",https://code.dccouncil.gov/us/dc/council/code/sections/47-2001
+dietary_supplements,sst,40020,yes,"Supplements labelled with Supplement Facts are not eligible foods under 7 CFR 271.2, so they are taxed; check with an adviser",https://code.dccouncil.gov/us/dc/council/code/sections/47-2001
+prepared_food,sst,41000,at 10%,Restaurant meals and food prepared for immediate use are taxed at 10% (OTR sales and use tax FAQs),https://otr.cfo.dc.gov/page/sales-and-use-tax-faqs
+prescription_drugs,sst,51020,no,"Medicines are exempt whether or not prescribed (D.C. Code 47-2005(14))",https://codes.findlaw.com/dc/division-viii-general-laws/dc-code-sect-47-2005/
+over_the_counter_drugs,sst,51130,no,"Medicines are exempt whether or not prescribed (D.C. Code 47-2005(14))",https://codes.findlaw.com/dc/division-viii-general-laws/dc-code-sect-47-2005/
+digital_audio_visual_works,sst,31040,yes,"Digital goods are taxed (D.C. Code 47-2001(d-1), (n)(1)(BB))",https://otr.cfo.dc.gov/release/taxation-digital-goods-district-columbia
+digital_audio_works,sst,31070,yes,"Digital goods are taxed (D.C. Code 47-2001(d-1), (n)(1)(BB))",https://otr.cfo.dc.gov/release/taxation-digital-goods-district-columbia
+digital_books,sst,31100,yes,"Digital goods are taxed (D.C. Code 47-2001(d-1), (n)(1)(BB))",https://otr.cfo.dc.gov/release/taxation-digital-goods-district-columbia
+prewritten_software,sst,30040,yes,Software is taxed as a data processing service (9 DCMR 474.4; OTR digital goods notice),https://otr.cfo.dc.gov/release/taxation-digital-goods-district-columbia
+prewritten_software_electronic,sst,30050,yes,"Downloaded software is taxed as a data processing service (9 DCMR 474.4; OTR digital goods notice)",https://otr.cfo.dc.gov/release/taxation-digital-goods-district-columbia
+software_as_a_service,stripe,txcd_10103001,yes,"Data processing, including access to software, and information services are taxed (OTR taxable services list)",https://otr.cfo.dc.gov/page/taxable-and-non-taxable-services
+software_as_a_service_business,stripe,txcd_10103001,yes,"SaaS for business use: taxed as data processing (OTR taxable services list)",https://otr.cfo.dc.gov/page/taxable-and-non-taxable-services
+software_as_a_service_personal,stripe,txcd_10103000,yes,"SaaS for personal use: taxed as data processing (OTR taxable services list)",https://otr.cfo.dc.gov/page/taxable-and-non-taxable-services
+digital_newspapers,stripe,txcd_10304000,yes,Digital newspapers and periodicals are taxed as news services (OTR digital goods notice),https://otr.cfo.dc.gov/release/taxation-digital-goods-district-columbia
+printed_newspapers,state_law,D.C. Code 47-2001(n)(1)(O),yes,"The sale of any newspaper or publication is a retail sale (D.C. Code 47-2001(n)(1)(O)); only free newspapers are exempt",https://code.dccouncil.gov/us/dc/council/code/sections/47-2001
+delivery_charges,sst,11010,yes,"A delivery in DC with a separate charge is itself a retail sale (D.C. Code 47-2001(n)(1)(Q)), so shipping is taxed",https://code.dccouncil.gov/us/dc/council/code/sections/47-2001
