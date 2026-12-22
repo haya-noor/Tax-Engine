@@ -32,13 +32,14 @@ class DistrictOfColumbiaTest(unittest.TestCase):
                 CartLine("candy", D("100"), category="candy"),
                 CartLine("soda", D("100"), category="soft_drinks"),
                 CartLine("hot-meal", D("100"), category="prepared_food"),
+                CartLine("vitamins", D("100"), category="dietary_supplements"),
                 CartLine("aspirin", D("100"), category="over_the_counter_drugs"),
                 CartLine("e-book", D("100"), category="digital_books"),
                 CartLine("app", D("100"), category="software_as_a_service"),
             ], shipping="10")
         self.assertEqual({l.line_id: l.tax.total_tax for l in cart.lines},
                          {"bread": D("0.00"), "candy": D("0.00"), "soda": D("8.00"), "hot-meal": D("10.00"),
-                          "aspirin": D("0.00"), "e-book": D("6.00"), "app": D("6.00")})
+                          "vitamins": D("0.00"), "aspirin": D("0.00"), "e-book": D("6.00"), "app": D("6.00")})
         self.assertEqual(cart.shipping.tax.total_tax, D("0.60"))     # a separately charged delivery is taxed
 
 
