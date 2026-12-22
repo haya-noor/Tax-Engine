@@ -1,4 +1,5 @@
-"""Connecticut: one 6.35% rate set in statute, meals at 7.35%, business software at 1%. No network."""
+"""Connecticut: one 6.35% rate set in statute, meals at 7.35%, business software at 1%,
+luxury goods at 7.75%. No network."""
 
 import unittest
 from decimal import Decimal
@@ -42,6 +43,20 @@ class ConnecticutTest(unittest.TestCase):
                          {"bread": D("0.00"), "candy": D("6.35"), "vitamins": D("0.00"), "aspirin": D("0.00"),
                           "hot-meal": D("7.35"), "e-book": D("6.35"), "app": D("6.35"),
                           "business-app": D("1.00"), "newspaper": D("0.00")})
+
+    def test_luxury_goods_pay_7_75_percent_on_the_whole_price(self):
+        cart = calculate_cart(self.engine, "06103", "CT", [
+            CartLine("coat", D("1200"), category="clothing"),                       # over $1,000: 7.75% on $1,200
+            CartLine("shirt", D("1000"), category="clothing"),                      # exactly $1,000: 6.35%
+            CartLine("shoes", D("900"), quantity=2, category="clothing"),           # $1,800, but $900 an item: 6.35%
+            CartLine("handbag", D("1500"), category="clothing_accessories"),
+            CartLine("watch", D("800"), category="clothing_accessories"),
+            CartLine("ring", D("6000"), category="jewelry"),                        # over $5,000: 7.75%
+            CartLine("necklace", D("3000"), category="jewelry"),                    # under $5,000: 6.35%
+        ])
+        self.assertEqual({l.line_id: l.tax.total_tax for l in cart.lines},
+                         {"coat": D("93.00"), "shirt": D("63.50"), "shoes": D("114.30"), "handbag": D("116.25"),
+                          "watch": D("50.80"), "ring": D("465.00"), "necklace": D("190.50")})
 
     def test_shipping_is_taxed_in_the_share_of_taxed_goods(self):
         cart = calculate_cart(self.engine, "06103", "CT", [

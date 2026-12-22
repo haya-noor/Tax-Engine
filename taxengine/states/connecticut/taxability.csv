@@ -1,7 +1,9 @@
 category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 6.35% under Conn. Gen. Stat. 12-408(1)),https://portal.ct.gov/drs/sales-tax/tax-information
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
-clothing,sst,20010,yes,"Clothing and footwear are taxed; an item over $1,000 is taxed at 7.75% on its whole price, which this rule does not apply (see README.md)",https://portal.ct.gov/drs/sales-tax/tax-information
+clothing,sst,20010,at 7.75% over 1000,"Clothing and shoes over $1,000 an item are taxed at 7.75% on the whole price, and at 6.35% otherwise (Conn. Gen. Stat. 12-408(1)(H)(iii))",https://codes.findlaw.com/ct/title-12-taxation/ct-gen-st-sect-12-408/
+clothing_accessories,sst,20020,at 7.75% over 1000,"Handbags, luggage, umbrellas, wallets and watches over $1,000 an item are taxed at 7.75% on the whole price, and at 6.35% otherwise (Conn. Gen. Stat. 12-408(1)(H)(iii)); other accessories such as sunglasses or cosmetics: tag them general",https://codes.findlaw.com/ct/title-12-taxation/ct-gen-st-sect-12-408/
+jewelry,stripe,txcd_30060007,at 7.75% over 5000,"Jewelry, real or imitation, over $5,000 an item is taxed at 7.75% on the whole price, and at 6.35% otherwise (Conn. Gen. Stat. 12-408(1)(H)(ii))",https://codes.findlaw.com/ct/title-12-taxation/ct-gen-st-sect-12-408/
 food_and_food_ingredients,sst,40030,no,"Food products for human consumption are exempt (Conn. Gen. Stat. 12-412(13)); meals, candy, soft drinks and alcohol are not",https://portal.ct.gov/drs/sales-tax/exemptions-from-sales-and-use-taxes
 candy,sst,40010,yes,Candy and confectionery are left out of the food exemption (Conn. Gen. Stat. 12-412(13)),https://portal.ct.gov/drs/sales-tax/exemptions-from-sales-and-use-taxes
 soft_drinks,sst,40050,yes,"Soft drinks and sodas are left out of the food exemption (Conn. Gen. Stat. 12-412(13))",https://portal.ct.gov/drs/sales-tax/exemptions-from-sales-and-use-taxes

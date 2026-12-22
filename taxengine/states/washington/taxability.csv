@@ -1,6 +1,8 @@
 category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category),https://dor.wa.gov/taxes-rates/retail-sales-tax
 clothing,sst,20010,yes,Clothing and shoes; Washington has no clothing exemption,https://dor.wa.gov/taxes-rates/retail-sales-tax/retail-sales-and-use-tax-exemptions
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://dor.wa.gov/taxes-rates/retail-sales-tax
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://dor.wa.gov/taxes-rates/retail-sales-tax
 food_and_food_ingredients,sst,40030,no,Food and food ingredients for home consumption (RCW 82.08.0293),https://app.leg.wa.gov/RCW/default.aspx?cite=82.08.0293
 candy,sst,40010,no,Candy and gum; Washington exempts candy with other food (RCW 82.08.0293),https://app.leg.wa.gov/RCW/default.aspx?cite=82.08.0293
 prepared_food,sst,41000,yes,"Food heated or mixed by the seller, or sold with utensils (excluded from the food exemption)",https://app.leg.wa.gov/RCW/default.aspx?cite=82.08.0293

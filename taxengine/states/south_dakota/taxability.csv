@@ -2,6 +2,8 @@ category,basis,ref,taxable,description,source
 general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; SDCL 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
 nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
 clothing,sst,20010,yes,Clothing and shoes are taxed; South Dakota has no clothing exemption (SDCL 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are not clothing, so they are taxed like other goods",https://sst.streamlinedsalestax.org/TM/Form/14940
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://sst.streamlinedsalestax.org/TM/Form/14940
 food_and_food_ingredients,sst,40030,yes,Food for home consumption is taxed at the full rate (SDCL 10-45-1(5) and 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
 candy,sst,40010,yes,Candy is taxed (SDCL 10-45-1(3) and 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
 soft_drinks,sst,40050,yes,Soft drinks are taxed (SDCL 10-45-1(13) and 10-45-2),https://sst.streamlinedsalestax.org/TM/Form/14940
