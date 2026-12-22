@@ -12,7 +12,7 @@ sales tax for each line, broken down by state, county, city and special district
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
   (SST) definitions, so they mean the same in every state. Washington, Ohio,
   Georgia, North Carolina, Indiana, Michigan, New Jersey, Wisconsin,
-  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut and Maine have rules so far.
+  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine and Maryland have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -157,7 +157,7 @@ North Carolina, Wisconsin, Minnesota, Utah, Arkansas, Tennessee, Nevada, Wyoming
 [taxengine/states/north_carolina/README.md](taxengine/states/north_carolina/README.md)).
 Indiana, Michigan, New Jersey, Rhode Island and Kentucky have one rate everywhere, so only their SST rate files are kept
 (`flat=True`; see [taxengine/states/indiana/README.md](taxengine/states/indiana/README.md)).
-Connecticut and Maine are not SST members: each has one rate set in statute and no local
+Connecticut, Maine and Maryland are not SST members: each has one rate set in statute and no local
 taxes, so the rate is in its `__init__.py` with the law it comes from (`taxengine/shared/flat_state.py`;
 see [taxengine/states/connecticut/README.md](taxengine/states/connecticut/README.md)). The SST
 reader is shared, so another SST member state is a folder with a one-line
@@ -261,6 +261,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         rhode_island/             RI only: same shape as indiana/, clothing taxed above $250 an item
         connecticut/              CT only: one rate set in statute (see its README.md)
         maine/                    ME only: same shape as connecticut/
+        maryland/                 MD only: same shape as connecticut/
     adapters/                 connections to other systems
       stripe_invoice_tax.py     puts the engine's tax on Stripe invoices
       stripe_monthly_report.py  totals the taxed Stripe invoices for a month

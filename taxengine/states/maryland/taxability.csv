@@ -1,0 +1,23 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,Physical goods with no exemption (the default category; 6% under Tax-General 11-104),https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes; Maryland has no clothing exemption outside its yearly tax-free week,https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
+food_and_food_ingredients,sst,40030,no,Grocery food sold for use off the premises is exempt (Tax-General 11-206(c)),https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-206/
+candy,sst,40010,yes,Candy and confectionery are not food for the exemption (Tax-General 11-206(a)(3)(iii)),https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-206/
+soft_drinks,sst,40050,yes,Soft drinks and carbonated beverages are not food for the exemption (Tax-General 11-206(a)(3)(iii)),https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-206/
+bottled_water,sst,40060,no,"Food includes beverages, and still water is not excluded (Tax-General 11-206(a)(3)(ii)); carbonated water is taxed",https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-206/
+dietary_supplements,sst,40020,yes,"Not named in the food or medicine exemptions (Tax-General 11-206, 11-211); taxed here to be safe, check with an adviser",https://regs.maryland.gov/us/md/exec/comar/03.06.01.09
+prepared_food,sst,41000,yes,Food for immediate use or eaten on the premises is not exempt (Tax-General 11-206(c)(2)),https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-206/
+prescription_drugs,sst,51020,no,Medicine is exempt (Tax-General 11-211(a)(2)),https://codes.findlaw.com/md/tax-general/md-code-tax-general-sect-11-211/
+over_the_counter_drugs,sst,51130,no,"Medicine is exempt, including drugs sold without a prescription (Tax-General 11-211(a)(2); COMAR 03.06.01.09)",https://regs.maryland.gov/us/md/exec/comar/03.06.01.09
+digital_audio_visual_works,sst,31040,yes,Digital products are taxed (Tax-General 11-101(c-4)),https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
+digital_audio_works,sst,31070,yes,Digital products are taxed (Tax-General 11-101(c-4)),https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
+digital_books,sst,31100,yes,Digital products are taxed (Tax-General 11-101(c-4)),https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
+prewritten_software,sst,30040,yes,Software on a disk or other physical medium is tangible personal property (Tax-General 11-101(k)),https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
+prewritten_software_electronic,sst,30050,yes,Downloaded software is a digital product (Tax-General 11-101(c-4)),https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
+software_as_a_service,stripe,txcd_10103001,yes,"SaaS taxed at 6%: when it isn't known to be for business use, the higher rate applies (Technical Bulletin 56, Q6)",https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/technical-bulletins/tb-56.pdf
+software_as_a_service_business,stripe,txcd_10103001,at 3%,"SaaS for commercial use in an enterprise computer system is taxed at 3% from July 1, 2025 (Technical Bulletin 56, Q6)",https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/technical-bulletins/tb-56.pdf
+software_as_a_service_personal,stripe,txcd_10103000,yes,"SaaS for individual use is taxed at 6% (Technical Bulletin 56, Q6)",https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/technical-bulletins/tb-56.pdf
+digital_newspapers,stripe,txcd_10304000,yes,Newspapers and magazines delivered electronically are digital products (Tax-General 11-101(c-4)(2)(v)),https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
+printed_newspapers,state_law,COMAR 03.06.01.04,yes,Published material sold for a charge is taxed; only newspapers given away free are exempt (COMAR 03.06.01.04),https://regs.maryland.gov/us/md/exec/comar/03.06.01.04
+delivery_charges,sst,11010,no,Delivery charges stated separately are not part of the taxable price (Tax-General 11-101(l)(3)(i)); Stripe invoices list shipping separately,https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/11-101.pdf
