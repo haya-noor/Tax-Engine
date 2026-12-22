@@ -48,6 +48,10 @@ class NoReducedRateError(LookupError):
     """A product rule asks for the reduced rate, but the rate source has none."""
 
 
+class NoMealsRateError(LookupError):
+    """A meals rate was asked for where the rate source has none."""
+
+
 class LocalTaxError(ValueError):
     """A category's own rate was asked for at an address with local taxes, which it can't replace."""
 
@@ -83,6 +87,9 @@ class RateRow:
     # The same place's reduced rates (e.g. Georgia taxes groceries at the local rate
     # only), as a RateRow; None where the source has no reduced rate.
     reduced: object = None
+    # The same place's rate for restaurant meals, where towns add a meals tax
+    # (Massachusetts), as a RateRow; None where the source has none.
+    meals: object = None
 
 
 @dataclass(frozen=True)
@@ -279,14 +286,17 @@ class TaxEngine:
         """The state's SingleArticleCap (Tennessee), or None."""
         return getattr(self.resolvers.get((state or "").upper()), "single_article", None)
 
-    def calculate(self, zip_code, amount, state=None, address=None, reduced=False, articles=None, rate=None):
+    def calculate(self, zip_code, amount, state=None, address=None, reduced=False, articles=None, rate=None,
+                  meals=False):
         """Tax on amount. Pass address (an Address) to use the street address where
         a resolver for that state is set up. reduced: use the place's reduced rate
         (a product rule of "reduced", e.g. groceries in Georgia). articles: how many
         single articles amount is for, in a state with a single article rule (Tennessee);
         None taxes the whole amount at every rate. rate: a state rate of the product's
         own in place of the general one (a product rule of "at 7.35%", e.g. meals in
-        Connecticut), for states with no local taxes."""
+        Connecticut), for states with no local taxes. meals: use the place's meals rate,
+        the state rate plus its town's meals tax (a product rule of "meals", e.g. meals in
+        Massachusetts)."""
         amount = money(amount)
         if state and not self.collects_in(state):
             return untaxed(normalize_zip(zip_code), state.upper(), amount, self.rate_version)
@@ -296,6 +306,10 @@ class TaxEngine:
                 raise LocalTaxError(f"{row.state} ZIP {row.zip_code} has local taxes: a product rate of its "
                                     f"own can't replace them")
             row = replace(row, combined=rate, state_rate=rate)
+        if meals:
+            if row.meals is None:
+                raise NoMealsRateError(f"{row.state} has no meals rate for ZIP {row.zip_code} in its rate source")
+            row = row.meals
         if reduced:
             if row.reduced is None:
                 raise NoReducedRateError(f"{row.state} has no reduced rate for ZIP {row.zip_code} in its rate source")

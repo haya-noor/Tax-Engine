@@ -20,6 +20,8 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
+from dataclasses import replace
+
 from .tax_calculator import RateRow, split_zip
 
 
@@ -29,18 +31,20 @@ class FlatState:
 
     rate: the general rate (before any rate_changes); source: the law that sets it.
     rate_changes: (ISO date, rate) pairs for changes already in law; each applies from its date.
+    meals_tax: a LocalMealsTax, where towns add a tax on meals (Massachusetts).
     zip_prefixes: the ZIP code prefixes USPS gives the state ("06" for Connecticut).
     extra_zips: ZIPs with another state's prefix that reach into this one (Census ZCTAs);
     other_zips: ZIPs with this state's prefix that lie wholly in another state."""
 
     def __init__(self, code, name, rate, folder, zip_prefixes, source, extra_zips=(), other_zips=(),
-                 rate_changes=()):
+                 rate_changes=(), meals_tax=None):
         self.STATE = code
         self.NAME = name
         self.TAXABILITY_FILE = Path(folder) / "taxability.csv"
         self.rates = sorted([(date.min, Decimal(rate))] +
                             [(date.fromisoformat(day), Decimal(r)) for day, r in rate_changes])
         self.today = date.today      # tests replace it to check a rate change
+        self.meals_tax = meals_tax
         self.source = source
         self.zip_prefixes = tuple(zip_prefixes)
         self.extra_zips = frozenset(extra_zips)
@@ -77,7 +81,7 @@ class FlatResolver:
         if not self.state.has_zip(zip5):
             return None
         rate = self.state.rate
-        return RateRow(
+        row = RateRow(
             state=self.state.STATE,
             zip_code=zip5,
             region=self.state.NAME,
@@ -90,3 +94,12 @@ class FlatResolver:
             version=f"{self.state.STATE.lower()}-law",      # set in statute, not a rate file
             layered=True,
         )
+        meals = self.state.meals_tax
+        if meals is None:
+            return row
+        # Meals (the "meals" rule) also pay the town's meals tax, as a city layer.
+        town = meals.town_for(zip5, address.city)
+        local = meals.rate_for(town)
+        region = f"{town}, {self.state.NAME}" if town else self.state.NAME
+        return replace(row, meals=replace(row, region=region, combined=rate + local, city_rate=local,
+                                          jurisdictions=(("city", town or "local meals tax"),)))

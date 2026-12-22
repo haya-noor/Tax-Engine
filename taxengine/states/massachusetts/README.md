@@ -9,6 +9,9 @@ comes from, the same way as [connecticut/](../connecticut/README.md).
 |---|---|
 | `__init__.py` | registers the state: code, name, rate, and which ZIP codes are in it |
 | `taxability.csv` | which product categories are taxed in Massachusetts |
+| `meals_tax.csv` | the cities and towns with a local meals excise, and since when |
+| `zip_towns.csv` | the towns each ZIP code reaches into, largest first |
+| `update_meals_tax.py` | rebuilds the two files above from the Department of Revenue and the Census Bureau |
 
 An address is in Massachusetts when its ZIP starts with 01, 020 to 027 or 055, or is
 02861 (a Rhode Island ZIP that reaches into Massachusetts). Any other ZIP with
@@ -25,10 +28,28 @@ An address is in Massachusetts when its ZIP starts with 01, 020 to 027 or 055, o
   is taxed however it is delivered, including SaaS.
 - Shipping stated separately is not taxed.
 
-Meals (`prepared_food`) are taxed at the state's 6.25%. Not included yet: the 0.75%
-local meals excise that many cities and towns add, Boston among them. Adding it needs
-the Department of Revenue's list of the places that have adopted it, matched to ZIP
-codes, so a seller of meals would under-collect by 0.75% there until then.
+## Local meals excise
+
+Meals (`prepared_food`, the `meals` rule) pay the state's 6.25% plus 0.75% in the
+cities and towns that have adopted the local meals excise (G.L. c. 64L, s. 2): 272 of
+351, Boston among them. The invoice shows it as its own line, named for the town.
+
+The town comes from the address:
+
+- If the invoice's city names a town the ZIP reaches into, that town is used. A ZIP
+  can cover several towns, and some of those charge the excise while others don't.
+- Otherwise the town covering most of the ZIP is used. That includes village names
+  such as Florence, which is in Northampton.
+- A PO box ZIP, which the Census doesn't map, uses the city if it names a town.
+- When no town is found, 0.75% is charged, so the tax is never under-collected.
+
+`meals_tax.csv` comes from the Department of Revenue's
+[Local Adoption of Meals Excise](https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=LocalOptions.Local_Options_Tax)
+report. A town that adopts the excise later is charged from its effective date.
+`zip_towns.csv` comes from the Census Bureau's 2020 ZIP code (ZCTA) to town file.
+Rebuild both with `python -m taxengine.states.massachusetts.update_meals_tax` when
+towns adopt the excise or drop it. The Department of Revenue publishes changes ahead of
+the quarter they take effect.
 
 Not covered: telecommunications, and the other local excises (rooms, short-term
 rentals, cannabis).
