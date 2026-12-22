@@ -10,10 +10,13 @@ law it comes from, and the only lookup is whether a ZIP code is in the state:
     SETUP = FlatState("CT", "Connecticut", "0.0635", Path(__file__).resolve().parent,
                       zip_prefixes=("06",), source="Conn. Gen. Stat. 12-408(1)")
 
-Categories with a rate of their own (meals in Connecticut) say so in taxability.csv
-("at 7.35%"). taxengine/states/__init__.py then registers SETUP like any other state.
+A rate the law has already set to change on a date is listed with rate_changes
+(DC: rate_changes=(("2027-10-01", "0.07"),)), and applies from that day on. Categories
+with a rate of their own (meals in Connecticut) say so in taxability.csv ("at 7.35%").
+taxengine/states/__init__.py then registers SETUP like any other state.
 """
 
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
@@ -24,20 +27,30 @@ class FlatState:
     """Has what taxengine/states/ expects of a state: STATE, NAME, TAXABILITY_FILE and
     address_resolver().
 
-    rate: the general rate; source: the law that sets it.
+    rate: the general rate (before any rate_changes); source: the law that sets it.
+    rate_changes: (ISO date, rate) pairs for changes already in law; each applies from its date.
     zip_prefixes: the ZIP code prefixes USPS gives the state ("06" for Connecticut).
     extra_zips: ZIPs with another state's prefix that reach into this one (Census ZCTAs);
     other_zips: ZIPs with this state's prefix that lie wholly in another state."""
 
-    def __init__(self, code, name, rate, folder, zip_prefixes, source, extra_zips=(), other_zips=()):
+    def __init__(self, code, name, rate, folder, zip_prefixes, source, extra_zips=(), other_zips=(),
+                 rate_changes=()):
         self.STATE = code
         self.NAME = name
         self.TAXABILITY_FILE = Path(folder) / "taxability.csv"
-        self.rate = Decimal(rate)
+        self.rates = sorted([(date.min, Decimal(rate))] +
+                            [(date.fromisoformat(day), Decimal(r)) for day, r in rate_changes])
+        self.today = date.today      # tests replace it to check a rate change
         self.source = source
         self.zip_prefixes = tuple(zip_prefixes)
         self.extra_zips = frozenset(extra_zips)
         self.other_zips = frozenset(other_zips)
+
+    @property
+    def rate(self):
+        """The general rate in effect today."""
+        today = self.today()
+        return [r for day, r in self.rates if day <= today][-1]
 
     def has_zip(self, zip5):
         if zip5 in self.other_zips:
@@ -63,12 +76,13 @@ class FlatResolver:
         zip5 = split_zip(address.zip_code)[0]
         if not self.state.has_zip(zip5):
             return None
+        rate = self.state.rate
         return RateRow(
             state=self.state.STATE,
             zip_code=zip5,
             region=self.state.NAME,
-            combined=self.state.rate,
-            state_rate=self.state.rate,
+            combined=rate,
+            state_rate=rate,
             county_rate=Decimal(0),
             city_rate=Decimal(0),
             special_rate=Decimal(0),
