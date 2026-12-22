@@ -24,6 +24,7 @@ SHIPPING = "delivery_charges"
 BASES = ("sst", "stripe", "state_law")
 TAXABLE_VALUES = ("yes", "no", "reduced", "proportional")
 EXEMPT_UP_TO = re.compile(r"above (\d+(?:\.\d+)?)")   # "above 250": only the part of each item's price over $250
+AT_RATE = re.compile(r"at (\d+(?:\.\d+)?)%")            # "at 7.35%": taxed at the state's own rate for it
 
 def canonical_category(category):
     """' Candy ' -> 'candy'; empty -> 'general'."""
@@ -39,7 +40,8 @@ class Rule:
     category: str
     taxable: str        # "yes", "no", "reduced" (the state's lower rate, e.g. for groceries),
                         # "above <amount>" (only the part of each item's price over amount, e.g.
-                        # clothing in Rhode Island), or for delivery charges "proportional"
+                        # clothing in Rhode Island), "at <percent>%" (a rate of its own, e.g.
+                        # meals in Connecticut), or for delivery charges "proportional"
     description: str
     source: str
     basis: str = ""     # where the category is defined: sst, stripe or state_law
@@ -50,6 +52,12 @@ class Rule:
         """For an "above <amount>" rule, the per-item amount that is exempt (a Decimal); else None."""
         m = EXEMPT_UP_TO.fullmatch(self.taxable)
         return Decimal(m.group(1)) if m else None
+
+    @property
+    def rate(self):
+        """For an "at <percent>%" rule, the rate as a fraction (Decimal("0.0735")); else None."""
+        m = AT_RATE.fullmatch(self.taxable)
+        return Decimal(m.group(1)) / 100 if m else None
 
 
 # States without a file: general goods and delivery charges are taxed in full.
@@ -69,9 +77,10 @@ def load_taxability(files):
             state_rules = {}
             for rec in csv.DictReader(f):
                 taxable = rec["taxable"].strip().lower()
-                if taxable not in TAXABLE_VALUES and not EXEMPT_UP_TO.fullmatch(taxable):
-                    raise ValueError(f"{path}: taxable must be one of {', '.join(TAXABLE_VALUES)} "
-                                     f"or 'above <amount>', not {taxable!r}")
+                if taxable not in TAXABLE_VALUES and not (EXEMPT_UP_TO.fullmatch(taxable)
+                                                          or AT_RATE.fullmatch(taxable)):
+                    raise ValueError(f"{path}: taxable must be one of {', '.join(TAXABLE_VALUES)}, "
+                                     f"'above <amount>' or 'at <percent>%', not {taxable!r}")
                 basis = rec["basis"].strip()
                 if basis not in BASES:
                     raise ValueError(f"{path}: basis must be one of {', '.join(BASES)}, not {basis!r}")
