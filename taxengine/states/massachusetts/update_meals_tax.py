@@ -1,4 +1,4 @@
-"""Rebuild meals_tax.csv and zip_towns.csv (see taxengine/shared/local_meals_tax.py).
+"""Rebuild meals_tax.csv and zip_towns.csv (see taxengine/shared/local_tax.py).
 
     python -m taxengine.states.massachusetts.update_meals_tax
 
@@ -8,19 +8,14 @@ towns each ZIP code reaches into, largest land area first, from the Census Burea
 2020 ZCTA to county subdivision file.
 """
 
-import csv
 import html
 import http.cookiejar
-import io
 import re
 import urllib.request
-from collections import defaultdict
-from pathlib import Path
 
-from . import MEALS_TAX_SOURCE
+from ...shared.local_tax import census_zip_towns, write_csv
+from . import HERE, MEALS_TAX_SOURCE
 
-HERE = Path(__file__).resolve().parent
-CENSUS = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_cousub20_natl.txt"
 DOR_NAMES = {"Manchester By The Sea": "Manchester-by-the-Sea"}     # the Census spelling
 
 
@@ -49,32 +44,12 @@ def meals_rows():
                 yield DOR_NAMES.get(cells[1], cells[1]), rate, f"{year}-{int(month):02d}-{int(day):02d}"
 
 
-def zip_towns():
-    """{ZIP: [town, ...]}, largest land area first; a town that only shares water with the
-    ZIP is left out, unless the ZIP is all water."""
-    text = urllib.request.urlopen(CENSUS).read().decode("utf-8-sig")
-    towns = defaultdict(list)
-    for r in csv.DictReader(io.StringIO(text), delimiter="|"):
-        if r["GEOID_COUSUB_20"].startswith("25") and r["GEOID_ZCTA5_20"]:     # 25: Massachusetts
-            name = re.sub(r" (town|city|Town city)$", "", r["NAMELSAD_COUSUB_20"])
-            if name != "County subdivisions not defined":
-                towns[r["GEOID_ZCTA5_20"]].append((int(r["AREALAND_PART"]), name))
-    return {z: [n for land, n in sorted(parts, reverse=True) if land or not any(l for l, _ in parts)]
-            for z, parts in sorted(towns.items())}
-
-
-def write(name, header, rows):
-    with open(HERE / name, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(header)
-        w.writerows(rows)
-
-
 def main():
     meals = sorted(meals_rows())
-    write("meals_tax.csv", ["town", "rate", "effective"], meals)
-    towns = zip_towns()
-    write("zip_towns.csv", ["zip", "towns"], ((z, ";".join(t)) for z, t in towns.items()))
+    write_csv(HERE / "meals_tax.csv", ["town", "rate", "effective"], meals)
+    # 25: Massachusetts. "Easthampton Town city" -> "Easthampton".
+    towns = census_zip_towns("25", lambda name, county: re.sub(r" (town|city|Town city)$", "", name))
+    write_csv(HERE / "zip_towns.csv", ["zip", "towns"], ((z, ";".join(t)) for z, t in towns.items()))
     print(f"{len(meals)} towns with a meals excise; {len(towns)} ZIP codes")
 
 

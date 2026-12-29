@@ -10,11 +10,12 @@ from taxengine.shared.tax_calculator import Address, LocalTaxError, UnknownZipEr
 from taxengine.states import STATES
 
 FLAT = {code: s for code, s in STATES.items() if isinstance(s, FlatState)}
+NO_LOCAL = {code: s for code, s in FLAT.items() if s.local_tax is None}
 
 
 class EveryFlatStateTest(unittest.TestCase):
     def test_its_zips_get_the_state_rate_and_no_local_tax(self):
-        for code, setup in FLAT.items():
+        for code, setup in NO_LOCAL.items():
             engine = TaxEngine(collect_in={code}, resolvers={code: setup.address_resolver()})
             zips = [p.ljust(5, "1") for p in setup.zip_prefixes] + sorted(setup.extra_zips)
             for zip_code in zips:
@@ -32,8 +33,20 @@ class EveryFlatStateTest(unittest.TestCase):
                 with self.subTest(code=code, zip_code=zip_code), self.assertRaises(UnknownZipError):
                     engine.calculate(zip_code, "100", code)
 
-    def test_a_rate_of_its_own_replaces_the_state_rate(self):
+    def test_its_zips_get_the_state_rate_plus_the_local_tax_of_their_place(self):
         for code, setup in FLAT.items():
+            if setup.local_tax is None:
+                continue
+            engine = TaxEngine(collect_in={code}, resolvers={code: setup.address_resolver()})
+            for zip_code, towns in setup.local_tax.zip_towns.items():
+                with self.subTest(code=code, zip_code=zip_code):
+                    local = setup.local_tax.rate_for(towns[0])
+                    result = engine.calculate(zip_code, "100", code)
+                    self.assertEqual((result.combined_rate, result.region), (setup.rate + local, f"{towns[0]}, {setup.NAME}"))
+                    self.assertEqual(sum(l.tax for l in result.balanced_layers()), (setup.rate + local) * 100)
+
+    def test_a_rate_of_its_own_replaces_the_state_rate(self):
+        for code, setup in NO_LOCAL.items():
             resolver = setup.address_resolver()
             zip_code = setup.zip_prefixes[0].ljust(5, "1")
             engine = TaxEngine(collect_in={code}, resolvers={code: resolver})

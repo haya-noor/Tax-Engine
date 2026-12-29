@@ -41,7 +41,8 @@ The town comes from the address:
 - Otherwise the town covering most of the ZIP is used. That includes village names
   such as Florence, which is in Northampton.
 - A PO box ZIP, which the Census doesn't map, uses the city if it names a town.
-- When no town is found, 0.75% is charged, so the tax is never under-collected.
+- When no town is found, the ZIP gets the rate that every ZIP sharing its first three
+  digits has, or else 0.75%, so the tax is never under-collected.
 
 `meals_tax.csv` comes from the Department of Revenue's
 [Local Adoption of Meals Excise](https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=LocalOptions.Local_Options_Tax)
