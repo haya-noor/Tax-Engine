@@ -4,15 +4,16 @@ Philadelphia.
 
 The state's folder holds two files (the rates file's name is given to LocalTax):
 
-    <rates>.csv     town,rate,effective[,jurisdiction]   the places that charge it
+    <rates>.csv     town,rate[,effective][,jurisdiction] the places that charge it
     zip_towns.csv   zip,towns                             the places each ZIP code reaches
                                                           into, largest first
                                                           ("01002,Amherst;Pelham;Shutesbury")
 
-A place is a county subdivision (a city, town, borough or township), named as the Census
-Bureau names it, optionally followed by ", <county>" where names repeat across counties
-("Elizabeth township, Allegheny County"). jurisdiction names who levies the tax when it is
-not the place itself ("Allegheny County").
+A place is a county subdivision (a city, town, borough or township) or a whole county,
+named as the Census Bureau names it, optionally followed by ", <county>" where names repeat
+across counties ("Elizabeth township, Allegheny County"). effective is the day the rate
+starts (always, when left out); jurisdiction names who levies the tax when it is not the
+place itself ("Allegheny County").
 
 The place is the address's city when it names a place the ZIP reaches into (a ZIP can
 cover several), else the place that covers most of the ZIP. A ZIP not in zip_towns.csv (a
@@ -50,7 +51,8 @@ class LocalTax:
         self.today = today
         with open(folder / rates, newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
-        self.rates = {r["town"].lower(): (Decimal(r["rate"]), date.fromisoformat(r["effective"])) for r in rows}
+        self.rates = {r["town"].lower(): (Decimal(r["rate"]), date.fromisoformat(r.get("effective") or "0001-01-01"))
+                      for r in rows}
         self.levied_by = {r["town"].lower(): r.get("jurisdiction") or r["town"] for r in rows}
         with open(folder / "zip_towns.csv", newline="", encoding="utf-8") as f:
             self.zip_towns = {r["zip"]: r["towns"].split(";") for r in csv.DictReader(f)}
@@ -94,16 +96,18 @@ class LocalTax:
 def census_zip_towns(state_fips, name=lambda namelsad, county_fips: namelsad):
     """{ZIP: [place, ...]} for one state, largest land area first, from the Census Bureau's
     2020 ZCTA to county subdivision file. name(NAMELSAD, county FIPS) gives each place's
-    name. A place that only shares water with the ZIP is left out, unless the ZIP is all water."""
+    name; subdivisions given the same name are one place (a county, in Virginia). A place
+    that only shares water with the ZIP is left out, unless the ZIP is all water."""
     text = urllib.request.urlopen(CENSUS_ZIP_TOWNS).read().decode("utf-8-sig")
-    towns = defaultdict(list)
+    land = defaultdict(lambda: defaultdict(int))
     for r in csv.DictReader(io.StringIO(text), delimiter="|"):
         geoid = r["GEOID_COUSUB_20"]
         if geoid.startswith(state_fips) and r["GEOID_ZCTA5_20"]:
             if r["NAMELSAD_COUSUB_20"] != "County subdivisions not defined":
-                towns[r["GEOID_ZCTA5_20"]].append((int(r["AREALAND_PART"]), name(r["NAMELSAD_COUSUB_20"], geoid[2:5])))
-    return {z: [n for land, n in sorted(parts, reverse=True) if land or not any(l for l, _ in parts)]
-            for z, parts in sorted(towns.items())}
+                land[r["GEOID_ZCTA5_20"]][name(r["NAMELSAD_COUSUB_20"], geoid[2:5])] += int(r["AREALAND_PART"])
+    return {z: [n for n, l in sorted(parts.items(), key=lambda p: (p[1], p[0]), reverse=True)
+                if l or not any(parts.values())]
+            for z, parts in sorted(land.items())}
 
 
 def write_csv(path, header, rows):
