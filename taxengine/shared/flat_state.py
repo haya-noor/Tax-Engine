@@ -1,4 +1,4 @@
-"""A state with one sales tax rate everywhere, no local taxes, and no rate files to read.
+"""A state whose sales tax rate is set in statute, with no rate files to read.
 
 Connecticut, Maine, Maryland, Massachusetts and DC set their rate in statute and have
 no county or city sales taxes, so the rate lives in the state's __init__.py with the
@@ -13,7 +13,9 @@ law it comes from, and the only lookup is whether a ZIP code is in the state:
 A rate the law has already set to change on a date is listed with rate_changes
 (DC: rate_changes=(("2027-10-01", "0.07"),)), and applies from that day on. Categories
 with a rate of their own (meals in Connecticut) say so in taxability.csv ("at 7.35%").
-taxengine/states/__init__.py then registers SETUP like any other state.
+A local tax set by place (taxengine/shared/local_tax.py) is local_tax when it applies to
+every taxable sale (Pennsylvania's county taxes) and meals_tax when only meals pay it
+(Massachusetts towns). taxengine/states/__init__.py then registers SETUP like any other state.
 """
 
 from datetime import date
@@ -31,19 +33,21 @@ class FlatState:
 
     rate: the general rate (before any rate_changes); source: the law that sets it.
     rate_changes: (ISO date, rate) pairs for changes already in law; each applies from its date.
-    meals_tax: a LocalMealsTax, where towns add a tax on meals (Massachusetts).
+    local_tax: a LocalTax that places add to every taxable sale (Pennsylvania's counties).
+    meals_tax: a LocalTax that places add to meals only (Massachusetts towns).
     zip_prefixes: the ZIP code prefixes USPS gives the state ("06" for Connecticut).
     extra_zips: ZIPs with another state's prefix that reach into this one (Census ZCTAs);
     other_zips: ZIPs with this state's prefix that lie wholly in another state."""
 
     def __init__(self, code, name, rate, folder, zip_prefixes, source, extra_zips=(), other_zips=(),
-                 rate_changes=(), meals_tax=None):
+                 rate_changes=(), local_tax=None, meals_tax=None):
         self.STATE = code
         self.NAME = name
         self.TAXABILITY_FILE = Path(folder) / "taxability.csv"
         self.rates = sorted([(date.min, Decimal(rate))] +
                             [(date.fromisoformat(day), Decimal(r)) for day, r in rate_changes])
         self.today = date.today      # tests replace it to check a rate change
+        self.local_tax = local_tax
         self.meals_tax = meals_tax
         self.source = source
         self.zip_prefixes = tuple(zip_prefixes)
@@ -94,12 +98,19 @@ class FlatResolver:
             version=f"{self.state.STATE.lower()}-law",      # set in statute, not a rate file
             layered=True,
         )
+        local = self.state.local_tax
+        if local is not None:
+            row = self._with_local(row, local, zip5, address.city)
         meals = self.state.meals_tax
         if meals is None:
             return row
-        # Meals (the "meals" rule) also pay the town's meals tax, as a city layer.
-        town = meals.town_for(zip5, address.city)
-        local = meals.rate_for(town)
+        # Meals (the "meals" rule) also pay the town's meals tax.
+        return replace(row, meals=self._with_local(row, meals, zip5, address.city))
+
+    def _with_local(self, row, local, zip5, city):
+        """row plus the local tax of the place the address is in, on the tax's layer."""
+        town = local.town_for(zip5, city)
+        rate = local.rate_for(town, zip5)
         region = f"{town}, {self.state.NAME}" if town else self.state.NAME
-        return replace(row, meals=replace(row, region=region, combined=rate + local, city_rate=local,
-                                          jurisdictions=(("city", town or "local meals tax"),)))
+        return replace(row, region=region, combined=row.combined + rate, **{f"{local.level}_rate": rate},
+                       jurisdictions=row.jurisdictions + ((local.level, local.jurisdiction(town)),))

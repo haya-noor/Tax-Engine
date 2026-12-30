@@ -10,11 +10,12 @@ app's settings page) and TAXABILITY_FILE. The folder holds:
 To add a state, make its folder and add it to STATES below. A Streamlined Sales Tax
 (SST) state is one SstState line in its __init__.py (see ohio/ and
 taxengine/shared/sst_state.py); a state with one rate set in statute and no local
-taxes is one FlatState line (see connecticut/ and taxengine/shared/flat_state.py);
+taxes is one FlatState line (see connecticut/ and taxengine/shared/flat_state.py), with
+a local tax by place where it has one (see pennsylvania/);
 a state with its own source looks like washington/.
 """
 
-from . import arkansas, connecticut, district_of_columbia, georgia, indiana, iowa, kansas, kentucky, maine, maryland, massachusetts, michigan, minnesota, nebraska, nevada, new_jersey, north_carolina, north_dakota, ohio, oklahoma, rhode_island, south_dakota, tennessee, utah, vermont, washington, west_virginia, wisconsin, wyoming
+from . import arkansas, connecticut, district_of_columbia, georgia, indiana, iowa, kansas, kentucky, maine, maryland, massachusetts, michigan, minnesota, nebraska, nevada, new_jersey, north_carolina, north_dakota, ohio, oklahoma, pennsylvania, rhode_island, south_dakota, tennessee, utah, vermont, washington, west_virginia, wisconsin, wyoming
 
 # State code -> its setup: an object with STATE, NAME, TAXABILITY_FILE and optionally
 # address_resolver(use_web_lookup) and rates_ready().
@@ -24,7 +25,7 @@ STATES = {s.STATE: s for s in (washington, ohio.SETUP, georgia.SETUP, north_caro
                                kentucky.SETUP, nevada.SETUP, wyoming.SETUP,
                                west_virginia.SETUP, vermont.SETUP, north_dakota.SETUP, south_dakota.SETUP, kansas.SETUP, oklahoma.SETUP, nebraska.SETUP, iowa.SETUP,
                                connecticut.SETUP, maine.SETUP, maryland.SETUP, massachusetts.SETUP,
-                               district_of_columbia.SETUP)}
+                               district_of_columbia.SETUP, pennsylvania.SETUP)}
 
 
 def taxability_files():

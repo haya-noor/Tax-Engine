@@ -1,0 +1,113 @@
+"""A local tax set by place, in a state whose rate is otherwise the same everywhere:
+Massachusetts towns' 0.75% meals excise, Pennsylvania's 1% in Allegheny County and 2% in
+Philadelphia.
+
+The state's folder holds two files (the rates file's name is given to LocalTax):
+
+    <rates>.csv     town,rate,effective[,jurisdiction]   the places that charge it
+    zip_towns.csv   zip,towns                             the places each ZIP code reaches
+                                                          into, largest first
+                                                          ("01002,Amherst;Pelham;Shutesbury")
+
+A place is a county subdivision (a city, town, borough or township), named as the Census
+Bureau names it, optionally followed by ", <county>" where names repeat across counties
+("Elizabeth township, Allegheny County"). jurisdiction names who levies the tax when it is
+not the place itself ("Allegheny County").
+
+The place is the address's city when it names a place the ZIP reaches into (a ZIP can
+cover several), else the place that covers most of the ZIP. A ZIP not in zip_towns.csv (a
+PO box ZIP) uses the address's city if it names one place in the state. When no place is
+found, the rate shared by every ZIP with the same first three digits is charged, or else
+the highest rate, so the tax is never under-collected by guessing.
+"""
+
+import csv
+import io
+import re
+import urllib.request
+from collections import defaultdict
+from datetime import date
+from decimal import Decimal
+from pathlib import Path
+
+CENSUS_ZIP_TOWNS = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_cousub20_natl.txt"
+
+
+def _match_name(place):
+    """How an address's city would name the place: "Elizabeth township, Allegheny County" -> "elizabeth"."""
+    return re.sub(r" (township|borough|city|town)$", "", place.split(",")[0]).strip().lower()
+
+
+class LocalTax:
+    """level: the invoice layer the tax goes on ("city" or "county"); label: its name on the
+    invoice when the place isn't known."""
+
+    def __init__(self, folder, source, rates="meals_tax.csv", level="city", label="local tax", today=date.today):
+        folder = Path(folder)
+        self.source = source            # where the rates file comes from
+        self.level = level
+        self.label = label
+        self.today = today
+        with open(folder / rates, newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        self.rates = {r["town"].lower(): (Decimal(r["rate"]), date.fromisoformat(r["effective"])) for r in rows}
+        self.levied_by = {r["town"].lower(): r.get("jurisdiction") or r["town"] for r in rows}
+        with open(folder / "zip_towns.csv", newline="", encoding="utf-8") as f:
+            self.zip_towns = {r["zip"]: r["towns"].split(";") for r in csv.DictReader(f)}
+        by_name = defaultdict(set)
+        for towns in self.zip_towns.values():
+            for t in towns:
+                by_name[_match_name(t)].add(t)
+        self.towns = {name: towns.pop() for name, towns in by_name.items() if len(towns) == 1}
+
+    def town_for(self, zip5, city=""):
+        """The place an address is in, or None when neither its ZIP nor its city says."""
+        towns = self.zip_towns.get(zip5, [])
+        city = _match_name(city or "")
+        for town in towns:
+            if _match_name(town) == city:
+                return town
+        if towns:
+            return towns[0]
+        return self.towns.get(city)
+
+    def rate_for(self, town, zip5=""):
+        """The place's rate in effect today: 0 where it has none. For an unknown place
+        (None), the rate every ZIP sharing zip5's first three digits has, else the highest."""
+        if town is not None:
+            return self._rate(town)
+        nearby = {self._rate(towns[0]) for z, towns in self.zip_towns.items() if zip5 and z[:3] == zip5[:3]}
+        if len(nearby) == 1:
+            return nearby.pop()
+        today = self.today()
+        return max((r for r, effective in self.rates.values() if effective <= today), default=Decimal(0))
+
+    def jurisdiction(self, town):
+        """Who levies the tax at a place, for the invoice."""
+        return self.levied_by.get(town.lower(), town) if town else self.label
+
+    def _rate(self, town):
+        rate, effective = self.rates.get(town.lower(), (Decimal(0), date.max))
+        return rate if effective <= self.today() else Decimal(0)
+
+
+def census_zip_towns(state_fips, name=lambda namelsad, county_fips: namelsad):
+    """{ZIP: [place, ...]} for one state, largest land area first, from the Census Bureau's
+    2020 ZCTA to county subdivision file. name(NAMELSAD, county FIPS) gives each place's
+    name. A place that only shares water with the ZIP is left out, unless the ZIP is all water."""
+    text = urllib.request.urlopen(CENSUS_ZIP_TOWNS).read().decode("utf-8-sig")
+    towns = defaultdict(list)
+    for r in csv.DictReader(io.StringIO(text), delimiter="|"):
+        geoid = r["GEOID_COUSUB_20"]
+        if geoid.startswith(state_fips) and r["GEOID_ZCTA5_20"]:
+            if r["NAMELSAD_COUSUB_20"] != "County subdivisions not defined":
+                towns[r["GEOID_ZCTA5_20"]].append((int(r["AREALAND_PART"]), name(r["NAMELSAD_COUSUB_20"], geoid[2:5])))
+    return {z: [n for land, n in sorted(parts, reverse=True) if land or not any(l for l, _ in parts)]
+            for z, parts in sorted(towns.items())}
+
+
+def write_csv(path, header, rows):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(header)
+        w.writerows(rows)
