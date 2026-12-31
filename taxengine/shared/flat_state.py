@@ -1,6 +1,6 @@
 """A state whose sales tax rate is set in statute, with no rate files to read.
 
-Connecticut, Maine, Maryland, Massachusetts and DC set their rate in statute and have
+Connecticut, Maine, Maryland, Massachusetts, Mississippi and DC set their rate in statute and have
 no county or city sales taxes, so the rate lives in the state's __init__.py with the
 law it comes from, and the only lookup is whether a ZIP code is in the state:
 
