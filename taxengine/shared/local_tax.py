@@ -1,6 +1,6 @@
 """A local tax set by place, in a state whose rate is otherwise the same everywhere:
 Massachusetts towns' 0.75% meals excise, Pennsylvania's 1% in Allegheny County and 2% in
-Philadelphia, Virginia's and South Carolina's county taxes.
+Philadelphia, Virginia's, South Carolina's and Florida's county taxes.
 
 The state's folder holds two files (the rates file's name is given to LocalTax):
 
@@ -13,7 +13,8 @@ A place is a county subdivision (a city, town, borough or township) or a whole c
 named as the Census Bureau names it, optionally followed by ", <county>" where names repeat
 across counties ("Elizabeth township, Allegheny County"). reduced is the place's rate for
 the "reduced" categories (groceries), when it differs from rate; effective is the day the
-rate starts (always, when left out); jurisdiction names who levies the tax when it is not
+rate starts (always, when left out), and a place may have a row for each change (Florida's
+surtaxes start and end on set days); jurisdiction names who levies the tax when it is not
 the place itself ("Allegheny County").
 
 The place is the address's city when it names a place the ZIP reaches into (a ZIP can
@@ -53,9 +54,10 @@ class LocalTax:
         self.today = today
         with open(folder / rates, newline="", encoding="utf-8") as f:
             rows = list(csv.DictReader(f))
-        self.rates = {r["town"].lower(): (Decimal(r["rate"]), Decimal(r.get("reduced") or r["rate"]),
-                                          date.fromisoformat(r.get("effective") or "0001-01-01"))
-                      for r in rows}
+        self.rates = defaultdict(list)      # place -> [(effective, rate, reduced), ...] oldest first
+        for r in sorted(rows, key=lambda r: r.get("effective") or ""):
+            self.rates[r["town"].lower()].append((date.fromisoformat(r.get("effective") or "0001-01-01"),
+                                                  Decimal(r["rate"]), Decimal(r.get("reduced") or r["rate"])))
         self.levied_by = {r["town"].lower(): r.get("jurisdiction") or r["town"] for r in rows}
         with open(folder / "zip_towns.csv", newline="", encoding="utf-8") as f:
             self.zip_towns = {r["zip"]: r["towns"].split(";") for r in csv.DictReader(f)}
@@ -92,9 +94,12 @@ class LocalTax:
         return self.levied_by.get(town.lower(), town) if town else self.label
 
     def _rate(self, town, reduced=False):
-        rate, reduced_rate, effective = self.rates.get(town.lower(), (Decimal(0), Decimal(0), date.max))
-        if effective > self.today():
+        today = self.today()
+        started = [(rate, reduced_rate) for effective, rate, reduced_rate in self.rates.get(town.lower(), ())
+                   if effective <= today]
+        if not started:
             return Decimal(0)
+        rate, reduced_rate = started[-1]
         return reduced_rate if reduced else rate
 
 

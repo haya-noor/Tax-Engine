@@ -34,10 +34,11 @@ DEFAULT_RATES_DIR = Path(
 
 @dataclass(frozen=True)
 class SingleArticleCap:
-    """Tennessee's single article rule: local taxes apply only to the first local_cap of
-    each article's price, and a state single article tax of band_rate applies to the part
-    between local_cap and band_top. uncapped: product categories taxed in full by local
-    rates (e.g. digital products and services)."""
+    """A single article rule: local taxes apply only to the first local_cap of each
+    article's price, and a state single article tax of band_rate applies to the part
+    between local_cap and band_top (Tennessee; Florida's surtax has only the cap, so
+    band_top is local_cap). uncapped: product categories taxed in full by local rates
+    (e.g. digital products and services)."""
     local_cap: Decimal
     band_top: Decimal
     band_rate: Decimal
@@ -283,7 +284,7 @@ class TaxEngine:
             rate_version=row.version or self.rate_version, source=row.source)
 
     def single_article(self, state):
-        """The state's SingleArticleCap (Tennessee), or None."""
+        """The state's SingleArticleCap (Tennessee, Florida), or None."""
         return getattr(self.resolvers.get((state or "").upper()), "single_article", None)
 
     def calculate(self, zip_code, amount, state=None, address=None, reduced=False, articles=None, rate=None,
@@ -353,7 +354,7 @@ def _capped_layers(amount, layers, cap, articles):
     band = money(max(Decimal(0), min(per_article, cap.band_top) - cap.local_cap) * articles)
     out = [l if l.layer == "state" or local_base == amount else
            LayerTax(l.layer, l.rate, money(local_base * l.rate), l.jurisdiction, local_base) for l in layers]
-    if band:
+    if band and cap.band_rate:
         out.append(LayerTax("state", cap.band_rate, money(band * cap.band_rate), "", band, single_article=True))
     return out
 
