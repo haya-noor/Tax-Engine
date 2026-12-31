@@ -12,7 +12,7 @@ sales tax for each line, broken down by state, county, city and special district
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
   (SST) definitions, so they mean the same in every state. Washington, Ohio,
   Georgia, North Carolina, Indiana, Michigan, New Jersey, Wisconsin,
-  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine, Maryland, Massachusetts, Pennsylvania, Virginia, South Carolina, Florida, Missouri, Mississippi and the District of Columbia have rules so far.
+  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine, Maryland, Massachusetts, Pennsylvania, Virginia, South Carolina, Florida, Missouri, Mississippi, Illinois and the District of Columbia have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -166,7 +166,9 @@ a local meals excise by town; each keeps its places and their rates in its folde
 [taxengine/states/virginia/README.md](taxengine/states/virginia/README.md),
 [taxengine/states/south_carolina/README.md](taxengine/states/south_carolina/README.md),
 [taxengine/states/florida/README.md](taxengine/states/florida/README.md)
-and [taxengine/states/massachusetts/README.md](taxengine/states/massachusetts/README.md)). The SST
+and [taxengine/states/massachusetts/README.md](taxengine/states/massachusetts/README.md)). Illinois
+rates come by street address from its Department of Revenue's address file, made small by
+its `update_rates.py` (see [taxengine/states/illinois/README.md](taxengine/states/illinois/README.md)). The SST
 reader is shared, so another SST member state is a folder with a one-line
 `__init__.py` (`taxengine/shared/sst_state.py`) and its `taxability.csv`. There is
 no other rate table in the repo. For
@@ -228,7 +230,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
     taxengine/                the engine (no platform code)
       shared/                   what every state uses
         tax_calculator.py         rate lookup by ZIP and the tax calculation
-        rate_files.py             what every state's rate files use: CSV/zip reading, downloads, quarters
+        rate_files.py             what every state's rate files use: CSV, zip and spreadsheet reading, downloads, quarters
         sst_files.py              rates by address from Streamlined Sales Tax rate and boundary files
         sst_update.py             downloads an SST state's files each quarter
         sst_state.py              sets up an SST state from its code, name and FIPS number
@@ -261,6 +263,8 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         kansas/                   KS only, same shape as ohio/ (see its README.md)
         missouri/                 MO only, same shape as kansas/, from the state's own files (update_dor_files.py)
         mississippi/              MS only: same shape as connecticut/, groceries at 5%
+        illinois/                 IL only: rates by street address from the state's address file (update_rates.py),
+                                  with grocery and drug rates of their own
         south_dakota/             SD only, same shape as ohio/ (see its README.md)
         north_dakota/             ND only, same shape as ohio/ (see its README.md)
         vermont/                  VT only, same shape as ohio/ (see its README.md)

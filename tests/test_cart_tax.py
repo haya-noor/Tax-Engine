@@ -58,10 +58,10 @@ class WashingtonCartTest(unittest.TestCase):
 class StatesWithoutRulesTest(unittest.TestCase):
     def test_general_and_shipping_taxed_other_categories_refused(self):
         engine = TaxEngine(FIXTURES)
-        result = calculate_cart(engine, "60601", "IL", [CartLine("lamp", "100")], shipping="10")
-        self.assertEqual(result.total_tax, D("11.55"))          # 10.50 + 1.05
+        result = calculate_cart(engine, "88240", "NM", [CartLine("lamp", "100")], shipping="10")
+        self.assertEqual(result.total_tax, D("7.22"))           # 6.56 + 0.66
         with self.assertRaises(UnknownCategoryError):
-            calculate_cart(engine, "60601", "IL", [CartLine("bread", "5", category="food_and_food_ingredients")])
+            calculate_cart(engine, "88240", "NM", [CartLine("bread", "5", category="food_and_food_ingredients")])
 
 
 class WashingtonRuleFileTest(unittest.TestCase):

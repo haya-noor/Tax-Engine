@@ -49,8 +49,8 @@ class NoReducedRateError(LookupError):
     """A product rule asks for the reduced rate, but the rate source has none."""
 
 
-class NoMealsRateError(LookupError):
-    """A meals rate was asked for where the rate source has none."""
+class NoKindRateError(LookupError):
+    """A meals or drugs rate was asked for where the rate source has none."""
 
 
 class LocalTaxError(ValueError):
@@ -91,6 +91,9 @@ class RateRow:
     # The same place's rate for restaurant meals, where towns add a meals tax
     # (Massachusetts), as a RateRow; None where the source has none.
     meals: object = None
+    # The same place's rate for drugs and medical appliances, where they have a rate of
+    # their own with local taxes on it (Illinois), as a RateRow; None where the source has none.
+    drugs: object = None
 
 
 @dataclass(frozen=True)
@@ -288,16 +291,16 @@ class TaxEngine:
         return getattr(self.resolvers.get((state or "").upper()), "single_article", None)
 
     def calculate(self, zip_code, amount, state=None, address=None, reduced=False, articles=None, rate=None,
-                  meals=False):
+                  kind=None):
         """Tax on amount. Pass address (an Address) to use the street address where
         a resolver for that state is set up. reduced: use the place's reduced rate
         (a product rule of "reduced", e.g. groceries in Georgia). articles: how many
         single articles amount is for, in a state with a single article rule (Tennessee);
         None taxes the whole amount at every rate. rate: a state rate of the product's
         own in place of the general one (a product rule of "at 7.35%", e.g. meals in
-        Connecticut), for states with no local taxes. meals: use the place's meals rate,
-        the state rate plus its town's meals tax (a product rule of "meals", e.g. meals in
-        Massachusetts)."""
+        Connecticut), for states with no local taxes. kind: "meals" or "drugs", to use the
+        place's own rate for that kind of product (a product rule of "meals" or "drugs":
+        the state rate plus the town's meals tax in Massachusetts, Illinois's drug rate)."""
         amount = money(amount)
         if state and not self.collects_in(state):
             return untaxed(normalize_zip(zip_code), state.upper(), amount, self.rate_version)
@@ -307,10 +310,10 @@ class TaxEngine:
                 raise LocalTaxError(f"{row.state} ZIP {row.zip_code} has local taxes: a product rate of its "
                                     f"own can't replace them")
             row = replace(row, combined=rate, state_rate=rate)
-        if meals:
-            if row.meals is None:
-                raise NoMealsRateError(f"{row.state} has no meals rate for ZIP {row.zip_code} in its rate source")
-            row = row.meals
+        if kind:
+            if getattr(row, kind) is None:
+                raise NoKindRateError(f"{row.state} has no {kind} rate for ZIP {row.zip_code} in its rate source")
+            row = getattr(row, kind)
         if reduced:
             if row.reduced is None:
                 raise NoReducedRateError(f"{row.state} has no reduced rate for ZIP {row.zip_code} in its rate source")
