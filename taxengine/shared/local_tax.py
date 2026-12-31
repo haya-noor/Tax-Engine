@@ -1,6 +1,6 @@
 """A local tax set by place, in a state whose rate is otherwise the same everywhere:
 Massachusetts towns' 0.75% meals excise, Pennsylvania's 1% in Allegheny County and 2% in
-Philadelphia, Virginia's, South Carolina's and Florida's county taxes.
+Philadelphia, and the county and city taxes of Virginia, South Carolina, Florida and New York.
 
 The state's folder holds two files (the rates file's name is given to LocalTax):
 

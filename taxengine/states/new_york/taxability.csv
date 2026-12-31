@@ -1,0 +1,25 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category): 4% plus the county's or city's local tax (Publication 718)",https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,reduced under 110,"Clothing and shoes under $110 an item or pair pay no state tax, and no local tax in New York City and the counties that exempt them too; at $110 or more they pay the full rate (Publication 718-C)",https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf
+clothing_accessories,sst,20020,yes,"Handbags, jewelry, watches, umbrellas and wallets are not clothing, so they pay the full rate (Publication 718-C, TB-ST-530)",https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://www.tax.ny.gov/pdf/publications/sales/pub718c.pdf
+food_and_food_ingredients,sst,40030,no,Food sold by food stores is exempt (Tax Law 1115(a)(1)),https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/listings_of_taxable_and_exempt_food.htm
+candy,sst,40010,yes,Candy and confectionery are taxed,https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/listings_of_taxable_and_exempt_food.htm
+soft_drinks,sst,40050,yes,"Soft drinks, sodas and fruit drinks under 70% juice are taxed",https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/listings_of_taxable_and_exempt_food.htm
+bottled_water,sst,40060,yes,"Bottled water, flavored and vitamin waters included, is taxed",https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/listings_of_taxable_and_exempt_food.htm
+dietary_supplements,sst,40020,no,"Vitamins, minerals and other health supplements are exempt in any form; energy and sports drinks are not supplements, so tag them soft_drinks",https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/dietary_foods_and_health_supplements.htm
+prepared_food,sst,41000,yes,Hot and prepared meals are taxed,https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/listings_of_taxable_and_exempt_food.htm
+prescription_drugs,sst,51020,no,Drugs and medicines are exempt (Tax Law 1115(a)(3)),https://www.tax.ny.gov/pdf/publications/sales/pub750.pdf
+over_the_counter_drugs,sst,51130,no,"Drugs and medicines are exempt with or without a prescription (Tax Law 1115(a)(3))",https://www.tax.ny.gov/pdf/publications/sales/pub750.pdf
+digital_audio_visual_works,sst,31040,no,"Videos sold only as downloads are not tangible property, so they are not taxed (TSB-A-12(26)S)",https://www.tax.ny.gov/pdf/advisory_opinions/sales/a12_26s.pdf
+digital_audio_works,sst,31070,no,"Music sold only as downloads is not tangible property, so it is not taxed (TSB-A-12(26)S)",https://www.tax.ny.gov/pdf/advisory_opinions/sales/a12_26s.pdf
+digital_books,sst,31100,no,"E-books are not taxed (TSB-A-11(20)S)",https://www.tax.ny.gov/pdf/advisory_opinions/sales/a11_20s.pdf
+prewritten_software,sst,30040,yes,"Prewritten software is taxed however it is delivered (TB-ST-128)",https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/computer_software.htm
+prewritten_software_electronic,sst,30050,yes,"Prewritten software delivered electronically is taxed (TB-ST-128)",https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/computer_software.htm
+software_as_a_service,stripe,txcd_10103001,yes,"Prewritten software used by remote access is taxed (TB-ST-128)",https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/computer_software.htm
+software_as_a_service_business,stripe,txcd_10103001,yes,"SaaS for business use is prewritten software used by remote access: taxed (TB-ST-128)",https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/computer_software.htm
+software_as_a_service_personal,stripe,txcd_10103000,yes,"SaaS for personal use is prewritten software used by remote access: taxed (TB-ST-128)",https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/computer_software.htm
+digital_newspapers,stripe,txcd_10304000,no,"Electronic news services and periodicals are exempt up to a cap of $4,545 a sale from June 1 2026 to May 31 2027 (TSB-M-12(1)S)",https://www.tax.ny.gov/bus/st/exemption-enews-periodicals.htm
+printed_newspapers,state_law,Tax Law 1115(a)(5),no,Newspapers and periodicals are exempt,https://www.tax.ny.gov/pdf/publications/sales/pub750.pdf
+delivery_charges,sst,11010,with taxed goods,"One shipping charge on a bill with any taxed goods is taxed in full; shipping for only exempt goods is not taxed (TB-ST-838)",https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/shipping_and_delivery_charges.htm

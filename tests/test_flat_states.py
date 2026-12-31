@@ -6,7 +6,7 @@ from decimal import Decimal
 
 from taxengine import TaxEngine
 from taxengine.shared.flat_state import FlatState
-from taxengine.shared.tax_calculator import Address, LocalTaxError, UnknownZipError
+from taxengine.shared.tax_calculator import Address, LocalTaxError, UnknownZipError, money
 from taxengine.states import STATES
 
 FLAT = {code: s for code, s in STATES.items() if isinstance(s, FlatState)}
@@ -43,7 +43,8 @@ class EveryFlatStateTest(unittest.TestCase):
                     local = setup.local_tax.rate_for(towns[0])
                     result = engine.calculate(zip_code, "100", code)
                     self.assertEqual((result.combined_rate, result.region), (setup.rate + local, f"{towns[0]}, {setup.NAME}"))
-                    self.assertEqual(sum(l.tax for l in result.balanced_layers()), (setup.rate + local) * 100)
+                    # the layers add up to the tax, rounded to the cent (New York's 8 7/8% is $8.88 on $100)
+                    self.assertEqual(sum(l.tax for l in result.balanced_layers()), money((setup.rate + local) * 100))
 
     def test_a_rate_of_its_own_replaces_the_state_rate(self):
         for code, setup in NO_LOCAL.items():

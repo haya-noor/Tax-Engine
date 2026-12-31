@@ -100,11 +100,14 @@ def _tax_line(engine, zip_code, state, line_id, amount, category, address=None, 
         # (luxury goods in Connecticut: the whole price, not only the part over it).
         return LineTax(line_id, rule.category, True,
                        engine.calculate(zip_code, amount, state=state, address=address, rate=rule.rate))
-    if rule.taxable in ("yes", "reduced") + KINDS or rule.rate_over is not None:
+    if rule.taxable in ("yes", "reduced") + KINDS or rule.rate_over is not None or rule.reduced_under is not None:
+        # "reduced under 110": the reduced rate for an item priced under $110 (New York clothing)
+        reduced = rule.taxable == "reduced" or (rule.reduced_under is not None
+                                                and amount / (articles or 1) < rule.reduced_under)
         cap = engine.single_article(state)
         if not cap or rule.category in cap.uncapped:
             articles = None         # local rates on the whole amount (shipping, services, digital goods)
-        tax = engine.calculate(zip_code, amount, state=state, address=address, reduced=rule.taxable == "reduced",
+        tax = engine.calculate(zip_code, amount, state=state, address=address, reduced=reduced,
                                kind=rule.taxable if rule.taxable in KINDS else None,
                                articles=articles)
         return LineTax(line_id, rule.category, True, tax)
@@ -116,6 +119,13 @@ def _tax_shipping(engine, zip_code, state, shipping, results, address):
     rule = rule_for(engine.taxability, state, SHIPPING)
     if rule.taxable == "majority":
         return _tax_shipping_by_majority(engine, zip_code, state, shipping, results, address)
+    if rule.taxable == "with taxed goods" and not any(t.taxable and t.tax.combined_rate for t in results):
+        # Taxed in full with any taxed goods, as one charge on the bill (New York, TB-ST-838);
+        # goods at a rate of 0 (clothing under $110 in New York City) count as exempt
+        reason = "exempt: shipping for exempt goods"
+        return LineTax(SHIPPING, SHIPPING, False, untaxed(zip_code, state, shipping, engine.rate_version, reason))
+    if rule.taxable == "with taxed goods":
+        return LineTax(SHIPPING, SHIPPING, True, engine.calculate(zip_code, shipping, state=state, address=address))
     if rule.taxable != "proportional":
         return _tax_line(engine, zip_code, state, SHIPPING, shipping, SHIPPING, address)
     # Taxed in the same share as the goods, by price, at the full rate (goods at a
