@@ -12,7 +12,7 @@ sales tax for each line, broken down by state, county, city and special district
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
   (SST) definitions, so they mean the same in every state. Washington, Ohio,
   Georgia, North Carolina, Indiana, Michigan, New Jersey, Wisconsin,
-  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine, Maryland, Massachusetts, Pennsylvania, Virginia, South Carolina, Florida, Missouri and the District of Columbia have rules so far.
+  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine, Maryland, Massachusetts, Pennsylvania, Virginia, South Carolina, Florida, Missouri, Mississippi and the District of Columbia have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -157,7 +157,7 @@ North Carolina, Wisconsin, Minnesota, Utah, Arkansas, Tennessee, Nevada, Wyoming
 [taxengine/states/north_carolina/README.md](taxengine/states/north_carolina/README.md)).
 Indiana, Michigan, New Jersey, Rhode Island and Kentucky have one rate everywhere, so only their SST rate files are kept
 (`flat=True`; see [taxengine/states/indiana/README.md](taxengine/states/indiana/README.md)).
-Connecticut, Maine, Maryland, Massachusetts and DC are not SST members: each has one rate set in statute and no local
+Connecticut, Maine, Maryland, Massachusetts, Mississippi and DC are not SST members: each has one rate set in statute and no local
 taxes, so the rate is in its `__init__.py` with the law it comes from (`taxengine/shared/flat_state.py`;
 see [taxengine/states/connecticut/README.md](taxengine/states/connecticut/README.md)). Pennsylvania,
 Virginia, South Carolina and Florida work the same way, plus a local sales tax by county or city, and Massachusetts
@@ -260,6 +260,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         oklahoma/                 OK only, same shape as ohio/ (see its README.md)
         kansas/                   KS only, same shape as ohio/ (see its README.md)
         missouri/                 MO only, same shape as kansas/, from the state's own files (update_dor_files.py)
+        mississippi/              MS only: same shape as connecticut/, groceries at 5%
         south_dakota/             SD only, same shape as ohio/ (see its README.md)
         north_dakota/             ND only, same shape as ohio/ (see its README.md)
         vermont/                  VT only, same shape as ohio/ (see its README.md)
