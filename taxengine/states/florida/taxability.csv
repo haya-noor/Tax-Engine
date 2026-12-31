@@ -1,0 +1,25 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category; 6% state tax under Fla. Stat. 212.05, plus the county's surtax on the first $5,000 of each item)",https://www.floridarevenue.com/Forms_library/current/dr15dss_27.pdf
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed; Florida has no clothing exemption outside its sales tax holidays,https://www.flsenate.gov/Laws/Statutes/2026/212.08
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are taxed like other goods",https://www.flsenate.gov/Laws/Statutes/2026/212.08
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://www.flsenate.gov/Laws/Statutes/2026/212.08
+food_and_food_ingredients,sst,40030,no,"Food for home consumption is exempt (Fla. Stat. 212.08(1); Rule 12A-1.011(2))",https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-12A-1-011
+candy,sst,40010,yes,"Candy, gum and breath mints are taxed (Rule 12A-1.011(4))",https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-12A-1-011
+soft_drinks,sst,40050,yes,"Soft drinks, carbonated or not, are taxed (Rule 12A-1.011(5))",https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-12A-1-011
+bottled_water,sst,40060,no,"Plain drinking water in bottles is exempt; water with carbonation or flavor added is taxed, so tag that soft_drinks (Rule 12A-1.011(7))",https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-12A-1-011
+dietary_supplements,sst,40020,no,"Dietary supplements, including herbal supplements, and meal replacements are exempt food (Rule 12A-1.011(2)(a)12)",https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-12A-1-011
+prepared_food,sst,41000,yes,Prepared food is taxed (Fla. Stat. 212.08(1)(c)),https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-12A-1-011
+prescription_drugs,sst,51020,no,Prescription medicine is exempt (Fla. Stat. 212.08(2)(a)),https://www.flsenate.gov/Laws/Statutes/2026/212.08
+over_the_counter_drugs,sst,51130,no,"Common household remedies on the Department's list (DR-46NT) are exempt (Fla. Stat. 212.08(2)(a); Rule 12A-1.020(5)); cosmetics and toilet articles are not",https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-12A-1-020
+digital_audio_visual_works,sst,31040,no,"Movies and shows delivered electronically are not tangible goods, so not taxed; streaming pays Florida's separate communications services tax, which is not included",https://www.flsenate.gov/Laws/Statutes/2026/212.08
+digital_audio_works,sst,31070,no,"Music delivered electronically is not tangible goods, so not taxed",https://www.flsenate.gov/Laws/Statutes/2026/212.08
+digital_books,sst,31100,no,"E-books delivered electronically are not tangible goods, so not taxed",https://www.flsenate.gov/Laws/Statutes/2026/212.08
+prewritten_software,sst,30040,yes,Software on a disk or other tangible medium is taxed like other goods,https://www.flsenate.gov/Laws/Statutes/2026/212.08
+prewritten_software_electronic,sst,30050,no,"Software delivered electronically, with no tangible medium, is not taxed",https://www.flsenate.gov/Laws/Statutes/2026/212.08
+software_as_a_service,stripe,txcd_10103001,no,"Software used online is a service, which Florida does not tax",https://www.flsenate.gov/Laws/Statutes/2026/212.08
+software_as_a_service_business,stripe,txcd_10103001,no,"SaaS for business use: a service, not taxed",https://www.flsenate.gov/Laws/Statutes/2026/212.08
+software_as_a_service_personal,stripe,txcd_10103000,no,"SaaS for personal use: a service, not taxed",https://www.flsenate.gov/Laws/Statutes/2026/212.08
+digital_newspapers,stripe,txcd_10304000,no,Online newspaper subscriptions are not tangible goods and not taxed (TAA 22A-022),https://qas.floridarevenue.com/TaxLaw/Documents/22A-022.pdf
+printed_newspapers,state_law,Fla. Admin. Code 12A-1.008(1)(b)2,no,"Subscriptions delivered by mail are exempt; single copies and subscriptions delivered by carrier are taxed, so tag those general",https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-12A-1-008
+delivery_charges,sst,11010,proportional,"Delivery charges for taxed goods are taxed unless the buyer can avoid them, such as by picking up (Rule 12A-1.045), so they are taxed in the same share as the goods delivered (by price)",https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1277

@@ -18,7 +18,8 @@ every taxable sale (Pennsylvania's county taxes) and meals_tax when only meals p
 (Massachusetts towns). A lower state rate for some categories (the "reduced" rule) is
 reduced_rate, plus the place's own reduced rate in the local tax's file (groceries pay no
 state tax in Virginia and South Carolina, but 1% local in Virginia and 0% to 2% by county
-in South Carolina). taxengine/states/__init__.py then registers SETUP like any other state.
+in South Carolina). A cap on the local tax per item is single_article (Florida's surtax
+taxes only the first $5,000 of each item). taxengine/states/__init__.py then registers SETUP like any other state.
 """
 
 from datetime import date
@@ -39,12 +40,13 @@ class FlatState:
     local_tax: a LocalTax that places add to every taxable sale (Pennsylvania's counties).
     meals_tax: a LocalTax that places add to meals only (Massachusetts towns).
     reduced_rate: the state rate for "reduced" categories; places add their reduced rate.
+    single_article: a SingleArticleCap on the local tax per item (Florida), or None.
     zip_prefixes: the ZIP code prefixes USPS gives the state ("06" for Connecticut).
     extra_zips: ZIPs with another state's prefix that reach into this one (Census ZCTAs);
     other_zips: ZIPs with this state's prefix that lie wholly in another state."""
 
     def __init__(self, code, name, rate, folder, zip_prefixes, source, extra_zips=(), other_zips=(),
-                 rate_changes=(), local_tax=None, meals_tax=None, reduced_rate=None):
+                 rate_changes=(), local_tax=None, meals_tax=None, reduced_rate=None, single_article=None):
         self.STATE = code
         self.NAME = name
         self.TAXABILITY_FILE = Path(folder) / "taxability.csv"
@@ -54,6 +56,7 @@ class FlatState:
         self.local_tax = local_tax
         self.meals_tax = meals_tax
         self.reduced_rate = None if reduced_rate is None else Decimal(reduced_rate)
+        self.single_article = single_article
         self.source = source
         self.zip_prefixes = tuple(zip_prefixes)
         self.extra_zips = frozenset(extra_zips)
@@ -84,6 +87,7 @@ class FlatResolver:
 
     def __init__(self, state):
         self.state = state
+        self.single_article = state.single_article
 
     def resolve(self, address):
         zip5 = split_zip(address.zip_code)[0]

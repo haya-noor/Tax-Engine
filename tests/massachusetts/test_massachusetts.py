@@ -71,7 +71,7 @@ class LocalMealsTaxTest(unittest.TestCase):
 
     def test_a_town_that_adopts_it_later_charges_it_from_that_day(self):
         meals = massachusetts.meals_tax
-        with mock.patch.dict(meals.rates, {"chesterfield": (D("0.0075"), D("0.0075"), date(2027, 1, 1))}):
+        with mock.patch.dict(meals.rates, {"chesterfield": [(date(2027, 1, 1), D("0.0075"), D("0.0075"))]}):
             with mock.patch.object(meals, "today", lambda: date(2026, 12, 31)):
                 self.assertEqual(self.meal("01012").total_tax, D("6.25"))
             with mock.patch.object(meals, "today", lambda: date(2027, 1, 1)):
