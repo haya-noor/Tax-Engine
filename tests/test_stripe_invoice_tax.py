@@ -381,7 +381,7 @@ class InvoiceRecordTest(unittest.TestCase):
         fake = FakeStripe(chicago_invoice(), [{"id": "il_1", "amount": 5000, "description": "Lamp"}])
         add_tax_to_invoice(fake, TaxEngine(FIXTURES, collect_in={"MA"}), "in_1")
         self.assertEqual(fake.invoice["metadata"]["tax_engine_note"],
-                         "Not taxed: the app isn't set to collect tax in IL (App settings).")
+                         "Not taxed: the app isn't set to collect tax in Illinois (App settings).")
 
     def test_note_is_removed_once_every_line_is_taxed(self):
         fake = self.seattle([{"id": "il_1", "amount": 500, "description": "Bread",

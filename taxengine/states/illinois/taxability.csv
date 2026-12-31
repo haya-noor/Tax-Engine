@@ -1,0 +1,25 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category): 6.25% plus the local taxes where they are shipped, the general merchandise rate",https://tax.illinois.gov/research/taxinformation/sales/rot.html
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are general merchandise; Illinois has no clothing exemption,https://tax.illinois.gov/research/taxinformation/sales/rot.html
+clothing_accessories,sst,20020,yes,"Handbags, luggage, umbrellas, wallets and watches are general merchandise",https://tax.illinois.gov/research/taxinformation/sales/rot.html
+jewelry,stripe,txcd_30060007,yes,Jewelry is general merchandise,https://tax.illinois.gov/research/taxinformation/sales/rot.html
+food_and_food_ingredients,sst,40030,reduced,"Groceries, food to be eaten away from where it is sold, pay no state tax since January 1 2026; only the 1% local grocery tax where a city or county has one, and the transit district taxes on groceries (RTA, Metro East)",https://tax.illinois.gov/research/publications/pio-115.html
+candy,sst,40010,yes,"Candy is left out of groceries, so it is general merchandise",https://tax.illinois.gov/research/publications/pio-115.html
+soft_drinks,sst,40050,yes,"Soft drinks are left out of groceries, so they are general merchandise",https://tax.illinois.gov/research/publications/pio-115.html
+bottled_water,sst,40060,reduced,"Water is not a soft drink, so it is a grocery: no state tax, local grocery taxes only",https://tax.illinois.gov/research/publications/pio-115.html
+dietary_supplements,sst,40020,reduced,Vitamins and supplements whose labels make no medical claim are groceries; tag ones that claim to treat or relieve a condition over_the_counter_drugs,https://tax.illinois.gov/research/publications/pio-115.html
+prepared_food,sst,41000,yes,Hot food and food prepared to be eaten at once are general merchandise,https://tax.illinois.gov/research/publications/pio-115.html
+prescription_drugs,sst,51020,drugs,Prescription drugs are qualifying drugs: 1% state plus the local taxes on them,https://tax.illinois.gov/research/publications/pio-115.html
+over_the_counter_drugs,sst,51130,drugs,Nonprescription medicines are qualifying drugs: 1% state plus the local taxes on them; grooming and hygiene products are general merchandise,https://tax.illinois.gov/research/taxinformation/sales/rot.html
+digital_audio_visual_works,sst,31040,no,"Movies and shows delivered electronically are intangibles, not taxed (86 Ill. Adm. Code 130.2105); Chicago's amusement tax is not a sales tax",https://ilga.gov/ftp/JCAR/AdminCode/086/086001300S21050R.html
+digital_audio_works,sst,31070,no,"Music delivered electronically is an intangible, not taxed (86 Ill. Adm. Code 130.2105)",https://ilga.gov/ftp/JCAR/AdminCode/086/086001300S21050R.html
+digital_books,sst,31100,no,"E-books are intangibles, not taxed (86 Ill. Adm. Code 130.2105)",https://ilga.gov/ftp/JCAR/AdminCode/086/086001300S21050R.html
+prewritten_software,sst,30040,yes,Canned software is tangible property however it is delivered (86 Ill. Adm. Code 130.1935),https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-86-SS-130.1935
+prewritten_software_electronic,sst,30050,yes,"Downloaded canned software is taxed like software on a disk (86 Ill. Adm. Code 130.1935), unless its license meets the rule's five tests",https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-86-SS-130.1935
+software_as_a_service,stripe,txcd_10103001,no,Software used only online and never downloaded is not taxed (86 Ill. Adm. Code 130.1935(a)(3)); Chicago's lease tax is not a sales tax,https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-86-SS-130.1935
+software_as_a_service_business,stripe,txcd_10103001,no,"SaaS for business use, never downloaded: not taxed (86 Ill. Adm. Code 130.1935(a)(3))",https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-86-SS-130.1935
+software_as_a_service_personal,stripe,txcd_10103000,no,"SaaS for personal use, never downloaded: not taxed (86 Ill. Adm. Code 130.1935(a)(3))",https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-86-SS-130.1935
+digital_newspapers,stripe,txcd_10304000,no,"Downloaded newspapers and magazines are intangibles, not taxed (86 Ill. Adm. Code 130.2105)",https://ilga.gov/ftp/JCAR/AdminCode/086/086001300S21050R.html
+printed_newspapers,state_law,86 Ill. Adm. Code 130.2105,no,Newspapers and magazines printed on newsprint at least twice a year are exempt (the newsprint and ink exemption),https://ilga.gov/ftp/JCAR/AdminCode/086/086001300S21050R.html
+delivery_charges,sst,11010,majority,"Shipping the buyer can't avoid is part of the sale (86 Ill. Adm. Code 130.415): exempt when the exempt goods cost more than the taxed ones, else taxed in full at the rate of the goods that cost the most",https://www.ilga.gov/ftp/JCAR/AdminCode/086/086001300D04150R.html

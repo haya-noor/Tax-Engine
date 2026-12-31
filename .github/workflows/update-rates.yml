@@ -154,6 +154,12 @@ jobs:
             command: python -m taxengine.states.missouri.update_dor_files
             folder: taxengine/states/missouri/sst-files/
             source: the Missouri Department of Revenue (https://dor.mo.gov/taxation/business/tax-types/sales-use/)
+          - state: IL
+            name: Illinois
+            command: python -m taxengine.states.illinois.update_rates
+            folder: taxengine/states/illinois/
+            source: the Illinois Department of Revenue (https://tax.illinois.gov/research/taxrates/machine-readable-file-address-specific.html)
+            note: Illinois's files hold one period's rates, used as soon as they are merged, so merge this on the day they start (January 1 or July 1).
     steps:
       - uses: actions/checkout@v4
 
@@ -181,7 +187,7 @@ jobs:
             cat "$RUNNER_TEMP/summary.txt"
             echo '```'
             echo
-            echo "Each quarter's files apply from the day that quarter starts, so this is safe to merge early."
+            echo "${{ matrix.note || 'Each quarter''s files apply from the day that quarter starts, so this is safe to merge early.' }}"
           } > "$RUNNER_TEMP/body.md"
 
       - name: Open a pull request if anything changed

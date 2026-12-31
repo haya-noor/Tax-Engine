@@ -22,7 +22,8 @@ GENERAL = "general"
 NONTAXABLE = "nontaxable"
 SHIPPING = "delivery_charges"
 BASES = ("sst", "stripe", "state_law")
-TAXABLE_VALUES = ("yes", "no", "reduced", "meals", "proportional")
+KINDS = ("meals", "drugs")     # products with a rate of their own at each place (RateRow.meals, .drugs)
+TAXABLE_VALUES = ("yes", "no", "reduced", "proportional", "majority") + KINDS
 EXEMPT_UP_TO = re.compile(r"above (\d+(?:\.\d+)?)")   # "above 250": only the part of each item's price over $250
 AT_RATE = re.compile(r"at (\d+(?:\.\d+)?)%(?: over (\d+(?:\.\d+)?))?")
 # "at 7.35%": taxed at a rate of its own; "at 7.75% over 1000": the whole price of an item
@@ -42,10 +43,13 @@ class Rule:
     category: str
     taxable: str        # "yes", "no", "reduced" (the state's lower rate, e.g. for groceries),
                         # "meals" (the state rate plus the town's meals tax, e.g. Massachusetts),
+                        # "drugs" (the place's rate for drugs and medical appliances, Illinois),
                         # "above <amount>" (only the part of each item's price over amount, e.g.
                         # clothing in Rhode Island), "at <percent>%" (a rate of its own, e.g.
                         # meals in Connecticut), "at <percent>% over <amount>" (that rate on the
                         # whole price of an item over amount, e.g. luxury goods in Connecticut), or for delivery charges "proportional"
+                        # (taxed in the share of taxed goods) or "majority" (taxed in full or
+                        # not at all, as most of the goods are: Illinois)
     description: str
     source: str
     basis: str = ""     # where the category is defined: sst, stripe or state_law

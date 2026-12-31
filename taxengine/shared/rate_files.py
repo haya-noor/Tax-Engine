@@ -1,4 +1,4 @@
-"""Helpers every state's rate files use: reading and writing CSVs (plain or zipped),
+"""Helpers every state's rate files use: reading and writing CSVs (plain or zipped) and spreadsheets,
 downloading, quarters, and picking the files in effect on a day.
 
 States publish rates quarterly (Washington's DOR, the SST files for Ohio and other
@@ -8,12 +8,15 @@ SST states). Each state's own code only knows its file layout; the plumbing is h
 import csv
 import gzip
 import io
+import re
 import urllib.request
 import zipfile
 from datetime import date
 from pathlib import Path
+from xml.etree import ElementTree
 
 USER_AGENT = "tax-engine-rate-update/1.0"
+XLSX = {"x": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
 
 # ------------------------------------------------------------------ reading
@@ -61,6 +64,25 @@ def dict_rows(source, columns, header_marker):
     for row in rows:
         if row:
             yield dict(zip(keys, (c.strip() for c in row)))
+
+
+def xlsx_rows(path):
+    """The first sheet's rows as lists of strings (no spreadsheet library needed)."""
+    with zipfile.ZipFile(path) as z:
+        strings = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            for si in ElementTree.fromstring(z.read("xl/sharedStrings.xml")).findall("x:si", XLSX):
+                strings.append("".join(t.text or "" for t in si.iter(f"{{{XLSX['x']}}}t")))
+        sheet = ElementTree.fromstring(z.read("xl/worksheets/sheet1.xml"))
+    for row in sheet.iter(f"{{{XLSX['x']}}}row"):
+        cells = {}
+        for c in row.findall("x:c", XLSX):
+            col = re.match(r"[A-Z]+", c.get("r")).group()
+            index = sum((ord(ch) - 64) * 26 ** i for i, ch in enumerate(reversed(col))) - 1
+            v = c.find("x:v", XLSX)
+            text = c.findtext("x:is/x:t", "", XLSX) if c.get("t") == "inlineStr" else (v.text if v is not None else "")
+            cells[index] = strings[int(text)] if c.get("t") == "s" else text or ""
+        yield [cells.get(i, "") for i in range(max(cells, default=-1) + 1)]
 
 
 def open_text(path, mode="r"):
