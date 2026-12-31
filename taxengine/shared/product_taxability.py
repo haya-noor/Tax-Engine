@@ -28,6 +28,9 @@ EXEMPT_UP_TO = re.compile(r"above (\d+(?:\.\d+)?)")   # "above 250": only the pa
 AT_RATE = re.compile(r"at (\d+(?:\.\d+)?)%(?: over (\d+(?:\.\d+)?))?")
 # "at 7.35%": taxed at a rate of its own; "at 7.75% over 1000": the whole price of an item
 # over $1,000 is taxed at 7.75%, and an item at or under $1,000 at the general rate
+TAXED_SHARE = re.compile(r"on (\d+(?:\.\d+)?)%")
+# "on 80%": taxed at the full rate on 80% of the price (information services in Texas,
+# which exempts 20% of their price)
 REDUCED_UNDER = re.compile(r"reduced under (\d+(?:\.\d+)?)")
 # "reduced under 110": an item priced under $110 is taxed at the reduced rate, and one at
 # or over $110 at the general rate (clothing in New York)
@@ -55,7 +58,8 @@ class Rule:
                         # not at all, as most of the goods are: Illinois) or "with taxed goods"
                         # (taxed in full when any of the goods are: New York), or "reduced under
                         # <amount>" (the reduced rate for an item priced under amount, e.g.
-                        # clothing under $110 in New York)
+                        # clothing under $110 in New York), or "on <percent>%" (the full rate on
+                        # that share of the price, e.g. information services on 80% in Texas)
     description: str
     source: str
     basis: str = ""     # where the category is defined: sst, stripe or state_law
@@ -66,6 +70,12 @@ class Rule:
         """For an "above <amount>" rule, the per-item amount that is exempt (a Decimal); else None."""
         m = EXEMPT_UP_TO.fullmatch(self.taxable)
         return Decimal(m.group(1)) if m else None
+
+    @property
+    def taxed_share(self):
+        """For an "on <percent>%" rule, the share of the price taxed (Decimal("0.8")); else None."""
+        m = TAXED_SHARE.fullmatch(self.taxable)
+        return Decimal(m.group(1)) / 100 if m else None
 
     @property
     def reduced_under(self):
@@ -106,10 +116,11 @@ def load_taxability(files):
                 taxable = rec["taxable"].strip().lower()
                 if taxable not in TAXABLE_VALUES and not (EXEMPT_UP_TO.fullmatch(taxable)
                                                           or AT_RATE.fullmatch(taxable)
-                                                          or REDUCED_UNDER.fullmatch(taxable)):
+                                                          or REDUCED_UNDER.fullmatch(taxable)
+                                                          or TAXED_SHARE.fullmatch(taxable)):
                     raise ValueError(f"{path}: taxable must be one of {', '.join(TAXABLE_VALUES)}, "
                                      f"'above <amount>', 'at <percent>%', 'at <percent>% over <amount>' "
-                                     f"or 'reduced under <amount>', not {taxable!r}")
+                                     f"'reduced under <amount>' or 'on <percent>%', not {taxable!r}")
                 basis = rec["basis"].strip()
                 if basis not in BASES:
                     raise ValueError(f"{path}: basis must be one of {', '.join(BASES)}, not {basis!r}")
