@@ -71,7 +71,8 @@ def calculate_cart(engine, zip_code, state, lines, shipping=0, address=None):
     shipping_tax = None
     shipping = money(shipping)
     if shipping:
-        shipping_tax = _tax_shipping(engine, zip_code, state, shipping, results, address)
+        prices = [line.net for line in lines]       # shipping follows the goods by price, not taxed amount
+        shipping_tax = _tax_shipping(engine, zip_code, state, shipping, list(zip(prices, results)), address)
 
     all_taxes = results + ([shipping_tax] if shipping_tax else [])
     return CartResult(
@@ -95,6 +96,10 @@ def _tax_line(engine, zip_code, state, line_id, amount, category, address=None, 
             reason = f"exempt: {rule.category} up to ${threshold} an item"
             return LineTax(line_id, rule.category, False, untaxed(zip_code, state, amount, engine.rate_version, reason))
         return LineTax(line_id, rule.category, True, engine.calculate(zip_code, taxed_part, state=state, address=address))
+    if rule.taxed_share is not None:
+        # The full rate on a share of the price (Texas taxes information services on 80%).
+        return LineTax(line_id, rule.category, True,
+                       engine.calculate(zip_code, money(amount * rule.taxed_share), state=state, address=address))
     if rule.rate is not None and (rule.rate_over is None or amount / (articles or 1) > rule.rate_over):
         # A rate of the category's own (meals in Connecticut), or for an item over a price
         # (luxury goods in Connecticut: the whole price, not only the part over it).
@@ -116,10 +121,11 @@ def _tax_line(engine, zip_code, state, line_id, amount, category, address=None, 
 
 
 def _tax_shipping(engine, zip_code, state, shipping, results, address):
+    """results: (price, LineTax) for each line."""
     rule = rule_for(engine.taxability, state, SHIPPING)
     if rule.taxable == "majority":
         return _tax_shipping_by_majority(engine, zip_code, state, shipping, results, address)
-    if rule.taxable == "with taxed goods" and not any(t.taxable and t.tax.combined_rate for t in results):
+    if rule.taxable == "with taxed goods" and not any(t.taxable and t.tax.combined_rate for _, t in results):
         # Taxed in full with any taxed goods, as one charge on the bill (New York, TB-ST-838);
         # goods at a rate of 0 (clothing under $110 in New York City) count as exempt
         reason = "exempt: shipping for exempt goods"
@@ -130,8 +136,8 @@ def _tax_shipping(engine, zip_code, state, shipping, results, address):
         return _tax_line(engine, zip_code, state, SHIPPING, shipping, SHIPPING, address)
     # Taxed in the same share as the goods, by price, at the full rate (goods at a
     # reduced rate count as taxed, so shipping is never under-taxed).
-    goods = sum((t.tax.amount for t in results), money(0))
-    taxable_goods = sum((t.tax.amount for t in results if t.taxable), money(0))
+    goods = sum((price for price, _ in results), money(0))
+    taxable_goods = sum((price for price, t in results if t.taxable), money(0))
     share = taxable_goods / goods if goods > 0 else Decimal(0)
     taxable_part = money(shipping * share)
     if not taxable_part:
@@ -146,9 +152,9 @@ def _tax_shipping_by_majority(engine, zip_code, state, shipping, results, addres
     rate of the goods that cost the most (the general rate unless goods at another rate,
     such as groceries, cost more than those at the general rate)."""
     by_rule = {}
-    for t in results:
+    for price, t in results:
         taxable = rule_for(engine.taxability, state, t.category).taxable if t.taxable else "no"
-        by_rule[taxable] = by_rule.get(taxable, money(0)) + t.tax.amount
+        by_rule[taxable] = by_rule.get(taxable, money(0)) + price
     exempt = by_rule.pop("no", money(0))
     if not by_rule or exempt > sum(by_rule.values()):
         reason = "exempt: shipping for mostly exempt goods"

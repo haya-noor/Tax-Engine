@@ -10,7 +10,7 @@ from taxengine.shared.tax_calculator import Address, LocalTaxError, UnknownZipEr
 from taxengine.states import STATES
 
 FLAT = {code: s for code, s in STATES.items() if isinstance(s, FlatState)}
-NO_LOCAL = {code: s for code, s in FLAT.items() if s.local_tax is None}
+NO_LOCAL = {code: s for code, s in FLAT.items() if s.local_tax is None and s.statewide_local is None}
 
 
 class EveryFlatStateTest(unittest.TestCase):

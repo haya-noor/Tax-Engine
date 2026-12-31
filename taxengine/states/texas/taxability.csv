@@ -1,0 +1,25 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category): 6.25% plus the 1.75% single local use tax rate a remote seller can elect",https://comptroller.texas.gov/taxes/sales/remote-sellers.php
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed except during the sales tax holiday in August,https://comptroller.texas.gov/taxes/sales/remote-sellers.php
+clothing_accessories,sst,20020,yes,"Handbags, luggage, umbrellas, wallets and watches are taxed",https://comptroller.texas.gov/taxes/sales/remote-sellers.php
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed,https://comptroller.texas.gov/taxes/sales/remote-sellers.php
+food_and_food_ingredients,sst,40030,no,Food for home use is exempt (Tax Code 151.314),https://comptroller.texas.gov/taxes/publications/96-280.php
+candy,sst,40010,yes,Candy is taxed,https://comptroller.texas.gov/taxes/publications/96-280.php
+soft_drinks,sst,40050,yes,"Soft drinks, sweetened drinks and sports drinks are taxed",https://comptroller.texas.gov/taxes/publications/96-280.php
+bottled_water,sst,40060,no,"Unflavored water, mineral, spring and sparkling included, is exempt; tag flavored water soft_drinks",https://comptroller.texas.gov/taxes/publications/96-280.php
+dietary_supplements,sst,40020,no,"Dietary supplements labeled as supplements, or with a Supplement Facts panel, are exempt",https://comptroller.texas.gov/taxes/publications/94-155.php
+prepared_food,sst,41000,yes,"Hot food, sandwiches and other ready-to-eat food are taxed",https://comptroller.texas.gov/taxes/publications/96-280.php
+prescription_drugs,sst,51020,no,Prescription drugs are exempt (Tax Code 151.313),https://comptroller.texas.gov/taxes/publications/94-155.php
+over_the_counter_drugs,sst,51130,no,Nonprescription drugs with a Drug Facts panel are exempt (Tax Code 151.313),https://comptroller.texas.gov/taxes/publications/94-155.php
+digital_audio_visual_works,sst,31040,yes,"Downloaded movies and shows are taxed like the physical goods; streaming video is not, from January 11 2027 (Rule 3.313)",https://star.comptroller.texas.gov/view/201907012L
+digital_audio_works,sst,31070,yes,Downloaded music is taxed like the physical goods (Letter Ruling 201907012L),https://star.comptroller.texas.gov/view/201907012L
+digital_books,sst,31100,yes,E-books are taxed like printed books,https://star.comptroller.texas.gov/view/201907012L
+prewritten_software,sst,30040,yes,Software on a disk or other medium is taxed on its whole price (Rule 3.308),https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-3-308
+prewritten_software_electronic,sst,30050,yes,Downloaded software is taxed on its whole price (Rule 3.308),https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-3-308
+software_as_a_service,stripe,txcd_10103001,no,"Software used online is a hosted technology service, not a taxable data processing service, from January 11 2027 (Rule 3.308 as amended; before that it was taxed on 80%)",https://comptroller.texas.gov/about/media-center/news/20261223-comptroller-huffines-announces-adoption-of-tax-rule-amendments-clarifying-manufacturing-exemptions-technology-services-and-streaming-services-1797977542406
+software_as_a_service_business,stripe,txcd_10103001,no,"SaaS for business use: not taxed from January 11 2027 (Rule 3.308 as amended)",https://comptroller.texas.gov/about/media-center/news/20261223-comptroller-huffines-announces-adoption-of-tax-rule-amendments-clarifying-manufacturing-exemptions-technology-services-and-streaming-services-1797977542406
+software_as_a_service_personal,stripe,txcd_10103000,no,"SaaS for personal use: not taxed from January 11 2027 (Rule 3.308 as amended)",https://comptroller.texas.gov/about/media-center/news/20261223-comptroller-huffines-announces-adoption-of-tax-rule-amendments-clarifying-manufacturing-exemptions-technology-services-and-streaming-services-1797977542406
+digital_newspapers,stripe,txcd_10304000,on 80%,"News delivered electronically is an information service, taxed on 80% of its price (Tax Code 151.351, Rule 3.342)",https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-3-342
+printed_newspapers,state_law,Tax Code 151.319,no,"Newspapers printed on newsprint, published at least every four weeks and costing $3 a day or less on average, are exempt",https://comptroller.texas.gov/taxes/publications/96-280.php
+delivery_charges,sst,11010,proportional,"Shipping is part of the price of taxed goods; with exempt goods on the same shipment, only the share for the taxed goods is taxed (Rule 3.303)",https://www.law.cornell.edu/regulations/texas/34-Tex-Admin-Code-SS-3-303
