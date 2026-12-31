@@ -15,7 +15,9 @@ A rate the law has already set to change on a date is listed with rate_changes
 with a rate of their own (meals in Connecticut) say so in taxability.csv ("at 7.35%").
 A local tax set by place (taxengine/shared/local_tax.py) is local_tax when it applies to
 every taxable sale (Pennsylvania's county taxes) and meals_tax when only meals pay it
-(Massachusetts towns). taxengine/states/__init__.py then registers SETUP like any other state.
+(Massachusetts towns). A lower rate for some categories (the "reduced" rule) is
+reduced_rate, a (state, local) pair the same in every place (Virginia groceries: no state
+tax and 1% local). taxengine/states/__init__.py then registers SETUP like any other state.
 """
 
 from datetime import date
@@ -35,12 +37,13 @@ class FlatState:
     rate_changes: (ISO date, rate) pairs for changes already in law; each applies from its date.
     local_tax: a LocalTax that places add to every taxable sale (Pennsylvania's counties).
     meals_tax: a LocalTax that places add to meals only (Massachusetts towns).
+    reduced_rate: (state rate, local rate) for "reduced" categories, in every place.
     zip_prefixes: the ZIP code prefixes USPS gives the state ("06" for Connecticut).
     extra_zips: ZIPs with another state's prefix that reach into this one (Census ZCTAs);
     other_zips: ZIPs with this state's prefix that lie wholly in another state."""
 
     def __init__(self, code, name, rate, folder, zip_prefixes, source, extra_zips=(), other_zips=(),
-                 rate_changes=(), local_tax=None, meals_tax=None):
+                 rate_changes=(), local_tax=None, meals_tax=None, reduced_rate=None):
         self.STATE = code
         self.NAME = name
         self.TAXABILITY_FILE = Path(folder) / "taxability.csv"
@@ -49,6 +52,7 @@ class FlatState:
         self.today = date.today      # tests replace it to check a rate change
         self.local_tax = local_tax
         self.meals_tax = meals_tax
+        self.reduced_rate = tuple(Decimal(r) for r in reduced_rate) if reduced_rate else None
         self.source = source
         self.zip_prefixes = tuple(zip_prefixes)
         self.extra_zips = frozenset(extra_zips)
@@ -101,6 +105,13 @@ class FlatResolver:
         local = self.state.local_tax
         if local is not None:
             row = self._with_local(row, local, zip5, address.city)
+        if self.state.reduced_rate:
+            # The local part goes on the local tax's layer, named for the same place.
+            state_part, local_part = self.state.reduced_rate
+            layers = dict(county_rate=Decimal(0), city_rate=Decimal(0), special_rate=Decimal(0))
+            layers[f"{local.level if local else 'county'}_rate"] = local_part
+            row = replace(row, reduced=replace(row, combined=state_part + local_part, state_rate=state_part,
+                                               jurisdictions=row.jurisdictions[:1], **layers))
         meals = self.state.meals_tax
         if meals is None:
             return row
