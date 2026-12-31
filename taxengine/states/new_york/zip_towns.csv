@@ -1,0 +1,1827 @@
+zip,towns
+06390,Suffolk County
+10001,New York City
+10002,New York City
+10003,New York City
+10004,New York City
+10005,New York City
+10006,New York City
+10007,New York City
+10009,New York City
+10010,New York City
+10011,New York City
+10012,New York City
+10013,New York City
+10014,New York City
+10016,New York City
+10017,New York City
+10018,New York City
+10019,New York City
+10020,New York City
+10021,New York City
+10022,New York City
+10023,New York City
+10024,New York City
+10025,New York City
+10026,New York City
+10027,New York City
+10028,New York City
+10029,New York City
+10030,New York City
+10031,New York City
+10032,New York City
+10033,New York City
+10034,New York City
+10035,New York City
+10036,New York City
+10037,New York City
+10038,New York City
+10039,New York City
+10040,New York City
+10044,New York City
+10065,New York City
+10069,New York City
+10075,New York City
+10103,New York City
+10110,New York City
+10111,New York City
+10112,New York City
+10115,New York City
+10119,New York City
+10128,New York City
+10152,New York City
+10153,New York City
+10154,New York City
+10162,New York City
+10165,New York City
+10167,New York City
+10168,New York City
+10169,New York City
+10170,New York City
+10171,New York City
+10172,New York City
+10173,New York City
+10174,New York City
+10177,New York City
+10199,New York City
+10271,New York City
+10278,New York City
+10279,New York City
+10280,New York City
+10282,New York City
+10301,New York City
+10302,New York City
+10303,New York City
+10304,New York City
+10305,New York City
+10306,New York City
+10307,New York City
+10308,New York City
+10309,New York City
+10310,New York City
+10311,New York City
+10312,New York City
+10314,New York City
+10451,New York City
+10452,New York City
+10453,New York City
+10454,New York City
+10455,New York City
+10456,New York City
+10457,New York City
+10458,New York City
+10459,New York City
+10460,New York City
+10461,New York City
+10462,New York City
+10463,New York City
+10464,New York City
+10465,New York City
+10466,New York City
+10467,New York City
+10468,New York City
+10469,New York City
+10470,New York City;Yonkers city
+10471,New York City
+10472,New York City
+10473,New York City
+10474,New York City
+10475,New York City
+10501,Westchester County
+10502,Westchester County
+10503,Westchester County
+10504,Westchester County
+10505,Westchester County
+10506,Westchester County
+10507,Westchester County
+10509,Putnam County;Westchester County
+10510,Westchester County
+10511,Westchester County
+10512,Putnam County;Dutchess County
+10514,Westchester County
+10516,Putnam County
+10517,Westchester County
+10518,Westchester County
+10519,Westchester County
+10520,Westchester County
+10522,Westchester County
+10523,Westchester County
+10524,Putnam County
+10526,Westchester County
+10527,Westchester County
+10528,Westchester County
+10530,Westchester County
+10532,Westchester County
+10533,Westchester County
+10535,Westchester County
+10536,Westchester County
+10537,Putnam County;Westchester County
+10538,Westchester County;New Rochelle city
+10540,Westchester County
+10541,Putnam County;Westchester County
+10542,Putnam County
+10543,Westchester County
+10545,Westchester County
+10546,Westchester County
+10547,Westchester County
+10548,Westchester County
+10549,Westchester County
+10550,Mount Vernon city;New York City
+10552,Mount Vernon city;Westchester County
+10553,Mount Vernon city;Westchester County
+10560,Westchester County
+10562,Westchester County
+10566,Westchester County
+10567,Westchester County
+10570,Westchester County
+10573,Westchester County
+10576,Westchester County
+10577,Westchester County
+10578,Westchester County
+10579,Putnam County
+10580,Westchester County
+10583,Westchester County;New Rochelle city;Yonkers city
+10588,Westchester County;Putnam County
+10589,Westchester County
+10590,Westchester County
+10591,Westchester County
+10594,Westchester County
+10595,Westchester County
+10596,Westchester County
+10597,Westchester County
+10598,Westchester County
+10601,White Plains city
+10603,Westchester County;White Plains city
+10604,Westchester County;White Plains city
+10605,White Plains city;Westchester County
+10606,White Plains city;Westchester County
+10607,Westchester County;White Plains city
+10701,Yonkers city;Westchester County
+10703,Yonkers city
+10704,Yonkers city
+10705,Yonkers city
+10706,Westchester County
+10707,Yonkers city;Westchester County
+10708,Westchester County;Yonkers city;Mount Vernon city
+10709,Westchester County;New Rochelle city
+10710,Yonkers city;Westchester County
+10801,New Rochelle city;Westchester County
+10803,Westchester County;New York City;New Rochelle city;Mount Vernon city
+10804,New Rochelle city
+10805,New Rochelle city
+10901,Rockland County
+10910,Orange County
+10911,Rockland County
+10913,Rockland County
+10914,Orange County
+10915,Orange County
+10916,Orange County
+10917,Orange County
+10918,Orange County
+10919,Orange County
+10920,Rockland County
+10921,Orange County
+10922,Orange County
+10923,Rockland County
+10924,Orange County
+10925,Orange County
+10926,Orange County
+10927,Rockland County
+10928,Orange County
+10930,Orange County
+10931,Rockland County
+10932,Orange County
+10933,Orange County
+10940,Orange County;Sullivan County
+10941,Orange County
+10950,Orange County
+10952,Rockland County
+10953,Orange County
+10954,Rockland County
+10956,Rockland County
+10958,Orange County
+10960,Rockland County
+10962,Rockland County
+10963,Orange County;Sullivan County
+10964,Rockland County
+10965,Rockland County
+10968,Rockland County
+10969,Orange County
+10970,Rockland County
+10973,Orange County
+10974,Rockland County;Orange County
+10975,Orange County
+10976,Rockland County
+10977,Rockland County
+10979,Orange County
+10980,Rockland County
+10983,Rockland County
+10984,Rockland County
+10985,Orange County
+10986,Rockland County
+10987,Orange County
+10988,Orange County
+10989,Rockland County
+10990,Orange County
+10992,Orange County
+10993,Rockland County
+10994,Rockland County
+10996,Orange County
+10998,Orange County
+11001,Nassau County;New York City
+11003,Nassau County
+11004,New York City
+11005,New York City
+11010,Nassau County
+11020,Nassau County
+11021,Nassau County
+11023,Nassau County
+11024,Nassau County
+11030,Nassau County
+11040,Nassau County;New York City
+11042,Nassau County
+11050,Nassau County
+11096,Nassau County
+11101,New York City
+11102,New York City
+11103,New York City
+11104,New York City
+11105,New York City
+11106,New York City
+11109,New York City
+11201,New York City
+11203,New York City
+11204,New York City
+11205,New York City
+11206,New York City
+11207,New York City
+11208,New York City
+11209,New York City
+11210,New York City
+11211,New York City
+11212,New York City
+11213,New York City
+11214,New York City
+11215,New York City
+11216,New York City
+11217,New York City
+11218,New York City
+11219,New York City
+11220,New York City
+11221,New York City
+11222,New York City
+11223,New York City
+11224,New York City
+11225,New York City
+11226,New York City
+11228,New York City
+11229,New York City
+11230,New York City
+11231,New York City
+11232,New York City
+11233,New York City
+11234,New York City
+11235,New York City
+11236,New York City
+11237,New York City
+11238,New York City
+11239,New York City
+11249,New York City
+11354,New York City
+11355,New York City
+11356,New York City
+11357,New York City
+11358,New York City
+11359,New York City
+11360,New York City
+11361,New York City
+11362,New York City
+11363,New York City
+11364,New York City
+11365,New York City
+11366,New York City
+11367,New York City
+11368,New York City
+11369,New York City
+11370,New York City
+11371,New York City
+11372,New York City
+11373,New York City
+11374,New York City
+11375,New York City
+11377,New York City
+11378,New York City
+11379,New York City
+11385,New York City
+11411,New York City
+11412,New York City
+11413,New York City
+11414,New York City
+11415,New York City
+11416,New York City
+11417,New York City
+11418,New York City
+11419,New York City
+11420,New York City
+11421,New York City
+11422,New York City
+11423,New York City
+11424,New York City
+11426,New York City
+11427,New York City
+11428,New York City
+11429,New York City
+11430,New York City
+11432,New York City
+11433,New York City
+11434,New York City
+11435,New York City
+11436,New York City
+11439,New York City
+11451,New York City
+11501,Nassau County
+11507,Nassau County
+11509,Nassau County
+11510,Nassau County
+11514,Nassau County
+11516,Nassau County
+11518,Nassau County
+11520,Nassau County
+11530,Nassau County
+11542,Nassau County
+11545,Nassau County
+11547,Nassau County
+11548,Nassau County
+11549,Nassau County
+11550,Nassau County
+11552,Nassau County
+11553,Nassau County
+11554,Nassau County
+11556,Nassau County
+11557,Nassau County
+11558,Nassau County
+11559,Nassau County
+11560,Nassau County
+11561,Nassau County
+11563,Nassau County
+11565,Nassau County
+11566,Nassau County
+11568,Nassau County
+11569,Nassau County
+11570,Nassau County
+11572,Nassau County
+11575,Nassau County
+11576,Nassau County
+11577,Nassau County
+11579,Nassau County
+11580,Nassau County
+11581,Nassau County
+11590,Nassau County
+11596,Nassau County
+11598,Nassau County
+11691,New York City
+11692,New York City
+11693,New York City
+11694,New York City
+11697,New York City
+11701,Suffolk County
+11702,Suffolk County
+11703,Suffolk County
+11704,Suffolk County
+11705,Suffolk County
+11706,Suffolk County
+11709,Nassau County
+11710,Nassau County
+11713,Suffolk County
+11714,Nassau County
+11715,Suffolk County
+11716,Suffolk County
+11717,Suffolk County
+11718,Suffolk County
+11719,Suffolk County
+11720,Suffolk County
+11721,Suffolk County
+11722,Suffolk County
+11724,Suffolk County
+11725,Suffolk County
+11726,Suffolk County
+11727,Suffolk County
+11729,Suffolk County
+11730,Suffolk County
+11731,Suffolk County
+11732,Nassau County
+11733,Suffolk County
+11735,Suffolk County;Nassau County
+11738,Suffolk County
+11739,Suffolk County
+11740,Suffolk County
+11741,Suffolk County
+11742,Suffolk County
+11743,Suffolk County
+11746,Suffolk County
+11747,Suffolk County
+11749,Suffolk County
+11751,Suffolk County
+11752,Suffolk County
+11753,Nassau County
+11754,Suffolk County
+11755,Suffolk County
+11756,Nassau County
+11757,Suffolk County
+11758,Nassau County;Suffolk County
+11762,Nassau County
+11763,Suffolk County
+11764,Suffolk County
+11765,Nassau County
+11766,Suffolk County
+11767,Suffolk County
+11768,Suffolk County
+11769,Suffolk County
+11770,Suffolk County
+11771,Nassau County
+11772,Suffolk County
+11776,Suffolk County
+11777,Suffolk County
+11778,Suffolk County
+11779,Suffolk County
+11780,Suffolk County
+11782,Suffolk County
+11783,Nassau County
+11784,Suffolk County
+11786,Suffolk County
+11787,Suffolk County
+11788,Suffolk County
+11789,Suffolk County
+11790,Suffolk County
+11791,Nassau County
+11792,Suffolk County
+11793,Nassau County
+11794,Suffolk County
+11795,Suffolk County
+11796,Suffolk County
+11797,Nassau County
+11798,Suffolk County
+11801,Nassau County
+11803,Nassau County
+11804,Nassau County
+11901,Suffolk County
+11930,Suffolk County
+11931,Suffolk County
+11932,Suffolk County
+11933,Suffolk County
+11934,Suffolk County
+11935,Suffolk County
+11937,Suffolk County
+11939,Suffolk County
+11940,Suffolk County
+11941,Suffolk County
+11942,Suffolk County
+11944,Suffolk County
+11946,Suffolk County
+11947,Suffolk County
+11948,Suffolk County
+11949,Suffolk County
+11950,Suffolk County
+11951,Suffolk County
+11952,Suffolk County
+11953,Suffolk County
+11954,Suffolk County
+11955,Suffolk County
+11956,Suffolk County
+11957,Suffolk County
+11958,Suffolk County
+11959,Suffolk County
+11960,Suffolk County
+11961,Suffolk County
+11962,Suffolk County
+11963,Suffolk County
+11964,Suffolk County
+11965,Suffolk County
+11967,Suffolk County
+11968,Suffolk County
+11970,Suffolk County
+11971,Suffolk County
+11972,Suffolk County
+11973,Suffolk County
+11975,Suffolk County
+11976,Suffolk County
+11977,Suffolk County
+11978,Suffolk County
+11980,Suffolk County
+12007,Albany County
+12008,Schenectady County
+12009,Albany County;Schenectady County
+12010,Montgomery County;Fulton County;Saratoga County;Schenectady County
+12015,Greene County
+12017,Columbia County
+12018,Rensselaer County
+12019,Saratoga County;Schenectady County
+12020,Saratoga County;Saratoga Springs city
+12022,Rensselaer County
+12023,Albany County;Schoharie County
+12024,Columbia County;Rensselaer County
+12025,Fulton County;Saratoga County
+12027,Saratoga County;Schenectady County
+12028,Washington County;Rensselaer County
+12029,Columbia County
+12031,Schoharie County
+12032,Hamilton County;Fulton County
+12033,Rensselaer County
+12035,Schoharie County
+12036,Schoharie County;Otsego County
+12037,Columbia County
+12040,Rensselaer County
+12041,Albany County
+12042,Greene County
+12043,Schoharie County;Otsego County
+12045,Albany County
+12046,Albany County;Greene County
+12047,Albany County
+12051,Greene County
+12052,Rensselaer County
+12053,Schenectady County;Albany County;Schoharie County;Montgomery County
+12054,Albany County
+12056,Schenectady County
+12057,Washington County;Rensselaer County
+12058,Greene County
+12059,Albany County
+12060,Columbia County
+12061,Rensselaer County
+12062,Rensselaer County;Columbia County
+12063,Rensselaer County
+12064,Otsego County;Schoharie County
+12065,Saratoga County
+12066,Montgomery County;Schoharie County;Schenectady County
+12067,Albany County
+12068,Montgomery County;Fulton County
+12069,Montgomery County
+12070,Montgomery County;Fulton County
+12071,Schoharie County
+12072,Montgomery County
+12074,Saratoga County
+12075,Columbia County
+12076,Schoharie County
+12077,Albany County
+12078,Fulton County;Gloversville city
+12082,Rensselaer County
+12083,Greene County;Albany County
+12084,Albany County
+12085,Albany County
+12086,Saratoga County;Montgomery County;Fulton County
+12087,Greene County;Albany County
+12090,Rensselaer County;Washington County
+12092,Schoharie County
+12093,Schoharie County;Delaware County
+12094,Rensselaer County;Washington County
+12095,Fulton County;Montgomery County;Johnstown city;Gloversville city
+12106,Columbia County
+12108,Hamilton County
+12110,Albany County
+12115,Columbia County
+12116,Otsego County
+12117,Fulton County
+12118,Saratoga County;Rensselaer County
+12120,Albany County;Greene County
+12121,Rensselaer County
+12122,Schoharie County;Albany County
+12123,Rensselaer County;Columbia County
+12124,Greene County
+12125,Columbia County
+12130,Columbia County
+12131,Schoharie County
+12132,Columbia County
+12134,Hamilton County;Saratoga County;Fulton County
+12136,Columbia County
+12137,Schenectady County;Montgomery County
+12138,Rensselaer County
+12139,Hamilton County
+12140,Rensselaer County
+12143,Albany County;Greene County
+12144,Rensselaer County
+12147,Albany County
+12148,Saratoga County
+12149,Schoharie County;Otsego County
+12150,Schenectady County
+12151,Saratoga County
+12153,Rensselaer County
+12154,Rensselaer County;Washington County
+12155,Otsego County;Delaware County
+12156,Rensselaer County;Columbia County
+12157,Schoharie County;Schenectady County;Albany County
+12158,Albany County
+12159,Albany County
+12160,Schoharie County;Montgomery County
+12161,Albany County
+12164,Hamilton County
+12165,Columbia County
+12166,Montgomery County;Schoharie County
+12167,Schoharie County;Delaware County
+12168,Rensselaer County
+12169,Rensselaer County
+12170,Saratoga County
+12172,Columbia County
+12173,Columbia County
+12174,Columbia County
+12175,Schoharie County
+12176,Greene County
+12177,Montgomery County
+12180,Rensselaer County
+12182,Rensselaer County
+12183,Albany County
+12184,Columbia County;Rensselaer County
+12185,Rensselaer County;Washington County
+12186,Albany County
+12187,Schoharie County
+12188,Saratoga County
+12189,Albany County
+12190,Hamilton County
+12192,Greene County
+12193,Albany County
+12194,Schoharie County
+12195,Columbia County
+12196,Rensselaer County
+12197,Otsego County
+12198,Rensselaer County
+12202,Albany County
+12203,Albany County
+12204,Albany County
+12205,Albany County
+12206,Albany County
+12207,Albany County
+12208,Albany County
+12209,Albany County
+12210,Albany County
+12211,Albany County
+12222,Albany County
+12226,Albany County
+12302,Schenectady County;Saratoga County
+12303,Albany County;Schenectady County
+12304,Schenectady County;Albany County
+12305,Schenectady County
+12306,Schenectady County;Albany County
+12307,Schenectady County
+12308,Schenectady County
+12309,Schenectady County;Albany County
+12401,Ulster County
+12404,Ulster County
+12405,Greene County
+12406,Ulster County;Delaware County
+12407,Greene County
+12409,Ulster County
+12410,Ulster County
+12411,Ulster County
+12412,Ulster County
+12413,Greene County
+12414,Greene County
+12416,Ulster County
+12417,Ulster County
+12418,Greene County
+12419,Ulster County
+12420,Ulster County
+12421,Delaware County
+12422,Greene County
+12423,Greene County
+12424,Greene County
+12427,Greene County
+12428,Ulster County
+12429,Ulster County
+12430,Greene County;Delaware County
+12431,Greene County
+12432,Ulster County
+12433,Ulster County
+12434,Delaware County
+12435,Ulster County
+12436,Greene County
+12438,Delaware County
+12439,Greene County
+12440,Ulster County
+12441,Delaware County;Ulster County
+12442,Greene County
+12443,Ulster County
+12444,Greene County
+12446,Ulster County
+12448,Ulster County
+12449,Ulster County
+12450,Greene County
+12451,Greene County
+12452,Greene County
+12453,Ulster County
+12454,Greene County
+12455,Delaware County;Ulster County
+12456,Ulster County
+12457,Ulster County
+12458,Ulster County;Sullivan County
+12459,Delaware County
+12460,Albany County;Greene County
+12461,Ulster County
+12463,Greene County;Ulster County
+12464,Ulster County
+12465,Ulster County;Delaware County
+12466,Ulster County
+12468,Greene County;Delaware County
+12469,Albany County;Schoharie County;Greene County
+12470,Greene County
+12471,Ulster County
+12472,Ulster County
+12473,Greene County
+12474,Delaware County
+12475,Ulster County
+12477,Ulster County
+12480,Greene County;Ulster County
+12481,Ulster County
+12482,Greene County
+12483,Sullivan County;Ulster County
+12484,Ulster County
+12485,Greene County
+12486,Ulster County
+12487,Ulster County
+12489,Ulster County
+12490,Ulster County
+12491,Ulster County
+12492,Greene County
+12493,Ulster County
+12494,Ulster County
+12495,Ulster County
+12496,Greene County
+12498,Ulster County
+12501,Dutchess County
+12502,Columbia County
+12503,Columbia County
+12504,Dutchess County
+12507,Dutchess County
+12508,Dutchess County
+12512,Dutchess County
+12513,Columbia County
+12514,Dutchess County
+12515,Ulster County
+12516,Columbia County
+12517,Columbia County
+12518,Orange County
+12520,Orange County
+12521,Columbia County
+12522,Dutchess County
+12523,Columbia County
+12524,Dutchess County
+12525,Ulster County
+12526,Columbia County
+12527,Dutchess County
+12528,Ulster County
+12529,Columbia County
+12530,Columbia County
+12531,Dutchess County;Putnam County
+12533,Dutchess County;Putnam County
+12534,Columbia County
+12538,Dutchess County
+12540,Dutchess County
+12542,Ulster County;Orange County
+12543,Orange County
+12544,Columbia County
+12545,Dutchess County
+12546,Dutchess County;Columbia County
+12547,Ulster County
+12548,Ulster County
+12549,Orange County
+12550,Orange County
+12553,Orange County
+12561,Ulster County
+12563,Putnam County
+12564,Dutchess County
+12565,Columbia County
+12566,Ulster County;Orange County;Sullivan County
+12567,Dutchess County;Columbia County
+12569,Dutchess County
+12570,Dutchess County
+12571,Dutchess County;Columbia County
+12572,Dutchess County
+12574,Dutchess County
+12575,Orange County
+12577,Orange County
+12578,Dutchess County
+12580,Dutchess County
+12581,Dutchess County
+12582,Dutchess County;Putnam County
+12583,Dutchess County;Columbia County
+12585,Dutchess County
+12586,Orange County
+12589,Ulster County;Orange County
+12590,Dutchess County
+12592,Dutchess County
+12594,Dutchess County
+12601,Dutchess County
+12603,Dutchess County
+12604,Dutchess County
+12701,Sullivan County
+12719,Sullivan County
+12720,Sullivan County
+12721,Sullivan County;Orange County
+12722,Sullivan County
+12723,Sullivan County
+12724,Sullivan County
+12725,Ulster County;Sullivan County
+12726,Sullivan County
+12729,Orange County;Sullivan County
+12732,Sullivan County
+12733,Sullivan County
+12734,Sullivan County
+12736,Sullivan County
+12737,Sullivan County
+12738,Sullivan County
+12740,Ulster County;Sullivan County
+12741,Sullivan County
+12742,Sullivan County
+12743,Sullivan County
+12745,Sullivan County
+12746,Orange County
+12747,Sullivan County
+12748,Sullivan County
+12749,Sullivan County
+12750,Sullivan County
+12751,Sullivan County
+12752,Sullivan County
+12754,Sullivan County
+12758,Sullivan County;Ulster County;Delaware County
+12759,Sullivan County
+12760,Delaware County;Sullivan County
+12762,Sullivan County
+12763,Sullivan County;Ulster County
+12764,Sullivan County
+12765,Sullivan County
+12766,Sullivan County
+12767,Sullivan County
+12768,Sullivan County
+12769,Sullivan County
+12770,Sullivan County
+12771,Orange County
+12775,Sullivan County
+12776,Delaware County;Sullivan County
+12777,Sullivan County
+12778,Sullivan County
+12779,Sullivan County
+12780,Orange County;Sullivan County
+12781,Sullivan County
+12783,Sullivan County
+12784,Sullivan County
+12785,Sullivan County;Orange County
+12786,Sullivan County
+12787,Sullivan County
+12788,Sullivan County
+12789,Sullivan County;Ulster County
+12790,Sullivan County
+12791,Sullivan County
+12792,Sullivan County
+12801,Glens Falls city;Warren County
+12803,Saratoga County
+12804,Warren County;Washington County;Glens Falls city
+12808,Warren County
+12809,Washington County
+12810,Warren County
+12811,Warren County
+12812,Hamilton County
+12814,Warren County
+12815,Warren County
+12816,Washington County
+12817,Warren County
+12819,Washington County
+12820,Warren County
+12821,Washington County
+12822,Saratoga County
+12823,Washington County
+12824,Warren County
+12827,Washington County
+12828,Washington County;Saratoga County
+12831,Saratoga County
+12832,Washington County
+12833,Saratoga County;Saratoga Springs city
+12834,Washington County
+12835,Saratoga County;Warren County
+12836,Warren County;Essex County
+12837,Washington County
+12838,Washington County
+12839,Washington County;Warren County
+12841,Washington County
+12842,Hamilton County
+12843,Warren County
+12844,Washington County;Warren County
+12845,Warren County
+12846,Warren County
+12847,Hamilton County;St. Lawrence County
+12849,Washington County
+12850,Saratoga County
+12851,Essex County
+12852,Essex County
+12853,Warren County;Essex County
+12854,Washington County
+12855,Essex County
+12856,Warren County
+12857,Essex County;Warren County
+12858,Essex County
+12859,Saratoga County
+12860,Warren County
+12861,Washington County;Essex County
+12862,Warren County
+12863,Saratoga County
+12864,Hamilton County
+12865,Washington County
+12866,Saratoga County;Saratoga Springs city
+12870,Essex County;Warren County
+12871,Saratoga County
+12872,Essex County
+12873,Washington County
+12874,Warren County
+12878,Warren County
+12883,Essex County;Washington County
+12884,Saratoga County
+12885,Warren County
+12886,Warren County
+12887,Washington County
+12901,Clinton County
+12903,Clinton County
+12910,Clinton County
+12911,Clinton County;Essex County
+12912,Clinton County;Essex County
+12913,Franklin County;Essex County
+12914,Franklin County;St. Lawrence County
+12915,Franklin County
+12916,Franklin County
+12917,Franklin County
+12918,Clinton County
+12919,Clinton County
+12920,Franklin County;Clinton County
+12921,Clinton County
+12922,St. Lawrence County
+12923,Clinton County
+12924,Clinton County
+12926,Franklin County
+12927,St. Lawrence County
+12928,Essex County
+12929,Clinton County
+12930,Franklin County;St. Lawrence County
+12932,Essex County
+12933,Clinton County
+12934,Clinton County
+12935,Clinton County
+12936,Essex County
+12937,Franklin County
+12939,Franklin County
+12941,Essex County
+12942,Essex County
+12943,Essex County
+12944,Essex County;Clinton County
+12945,Franklin County
+12946,Essex County
+12950,Essex County
+12952,Clinton County
+12953,Franklin County
+12955,Clinton County
+12956,Essex County
+12957,Franklin County
+12958,Clinton County
+12959,Clinton County
+12960,Essex County
+12961,Essex County
+12962,Clinton County
+12964,Essex County
+12965,St. Lawrence County
+12966,Franklin County
+12967,St. Lawrence County;Franklin County
+12969,Franklin County
+12970,Franklin County
+12972,Clinton County
+12973,St. Lawrence County
+12974,Essex County
+12975,Essex County
+12976,Franklin County
+12977,Essex County
+12978,Clinton County
+12979,Clinton County
+12980,Franklin County;St. Lawrence County
+12981,Clinton County;Franklin County
+12983,Franklin County;Essex County
+12985,Clinton County
+12986,Franklin County;St. Lawrence County
+12987,Essex County
+12989,Franklin County
+12992,Clinton County
+12993,Essex County
+12996,Essex County
+12997,Essex County
+12998,Essex County
+13020,Onondaga County
+13021,Cayuga County;Auburn city;Onondaga County
+13024,Auburn city
+13026,Cayuga County
+13027,Onondaga County;Cayuga County
+13028,Oswego County
+13029,Onondaga County
+13030,Madison County;Onondaga County
+13031,Onondaga County
+13032,Madison County;Oneida city;Oneida County
+13033,Cayuga County
+13034,Cayuga County
+13035,Madison County;Onondaga County
+13036,Oswego County
+13037,Madison County;Onondaga County
+13039,Onondaga County
+13040,Cortland County;Chenango County
+13041,Onondaga County
+13042,Oneida County;Oswego County
+13044,Oswego County
+13045,Cortland County;Cayuga County;Tompkins County
+13051,Onondaga County
+13052,Madison County;Chenango County;Cortland County;Onondaga County
+13053,Tompkins County;Cortland County
+13054,Oneida County
+13057,Onondaga County
+13060,Onondaga County
+13061,Madison County
+13062,Tompkins County
+13063,Onondaga County
+13065,Seneca County
+13066,Onondaga County
+13068,Tompkins County
+13069,Oswego County;Onondaga County
+13071,Cayuga County
+13072,Madison County;Chenango County
+13073,Tompkins County;Cayuga County
+13074,Oswego County;Cayuga County
+13076,Oswego County
+13077,Cortland County;Onondaga County;Cayuga County
+13078,Onondaga County
+13080,Onondaga County;Cayuga County
+13081,Cayuga County
+13082,Madison County;Onondaga County
+13083,Oswego County;Jefferson County
+13084,Onondaga County
+13087,Cortland County
+13088,Onondaga County
+13090,Onondaga County
+13092,Cayuga County;Tompkins County
+13101,Cortland County
+13102,Tompkins County
+13103,Oswego County
+13104,Onondaga County;Madison County
+13108,Onondaga County
+13110,Onondaga County
+13111,Cayuga County;Oswego County
+13112,Onondaga County
+13113,Cayuga County
+13114,Oswego County
+13115,Oswego County
+13116,Onondaga County
+13117,Cayuga County
+13118,Cayuga County
+13119,Onondaga County
+13120,Onondaga County
+13121,Oswego County
+13122,Madison County;Onondaga County
+13123,Oneida County
+13124,Chenango County
+13126,Oswego County;Oswego city;Cayuga County
+13131,Oswego County
+13132,Oswego County
+13134,Madison County
+13135,Oswego County;Onondaga County
+13136,Chenango County;Cortland County
+13138,Onondaga County
+13140,Cayuga County
+13141,Cortland County;Onondaga County
+13142,Oswego County
+13143,Wayne County;Cayuga County
+13144,Oswego County
+13145,Oswego County
+13146,Wayne County;Seneca County
+13147,Cayuga County
+13148,Seneca County
+13152,Onondaga County;Cayuga County
+13153,Onondaga County
+13154,Wayne County
+13155,Chenango County
+13156,Cayuga County;Wayne County;Oswego County
+13157,Oneida County
+13158,Cortland County;Onondaga County
+13159,Onondaga County;Cortland County
+13160,Cayuga County
+13162,Oneida County
+13163,Madison County;Oneida city
+13164,Onondaga County
+13165,Seneca County
+13166,Cayuga County;Onondaga County
+13167,Oswego County
+13202,Onondaga County
+13203,Onondaga County
+13204,Onondaga County
+13205,Onondaga County
+13206,Onondaga County
+13207,Onondaga County
+13208,Onondaga County
+13209,Onondaga County
+13210,Onondaga County
+13211,Onondaga County
+13212,Onondaga County
+13214,Onondaga County
+13215,Onondaga County
+13219,Onondaga County
+13224,Onondaga County
+13244,Onondaga County
+13290,Onondaga County
+13301,Oneida County
+13302,Oswego County
+13303,Oneida County
+13304,Oneida County;Herkimer County
+13305,Lewis County
+13308,Oneida County;Rome city
+13309,Oneida County;Lewis County
+13310,Madison County
+13312,Lewis County
+13313,Oneida County
+13314,Madison County
+13315,Otsego County
+13316,Oneida County;Lewis County;Oswego County
+13317,Montgomery County;Otsego County
+13318,Oneida County
+13319,Oneida County
+13320,Otsego County;Montgomery County
+13321,Oneida County
+13322,Herkimer County;Oneida County
+13323,Oneida County
+13324,Herkimer County
+13325,Lewis County
+13326,Otsego County
+13327,Lewis County
+13328,Oneida County
+13329,Fulton County;Herkimer County
+13331,Herkimer County;Hamilton County
+13332,Madison County;Chenango County
+13333,Otsego County
+13334,Madison County
+13335,Otsego County
+13337,Otsego County
+13338,Herkimer County;Oneida County
+13339,Montgomery County;Herkimer County;Fulton County
+13340,Herkimer County
+13342,Otsego County
+13343,Lewis County
+13345,Lewis County
+13346,Madison County
+13348,Otsego County
+13350,Herkimer County
+13352,Oneida County
+13353,Hamilton County
+13354,Oneida County
+13355,Madison County
+13357,Herkimer County
+13360,Hamilton County
+13361,Herkimer County;Otsego County
+13363,Oneida County
+13364,Madison County
+13365,Herkimer County
+13367,Lewis County;Herkimer County
+13368,Lewis County
+13402,Madison County;Oneida County
+13403,Oneida County
+13404,Lewis County
+13406,Herkimer County
+13407,Herkimer County
+13408,Madison County
+13409,Madison County;Oneida County;Oneida city
+13410,Montgomery County
+13411,Otsego County;Chenango County
+13413,Oneida County;Herkimer County;Utica city
+13415,Otsego County
+13416,Herkimer County
+13417,Oneida County
+13418,Madison County
+13420,Herkimer County
+13421,Oneida city;Madison County;Oneida County
+13424,Oneida County
+13425,Oneida County;Madison County
+13428,Montgomery County
+13431,Herkimer County;Oneida County
+13433,Lewis County
+13435,Oneida County
+13436,Hamilton County
+13437,Oswego County;Lewis County
+13438,Oneida County;Herkimer County
+13439,Otsego County;Herkimer County
+13440,Rome city;Oneida County
+13441,Rome city
+13450,Otsego County
+13452,Fulton County;Montgomery County
+13454,Herkimer County
+13455,Oneida County
+13456,Oneida County;Herkimer County
+13457,Otsego County
+13459,Schoharie County;Montgomery County;Otsego County
+13460,Chenango County;Madison County
+13461,Oneida County
+13464,Chenango County;Madison County
+13468,Otsego County
+13469,Oneida County
+13470,Fulton County;Herkimer County
+13471,Oneida County;Lewis County
+13472,Herkimer County
+13473,Lewis County
+13475,Herkimer County
+13476,Oneida County
+13477,Oneida County
+13478,Oneida County;Rome city
+13480,Oneida County;Madison County
+13482,Otsego County
+13483,Oneida County;Oswego County
+13484,Madison County
+13485,Madison County;Otsego County;Chenango County
+13486,Oneida County
+13488,Otsego County
+13489,Lewis County
+13490,Oneida County
+13491,Otsego County;Herkimer County;Madison County;Oneida County
+13492,Oneida County
+13493,Oswego County;Oneida County
+13494,Oneida County
+13495,Oneida County
+13501,Utica city;Oneida County;Herkimer County
+13502,Oneida County;Herkimer County;Utica city
+13601,Jefferson County;Lewis County
+13602,Jefferson County
+13603,Jefferson County
+13605,Jefferson County
+13606,Jefferson County
+13607,Jefferson County
+13608,Jefferson County;St. Lawrence County
+13611,Jefferson County
+13612,Jefferson County
+13613,St. Lawrence County
+13614,St. Lawrence County
+13615,Jefferson County
+13616,Jefferson County
+13617,St. Lawrence County
+13618,Jefferson County
+13619,Jefferson County;Lewis County
+13620,Lewis County
+13621,St. Lawrence County
+13622,Jefferson County
+13623,St. Lawrence County
+13624,Jefferson County
+13625,St. Lawrence County
+13626,Lewis County;Jefferson County
+13628,Jefferson County
+13630,St. Lawrence County
+13632,Jefferson County
+13633,St. Lawrence County
+13634,Jefferson County
+13635,St. Lawrence County
+13636,Jefferson County
+13637,Jefferson County
+13638,Jefferson County
+13639,St. Lawrence County
+13640,Jefferson County
+13641,Jefferson County
+13642,St. Lawrence County;Jefferson County
+13643,Jefferson County
+13645,St. Lawrence County
+13646,St. Lawrence County;Jefferson County
+13647,St. Lawrence County
+13648,Lewis County;St. Lawrence County
+13649,St. Lawrence County
+13650,Jefferson County
+13651,Jefferson County
+13652,St. Lawrence County
+13654,St. Lawrence County
+13655,Franklin County
+13656,Jefferson County
+13658,St. Lawrence County
+13659,Jefferson County
+13660,St. Lawrence County
+13661,Jefferson County;Oswego County
+13662,St. Lawrence County
+13664,St. Lawrence County
+13665,Lewis County;Jefferson County
+13666,St. Lawrence County
+13667,St. Lawrence County
+13668,St. Lawrence County
+13669,St. Lawrence County;Ogdensburg city
+13670,St. Lawrence County
+13672,St. Lawrence County
+13673,Jefferson County
+13674,Jefferson County
+13675,Jefferson County
+13676,St. Lawrence County
+13678,St. Lawrence County
+13679,Jefferson County;St. Lawrence County
+13680,St. Lawrence County
+13681,St. Lawrence County
+13682,Jefferson County;Lewis County
+13683,St. Lawrence County
+13684,St. Lawrence County
+13685,Jefferson County
+13687,St. Lawrence County
+13690,St. Lawrence County
+13691,Jefferson County;St. Lawrence County
+13692,Jefferson County
+13693,Jefferson County
+13694,St. Lawrence County
+13695,St. Lawrence County
+13696,St. Lawrence County
+13697,St. Lawrence County
+13699,St. Lawrence County
+13730,Chenango County;Broome County
+13731,Delaware County
+13732,Tioga County
+13733,Chenango County;Delaware County;Otsego County
+13734,Tioga County
+13736,Tioga County;Tompkins County;Broome County
+13738,Cortland County
+13739,Delaware County
+13740,Delaware County
+13743,Tioga County
+13744,Broome County
+13746,Broome County;Chenango County
+13747,Otsego County
+13748,Broome County
+13750,Delaware County;Otsego County
+13751,Delaware County
+13752,Delaware County
+13753,Delaware County
+13754,Broome County;Delaware County
+13755,Delaware County
+13756,Delaware County
+13757,Delaware County
+13760,Broome County;Tioga County
+13774,Delaware County
+13775,Delaware County;Otsego County
+13776,Otsego County
+13777,Broome County
+13778,Chenango County;Broome County
+13780,Chenango County
+13782,Delaware County
+13783,Delaware County;Broome County
+13784,Cortland County
+13786,Delaware County
+13787,Broome County;Chenango County
+13788,Delaware County
+13790,Broome County
+13795,Broome County
+13796,Otsego County
+13797,Broome County
+13801,Chenango County
+13802,Broome County
+13803,Cortland County;Broome County
+13804,Delaware County
+13806,Delaware County
+13807,Otsego County
+13808,Otsego County
+13809,Otsego County;Chenango County
+13810,Otsego County
+13811,Tioga County;Broome County
+13812,Tioga County
+13813,Broome County;Chenango County
+13814,Chenango County
+13815,Chenango County;Norwich city
+13820,Otsego County;Delaware County
+13825,Otsego County;Delaware County
+13826,Broome County
+13827,Tioga County
+13830,Chenango County
+13832,Chenango County
+13833,Broome County
+13834,Otsego County
+13835,Tioga County;Broome County;Cortland County
+13838,Delaware County;Otsego County
+13839,Delaware County
+13841,Chenango County;Cortland County;Broome County
+13842,Delaware County
+13843,Otsego County;Chenango County
+13844,Chenango County
+13846,Delaware County
+13847,Delaware County
+13849,Otsego County;Delaware County
+13850,Broome County
+13856,Delaware County
+13859,Otsego County
+13860,Delaware County
+13861,Otsego County
+13862,Broome County;Cortland County
+13863,Cortland County;Broome County
+13864,Tioga County;Tompkins County
+13865,Broome County
+13901,Broome County
+13902,Broome County
+13903,Broome County
+13904,Broome County
+13905,Broome County
+14001,Erie County;Niagara County;Genesee County
+14004,Erie County;Wyoming County;Genesee County
+14005,Genesee County
+14006,Erie County
+14008,Niagara County
+14009,Wyoming County;Cattaraugus County
+14011,Wyoming County;Genesee County
+14012,Niagara County;Orleans County
+14013,Genesee County;Erie County
+14020,Genesee County
+14024,Wyoming County;Allegany County
+14025,Erie County
+14026,Erie County
+14027,Erie County
+14028,Niagara County
+14029,Allegany County
+14030,Erie County;Cattaraugus County;Wyoming County
+14031,Erie County
+14032,Erie County
+14033,Erie County
+14034,Erie County
+14035,Erie County
+14036,Genesee County
+14037,Wyoming County;Erie County
+14039,Wyoming County
+14040,Genesee County;Wyoming County
+14041,Cattaraugus County
+14042,Cattaraugus County
+14043,Erie County
+14047,Erie County
+14048,Chautauqua County
+14051,Erie County
+14052,Erie County
+14054,Genesee County;Wyoming County
+14055,Erie County
+14056,Genesee County
+14057,Erie County
+14058,Genesee County;Orleans County
+14059,Erie County
+14060,Allegany County;Cattaraugus County
+14061,Erie County
+14062,Chautauqua County;Cattaraugus County
+14063,Chautauqua County
+14065,Cattaraugus County;Allegany County
+14066,Wyoming County
+14067,Niagara County
+14068,Erie County
+14069,Erie County
+14070,Cattaraugus County;Erie County
+14072,Erie County
+14075,Erie County
+14080,Erie County
+14081,Erie County;Chautauqua County;Cattaraugus County
+14082,Wyoming County
+14083,Wyoming County
+14085,Erie County
+14086,Erie County
+14091,Erie County
+14092,Niagara County
+14094,Niagara County
+14098,Orleans County;Niagara County
+14101,Cattaraugus County
+14102,Erie County
+14103,Orleans County
+14105,Niagara County;Orleans County;Genesee County
+14108,Niagara County
+14109,Niagara County
+14111,Erie County
+14112,Erie County
+14113,Wyoming County
+14120,Niagara County
+14125,Genesee County;Orleans County
+14126,Niagara County
+14127,Erie County
+14129,Cattaraugus County
+14130,Wyoming County
+14131,Niagara County
+14132,Niagara County
+14134,Erie County
+14135,Chautauqua County
+14136,Chautauqua County
+14138,Cattaraugus County;Chautauqua County
+14139,Erie County
+14141,Erie County;Cattaraugus County
+14143,Genesee County
+14145,Wyoming County;Erie County
+14150,Erie County
+14166,Chautauqua County
+14167,Wyoming County
+14168,Cattaraugus County
+14169,Erie County
+14170,Erie County
+14171,Cattaraugus County
+14172,Niagara County
+14173,Cattaraugus County
+14174,Niagara County
+14201,Erie County
+14202,Erie County
+14203,Erie County
+14204,Erie County
+14206,Erie County
+14207,Erie County
+14208,Erie County
+14209,Erie County
+14210,Erie County
+14211,Erie County
+14212,Erie County
+14213,Erie County
+14214,Erie County
+14215,Erie County
+14216,Erie County
+14217,Erie County
+14218,Erie County
+14219,Erie County
+14220,Erie County
+14221,Erie County
+14222,Erie County
+14223,Erie County
+14224,Erie County
+14225,Erie County
+14226,Erie County
+14227,Erie County
+14228,Erie County
+14260,Erie County
+14261,Erie County
+14301,Niagara County
+14302,Niagara County
+14303,Niagara County
+14304,Niagara County
+14305,Niagara County
+14411,Orleans County
+14413,Wayne County
+14414,Livingston County;Monroe County
+14415,Yates County
+14416,Genesee County;Monroe County
+14418,Yates County;Steuben County
+14420,Monroe County;Orleans County
+14422,Genesee County;Orleans County
+14423,Livingston County
+14424,Ontario County
+14425,Ontario County
+14427,Wyoming County
+14428,Monroe County
+14432,Ontario County;Wayne County
+14433,Wayne County;Seneca County
+14435,Livingston County
+14437,Livingston County;Steuben County;Allegany County
+14441,Yates County
+14445,Monroe County
+14450,Monroe County;Wayne County
+14453,Ontario County
+14454,Livingston County
+14456,Ontario County;Seneca County;Yates County
+14462,Livingston County
+14463,Ontario County
+14464,Monroe County;Orleans County
+14466,Ontario County;Livingston County
+14467,Monroe County
+14468,Monroe County
+14469,Ontario County
+14470,Orleans County;Monroe County
+14471,Ontario County;Livingston County
+14472,Monroe County;Livingston County;Ontario County
+14475,Ontario County
+14476,Orleans County;Monroe County
+14477,Orleans County
+14478,Yates County
+14479,Orleans County
+14480,Livingston County
+14481,Livingston County
+14482,Genesee County;Livingston County;Monroe County
+14485,Livingston County;Ontario County
+14486,Livingston County
+14487,Livingston County;Ontario County
+14489,Wayne County;Ontario County;Seneca County
+14502,Wayne County;Monroe County
+14504,Ontario County
+14505,Wayne County
+14506,Monroe County
+14507,Yates County
+14510,Livingston County
+14511,Monroe County
+14512,Ontario County;Yates County;Steuben County;Livingston County
+14513,Wayne County;Ontario County
+14514,Monroe County
+14515,Monroe County
+14516,Wayne County
+14517,Livingston County
+14519,Wayne County;Monroe County
+14521,Seneca County
+14522,Wayne County;Ontario County
+14525,Genesee County;Wyoming County;Livingston County
+14526,Monroe County
+14527,Yates County
+14529,Steuben County
+14530,Wyoming County;Livingston County
+14532,Ontario County;Seneca County
+14533,Livingston County;Wyoming County
+14534,Monroe County;Ontario County
+14536,Wyoming County;Allegany County
+14537,Ontario County
+14539,Livingston County
+14541,Seneca County
+14542,Wayne County
+14543,Monroe County
+14544,Yates County;Ontario County
+14545,Livingston County
+14546,Monroe County;Livingston County
+14548,Ontario County
+14549,Wyoming County
+14550,Wyoming County
+14551,Wayne County
+14555,Wayne County
+14556,Livingston County
+14557,Genesee County
+14559,Monroe County
+14560,Ontario County;Livingston County
+14561,Ontario County;Yates County
+14564,Ontario County;Monroe County
+14568,Wayne County
+14569,Wyoming County
+14571,Orleans County
+14572,Steuben County;Livingston County
+14580,Monroe County;Wayne County
+14585,Ontario County
+14586,Monroe County
+14588,Seneca County
+14589,Wayne County
+14590,Wayne County
+14591,Wyoming County;Genesee County
+14592,Livingston County
+14604,Monroe County
+14605,Monroe County
+14606,Monroe County
+14607,Monroe County
+14608,Monroe County
+14609,Monroe County
+14610,Monroe County
+14611,Monroe County
+14612,Monroe County
+14613,Monroe County
+14614,Monroe County
+14615,Monroe County
+14616,Monroe County
+14617,Monroe County
+14618,Monroe County
+14619,Monroe County
+14620,Monroe County
+14621,Monroe County
+14622,Monroe County
+14623,Monroe County
+14624,Monroe County
+14625,Monroe County
+14626,Monroe County
+14627,Monroe County
+14642,Monroe County
+14701,Chautauqua County
+14706,Cattaraugus County
+14707,Allegany County
+14708,Allegany County
+14709,Allegany County
+14710,Chautauqua County
+14711,Allegany County
+14712,Chautauqua County
+14714,Allegany County
+14715,Allegany County
+14716,Chautauqua County
+14717,Allegany County
+14718,Chautauqua County
+14719,Cattaraugus County
+14720,Chautauqua County
+14721,Allegany County
+14722,Chautauqua County
+14723,Chautauqua County
+14724,Chautauqua County
+14726,Cattaraugus County;Chautauqua County
+14727,Allegany County;Cattaraugus County
+14728,Chautauqua County
+14729,Cattaraugus County
+14731,Cattaraugus County
+14732,Chautauqua County
+14733,Chautauqua County
+14735,Allegany County
+14736,Chautauqua County
+14737,Cattaraugus County;Allegany County
+14738,Chautauqua County;Cattaraugus County
+14739,Allegany County
+14740,Chautauqua County
+14741,Cattaraugus County
+14742,Chautauqua County
+14743,Cattaraugus County
+14744,Allegany County
+14747,Chautauqua County;Cattaraugus County
+14748,Cattaraugus County
+14750,Chautauqua County
+14752,Chautauqua County
+14753,Cattaraugus County
+14754,Allegany County
+14755,Cattaraugus County
+14756,Chautauqua County
+14757,Chautauqua County
+14760,Cattaraugus County;Olean city
+14767,Chautauqua County
+14769,Chautauqua County
+14770,Allegany County;Cattaraugus County
+14772,Cattaraugus County
+14774,Allegany County
+14775,Chautauqua County
+14777,Allegany County
+14778,Cattaraugus County
+14779,Cattaraugus County;Salamanca city
+14781,Chautauqua County
+14782,Chautauqua County
+14783,Cattaraugus County
+14784,Chautauqua County
+14785,Chautauqua County
+14787,Chautauqua County
+14788,Cattaraugus County
+14801,Steuben County
+14802,Allegany County
+14803,Allegany County;Steuben County
+14804,Allegany County;Steuben County
+14805,Schuyler County;Chemung County
+14806,Allegany County;Steuben County
+14807,Steuben County;Allegany County
+14808,Steuben County
+14809,Steuben County
+14810,Steuben County
+14812,Schuyler County;Steuben County;Chemung County
+14813,Allegany County
+14814,Chemung County;Steuben County
+14815,Schuyler County;Steuben County
+14816,Chemung County
+14817,Tompkins County;Tioga County
+14818,Schuyler County
+14819,Steuben County
+14820,Steuben County
+14821,Steuben County
+14822,Allegany County;Livingston County
+14823,Steuben County
+14824,Schuyler County;Chemung County
+14825,Chemung County
+14826,Steuben County
+14827,Steuben County
+14830,Steuben County;Chemung County
+14836,Livingston County;Allegany County
+14837,Yates County;Schuyler County;Steuben County
+14838,Chemung County;Schuyler County
+14839,Steuben County
+14840,Steuben County;Schuyler County
+14841,Schuyler County;Seneca County
+14842,Yates County
+14843,Steuben County;Allegany County
+14845,Chemung County
+14846,Livingston County;Allegany County
+14847,Seneca County;Schuyler County
+14850,Tompkins County;Ithaca city
+14853,Ithaca city
+14854,Tompkins County
+14855,Steuben County
+14856,Steuben County
+14858,Steuben County
+14859,Tioga County;Chemung County
+14860,Seneca County
+14861,Chemung County
+14864,Chemung County;Schuyler County
+14865,Schuyler County
+14867,Tompkins County;Chemung County
+14869,Schuyler County
+14870,Steuben County;Schuyler County
+14871,Chemung County;Steuben County
+14872,Chemung County
+14873,Steuben County
+14874,Steuben County
+14877,Steuben County;Allegany County
+14878,Schuyler County;Yates County
+14879,Steuben County
+14880,Allegany County
+14881,Tompkins County
+14882,Tompkins County
+14883,Tioga County;Tompkins County
+14884,Allegany County
+14885,Steuben County
+14886,Tompkins County;Schuyler County;Seneca County
+14889,Chemung County;Schuyler County;Tioga County
+14891,Schuyler County
+14892,Tioga County;Chemung County
+14893,Steuben County
+14894,Chemung County
+14895,Allegany County
+14897,Allegany County;Steuben County
+14898,Steuben County
+14901,Chemung County
+14903,Chemung County
+14904,Chemung County
+14905,Chemung County

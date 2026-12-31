@@ -23,11 +23,14 @@ NONTAXABLE = "nontaxable"
 SHIPPING = "delivery_charges"
 BASES = ("sst", "stripe", "state_law")
 KINDS = ("meals", "drugs")     # products with a rate of their own at each place (RateRow.meals, .drugs)
-TAXABLE_VALUES = ("yes", "no", "reduced", "proportional", "majority") + KINDS
+TAXABLE_VALUES = ("yes", "no", "reduced", "proportional", "majority", "with taxed goods") + KINDS
 EXEMPT_UP_TO = re.compile(r"above (\d+(?:\.\d+)?)")   # "above 250": only the part of each item's price over $250
 AT_RATE = re.compile(r"at (\d+(?:\.\d+)?)%(?: over (\d+(?:\.\d+)?))?")
 # "at 7.35%": taxed at a rate of its own; "at 7.75% over 1000": the whole price of an item
 # over $1,000 is taxed at 7.75%, and an item at or under $1,000 at the general rate
+REDUCED_UNDER = re.compile(r"reduced under (\d+(?:\.\d+)?)")
+# "reduced under 110": an item priced under $110 is taxed at the reduced rate, and one at
+# or over $110 at the general rate (clothing in New York)
 
 def canonical_category(category):
     """' Candy ' -> 'candy'; empty -> 'general'."""
@@ -48,8 +51,11 @@ class Rule:
                         # clothing in Rhode Island), "at <percent>%" (a rate of its own, e.g.
                         # meals in Connecticut), "at <percent>% over <amount>" (that rate on the
                         # whole price of an item over amount, e.g. luxury goods in Connecticut), or for delivery charges "proportional"
-                        # (taxed in the share of taxed goods) or "majority" (taxed in full or
-                        # not at all, as most of the goods are: Illinois)
+                        # (taxed in the share of taxed goods), "majority" (taxed in full or
+                        # not at all, as most of the goods are: Illinois) or "with taxed goods"
+                        # (taxed in full when any of the goods are: New York), or "reduced under
+                        # <amount>" (the reduced rate for an item priced under amount, e.g.
+                        # clothing under $110 in New York)
     description: str
     source: str
     basis: str = ""     # where the category is defined: sst, stripe or state_law
@@ -59,6 +65,12 @@ class Rule:
     def exempt_up_to(self):
         """For an "above <amount>" rule, the per-item amount that is exempt (a Decimal); else None."""
         m = EXEMPT_UP_TO.fullmatch(self.taxable)
+        return Decimal(m.group(1)) if m else None
+
+    @property
+    def reduced_under(self):
+        """For a "reduced under <amount>" rule, the per-item price (a Decimal); else None."""
+        m = REDUCED_UNDER.fullmatch(self.taxable)
         return Decimal(m.group(1)) if m else None
 
     @property
@@ -93,9 +105,11 @@ def load_taxability(files):
             for rec in csv.DictReader(f):
                 taxable = rec["taxable"].strip().lower()
                 if taxable not in TAXABLE_VALUES and not (EXEMPT_UP_TO.fullmatch(taxable)
-                                                          or AT_RATE.fullmatch(taxable)):
+                                                          or AT_RATE.fullmatch(taxable)
+                                                          or REDUCED_UNDER.fullmatch(taxable)):
                     raise ValueError(f"{path}: taxable must be one of {', '.join(TAXABLE_VALUES)}, "
-                                     f"'above <amount>', 'at <percent>%' or 'at <percent>% over <amount>', not {taxable!r}")
+                                     f"'above <amount>', 'at <percent>%', 'at <percent>% over <amount>' "
+                                     f"or 'reduced under <amount>', not {taxable!r}")
                 basis = rec["basis"].strip()
                 if basis not in BASES:
                     raise ValueError(f"{path}: basis must be one of {', '.join(BASES)}, not {basis!r}")
