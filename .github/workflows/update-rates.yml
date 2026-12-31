@@ -149,6 +149,11 @@ jobs:
             command: python -m taxengine.shared.sst_update VT
             folder: taxengine/states/vermont/sst-files/
             source: the Streamlined Sales Tax site (https://www.streamlinedsalestax.org/for-states/rate-and-boundary-files)
+          - state: MO
+            name: Missouri
+            command: python -m taxengine.states.missouri.update_dor_files
+            folder: taxengine/states/missouri/sst-files/
+            source: the Missouri Department of Revenue (https://dor.mo.gov/taxation/business/tax-types/sales-use/)
     steps:
       - uses: actions/checkout@v4
 

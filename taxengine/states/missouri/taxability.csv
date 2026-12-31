@@ -1,0 +1,25 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category; 4.225% state tax under RSMo 144.020, plus the county, city and district taxes of the address)",https://revisor.mo.gov/main/OneSection.aspx?section=144.020
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed; Missouri has no clothing exemption outside its sales tax holiday,https://revisor.mo.gov/main/OneSection.aspx?section=144.020
+clothing_accessories,sst,20020,yes,"Clothing accessories such as handbags, luggage, umbrellas, wallets and watches are taxed like other goods",https://revisor.mo.gov/main/OneSection.aspx?section=144.020
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed like other goods,https://revisor.mo.gov/main/OneSection.aspx?section=144.020
+food_and_food_ingredients,sst,40030,reduced,"Food that can be bought with food stamps pays a 1.225% state rate instead of 4.225%, plus the full local taxes (RSMo 144.014)",https://dor.mo.gov/taxation/business/tax-types/sales-use/reduction-on-food.html
+candy,sst,40010,reduced,"Candy can be bought with food stamps, so it pays the food rate (RSMo 144.014)",https://dor.mo.gov/taxation/business/tax-types/sales-use/reduction-on-food.html
+soft_drinks,sst,40050,reduced,"Soft drinks can be bought with food stamps, so they pay the food rate (RSMo 144.014)",https://dor.mo.gov/taxation/business/tax-types/sales-use/reduction-on-food.html
+bottled_water,sst,40060,reduced,"Bottled water can be bought with food stamps, so it pays the food rate (RSMo 144.014)",https://dor.mo.gov/taxation/business/tax-types/sales-use/reduction-on-food.html
+dietary_supplements,sst,40020,yes,"Vitamins and supplements with a supplement facts label are taxed at the full rate; those with a nutrition facts label are food (DOR pharmacy tax matrix)",https://dor.mo.gov/taxation/business/documents/Pharmacies-and-Drug-Stores.pdf
+prepared_food,sst,41000,yes,Hot food and food prepared for eating on the spot pay the full rate (RSMo 144.014),https://dor.mo.gov/taxation/business/tax-types/sales-use/reduction-on-food.html
+prescription_drugs,sst,51020,no,Prescription drugs are exempt (RSMo 144.030.2(18)),https://dor.mo.gov/taxation/business/documents/Pharmacies-and-Drug-Stores.pdf
+over_the_counter_drugs,sst,51130,yes,"Nonprescription drugs are taxed unless prescribed (DOR pharmacy tax matrix)",https://dor.mo.gov/taxation/business/documents/Pharmacies-and-Drug-Stores.pdf
+digital_audio_visual_works,sst,31040,no,"Movies and shows delivered electronically are not tangible goods, so not taxed",https://dor.mo.gov/resources/official-final-rules/documents/12_CSR_10-110_400_Newspapers_Other_Publications.pdf
+digital_audio_works,sst,31070,no,"Music delivered electronically is not tangible goods, so not taxed",https://dor.mo.gov/resources/official-final-rules/documents/12_CSR_10-110_400_Newspapers_Other_Publications.pdf
+digital_books,sst,31100,no,"Publications that are not in tangible form are not taxed (12 CSR 10-110.400)",https://dor.mo.gov/resources/official-final-rules/documents/12_CSR_10-110_400_Newspapers_Other_Publications.pdf
+prewritten_software,sst,30040,yes,Software on a disk or other tangible medium is taxed like other goods,https://revisor.mo.gov/main/OneSection.aspx?section=144.020
+prewritten_software_electronic,sst,30050,no,"Software delivered electronically, with no tangible medium, is not tangible goods, so not taxed",https://revisor.mo.gov/main/OneSection.aspx?section=144.020
+software_as_a_service,stripe,txcd_10103001,no,"Software used online is a service, and Missouri taxes only the services its law names",https://revisor.mo.gov/main/OneSection.aspx?section=144.020
+software_as_a_service_business,stripe,txcd_10103001,no,"SaaS for business use: a service, not taxed",https://revisor.mo.gov/main/OneSection.aspx?section=144.020
+software_as_a_service_personal,stripe,txcd_10103000,no,"SaaS for personal use: a service, not taxed",https://revisor.mo.gov/main/OneSection.aspx?section=144.020
+digital_newspapers,stripe,txcd_10304000,no,"Publications that are not in tangible form are not taxed (12 CSR 10-110.400)",https://dor.mo.gov/resources/official-final-rules/documents/12_CSR_10-110_400_Newspapers_Other_Publications.pdf
+printed_newspapers,state_law,12 CSR 10-110.400(1),yes,"Newspapers, magazines and other printed publications are taxed like other goods",https://dor.mo.gov/resources/official-final-rules/documents/12_CSR_10-110_400_Newspapers_Other_Publications.pdf
+delivery_charges,sst,11010,proportional,"A delivery charge the buyer must pay to get the goods is part of the sale price (12 CSR 10-103.600(3)(A)1; LR 8359), so it is taxed in the same share as the goods delivered (by price)",https://dor.mo.gov/rulings/show/8359
