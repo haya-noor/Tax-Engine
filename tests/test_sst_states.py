@@ -32,6 +32,7 @@ RATE_RANGES = {
     "OK": ("0.0485", "0.115"),
     "NE": ("0.055", "0.075"),
     "IA": ("0.06", "0.07"),
+    "MO": ("0.04225", "0.101"),
 }
 FLAT_RATES = {"IN": "0.07", "MI": "0.06", "NJ": "0.06625", "RI": "0.07", "KY": "0.06"}
 SAMPLES = 40        # street ranges and ZIP+4 ranges tried per state
