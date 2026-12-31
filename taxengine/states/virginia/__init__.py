@@ -42,4 +42,4 @@ SETUP = FlatState("VA", "Virginia", "0.043", HERE,
                   extra_zips=("27048", "28675", "37642", "37752"),
                   local_tax=LocalTax(HERE, RATES_SOURCE, rates="local_tax.csv", level="county",
                                      label="local sales tax"),
-                  reduced_rate=("0", LOCAL_RATE))
+                  reduced_rate="0")       # groceries: LOCAL_RATE only (local_tax.csv)
