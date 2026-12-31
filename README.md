@@ -12,7 +12,7 @@ sales tax for each line, broken down by state, county, city and special district
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
   (SST) definitions, so they mean the same in every state. Washington, Ohio,
   Georgia, North Carolina, Indiana, Michigan, New Jersey, Wisconsin,
-  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine, Maryland, Massachusetts, Pennsylvania, Virginia and the District of Columbia have rules so far.
+  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine, Maryland, Massachusetts, Pennsylvania, Virginia, South Carolina and the District of Columbia have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -159,11 +159,12 @@ Indiana, Michigan, New Jersey, Rhode Island and Kentucky have one rate everywher
 (`flat=True`; see [taxengine/states/indiana/README.md](taxengine/states/indiana/README.md)).
 Connecticut, Maine, Maryland, Massachusetts and DC are not SST members: each has one rate set in statute and no local
 taxes, so the rate is in its `__init__.py` with the law it comes from (`taxengine/shared/flat_state.py`;
-see [taxengine/states/connecticut/README.md](taxengine/states/connecticut/README.md)). Pennsylvania
-and Virginia work the same way, plus a local sales tax by county or city, and Massachusetts
+see [taxengine/states/connecticut/README.md](taxengine/states/connecticut/README.md)). Pennsylvania,
+Virginia and South Carolina work the same way, plus a local sales tax by county or city, and Massachusetts
 a local meals excise by town; each keeps its places and their rates in its folder
 (`taxengine/shared/local_tax.py`; see [taxengine/states/pennsylvania/README.md](taxengine/states/pennsylvania/README.md),
-[taxengine/states/virginia/README.md](taxengine/states/virginia/README.md)
+[taxengine/states/virginia/README.md](taxengine/states/virginia/README.md),
+[taxengine/states/south_carolina/README.md](taxengine/states/south_carolina/README.md)
 and [taxengine/states/massachusetts/README.md](taxengine/states/massachusetts/README.md)). The SST
 reader is shared, so another SST member state is a folder with a one-line
 `__init__.py` (`taxengine/shared/sst_state.py`) and its `taxability.csv`. There is
@@ -231,7 +232,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         sst_update.py             downloads an SST state's files each quarter
         sst_state.py              sets up an SST state from its code, name and FIPS number
         flat_state.py             sets up a state with one rate set in statute and no local taxes
-        local_tax.py              a local tax set by place (Pennsylvania and Virginia counties, Massachusetts meals)
+        local_tax.py              a local tax set by place (PA, VA and SC counties, Massachusetts meals)
         county_names.csv          county names by FIPS code, for every state
         cart_tax.py               tax for a whole cart: lines, discounts, shipping
         product_taxability.py     reads each state's product rules
@@ -272,6 +273,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         district_of_columbia/     DC only: same shape as connecticut/, with a dated rate change
         pennsylvania/             PA only: like connecticut/, plus Allegheny County's and Philadelphia's local tax
         virginia/                 VA only: like pennsylvania/, a local rate in every county and city, groceries at 1%
+        south_carolina/           SC only: like virginia/, a local rate by county, groceries at the county's food rate
     adapters/                 connections to other systems
       stripe_invoice_tax.py     puts the engine's tax on Stripe invoices
       stripe_monthly_report.py  totals the taxed Stripe invoices for a month

@@ -5,7 +5,7 @@
 zip_towns.csv: the counties and independent cities each ZIP code reaches into, largest land
 area first, from the Census Bureau's 2020 ZCTA to county subdivision file.
 local_tax.csv: every county and city with its local rate, LOCAL_RATE plus its ADDITIONAL
-taxes (__init__.py).
+taxes (__init__.py), and its grocery rate, LOCAL_RATE alone (58.1-611.1).
 """
 
 from decimal import Decimal
@@ -26,7 +26,8 @@ def main():
     rates = {name: Decimal(LOCAL_RATE) + sum((Decimal(r) for r, _, names in ADDITIONAL.values() if name in names),
                                              Decimal(0))
              for name in {t for places in towns.values() for t in places}}
-    write_csv(HERE / "local_tax.csv", ["town", "rate"], sorted(rates.items()))
+    write_csv(HERE / "local_tax.csv", ["town", "rate", "reduced"],
+              ((town, rate, LOCAL_RATE) for town, rate in sorted(rates.items())))
     print(f"{len(towns)} ZIP codes; {len(rates)} counties and cities")
 
 

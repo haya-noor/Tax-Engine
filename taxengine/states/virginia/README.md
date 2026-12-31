@@ -20,7 +20,7 @@ set in law, so they are in `__init__.py` (`LOCAL_RATE` and `ADDITIONAL`), the sa
 |---|---|
 | `__init__.py` | registers the state: code, name, rates, and which ZIP codes are in it |
 | `taxability.csv` | which product categories are taxed in Virginia |
-| `local_tax.csv` | every county and independent city with its local rate (1% to 2.7%) |
+| `local_tax.csv` | every county and independent city with its local rate (1% to 2.7%) and grocery rate (1%) |
 | `zip_towns.csv` | the counties and cities each ZIP code reaches into, largest first |
 | `update_local_tax.py` | rebuilds the two files above from the Census Bureau and `__init__.py` |
 
