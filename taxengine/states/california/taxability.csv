@@ -1,0 +1,25 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category): the 7.25% base rate plus the city's or county's district taxes",https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed,https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm
+clothing_accessories,sst,20020,yes,"Handbags, luggage, umbrellas, wallets and watches are taxed",https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed,https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm
+food_and_food_ingredients,sst,40030,no,Food for home use is exempt (Regulation 1602),https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1602.html
+candy,sst,40010,no,"Candy, confectionery, chewing gum and snack foods are food products, exempt (Regulation 1602(a)(1))",https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1602.html
+soft_drinks,sst,40050,yes,"Carbonated drinks are taxed (Regulation 1602(a)(3)); sweetened drinks that aren't carbonated, such as juice drinks, are exempt food products",https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1602.html
+bottled_water,sst,40060,no,"Still water is an exempt food product; sparkling water is taxed (Regulation 1602(a)(2))",https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1602.html
+dietary_supplements,sst,40020,yes,"Products labeled as dietary or food supplements, such as vitamins and protein powder, are taxed (Regulation 1602(a)(4))",https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1602.html
+prepared_food,sst,41000,yes,Hot food and meals are taxed (Regulation 1603),https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1603.html
+prescription_drugs,sst,51020,no,Medicines prescribed by a licensed practitioner are exempt (Regulation 1591),https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1591.html
+over_the_counter_drugs,sst,51130,yes,Medicines sold without a prescription are taxed (Regulation 1591),https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1591.html
+digital_audio_visual_works,sst,31040,no,"Movies and shows delivered electronically are not tangible property, so not taxed (Rev. & Tax. Code 6016)",https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=6016
+digital_audio_works,sst,31070,no,"Music delivered electronically is not tangible property, so not taxed (Rev. & Tax. Code 6016)",https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=6016
+digital_books,sst,31100,no,"E-books delivered electronically are not tangible property, so not taxed (Rev. & Tax. Code 6016)",https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=6016
+prewritten_software,sst,30040,yes,"Software on a disc, drive or other storage media is taxed (Regulation 1502)",https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1502.html
+prewritten_software_electronic,sst,30050,no,"Software downloaded with no storage media is not taxed (Regulation 1502(f)(1)(D))",https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1502.html
+software_as_a_service,stripe,txcd_10103001,no,"Software used online, with nothing tangible transferred, is not taxed (Regulation 1502)",https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1502.html
+software_as_a_service_business,stripe,txcd_10103001,no,"Software used online, with nothing tangible transferred, is not taxed (Regulation 1502)",https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1502.html
+software_as_a_service_personal,stripe,txcd_10103000,no,"Software used online, with nothing tangible transferred, is not taxed (Regulation 1502)",https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1502.html
+digital_newspapers,stripe,txcd_10304000,no,"Digital-only newspaper subscriptions are not taxed; only the print edition is (Regulation 1590(b))",https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1590.html
+printed_newspapers,state_law,Regulation 1590,yes,"Newspapers and periodicals are taxed unless given away or sent to a nonprofit's members (Regulation 1590(b))",https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1590.html
+delivery_charges,sst,11010,no,"Shipping by mail or common carrier, stated separately on the invoice, is not taxed up to its cost to the seller; handling charges, and delivery in the seller's own vehicles when the sale is made at the buyer's door, are taxed (Regulation 1628)",https://www.cdtfa.ca.gov/lawguides/vol1/sutr/1628.html

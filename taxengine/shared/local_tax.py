@@ -1,6 +1,7 @@
 """A local tax set by place, in a state whose rate is otherwise the same everywhere:
 Massachusetts towns' 0.75% meals excise, Pennsylvania's 1% in Allegheny County and 2% in
-Philadelphia, and the county and city taxes of Virginia, South Carolina, Florida and New York.
+Philadelphia, and the county and city taxes of Virginia, South Carolina, Florida, New York and
+California.
 
 The state's folder holds two files (the rates file's name is given to LocalTax):
 
@@ -103,21 +104,38 @@ class LocalTax:
         return reduced_rate if reduced else rate
 
 
+def census_zip_land(state_fips, places=False):
+    """{ZIP: {(GEOID, NAMELSAD): land area}} for one state's county subdivisions, or with
+    places=True its Census places (cities, towns and CDPs), from the Census Bureau's 2020
+    ZCTA relationship files. A part that only shares water with the ZIP has land 0."""
+    url, kind = (CENSUS_ZIP_PLACES, "PLACE") if places else (CENSUS_ZIP_TOWNS, "COUSUB")
+    text = urllib.request.urlopen(url).read().decode("utf-8-sig")
+    land = defaultdict(dict)
+    for r in csv.DictReader(io.StringIO(text), delimiter="|"):
+        geoid, name = r[f"GEOID_{kind}_20"], r[f"NAMELSAD_{kind}_20"]
+        if geoid.startswith(state_fips) and r["GEOID_ZCTA5_20"] and name != "County subdivisions not defined":
+            land[r["GEOID_ZCTA5_20"]][(geoid, name)] = int(r["AREALAND_PART"])
+    return land
+
+
+def largest_first(parts):
+    """The names in {name: land area}, largest first, leaving out those with no land unless
+    none has any (a ZIP that is all water)."""
+    return [n for n, l in sorted(parts.items(), key=lambda p: (p[1], p[0]), reverse=True)
+            if l or not any(parts.values())]
+
+
 def census_zip_towns(state_fips, name=lambda namelsad, county_fips: namelsad):
     """{ZIP: [place, ...]} for one state, largest land area first, from the Census Bureau's
     2020 ZCTA to county subdivision file. name(NAMELSAD, county FIPS) gives each place's
-    name; subdivisions given the same name are one place (a county, in Virginia). A place
-    that only shares water with the ZIP is left out, unless the ZIP is all water."""
-    text = urllib.request.urlopen(CENSUS_ZIP_TOWNS).read().decode("utf-8-sig")
-    land = defaultdict(lambda: defaultdict(int))
-    for r in csv.DictReader(io.StringIO(text), delimiter="|"):
-        geoid = r["GEOID_COUSUB_20"]
-        if geoid.startswith(state_fips) and r["GEOID_ZCTA5_20"]:
-            if r["NAMELSAD_COUSUB_20"] != "County subdivisions not defined":
-                land[r["GEOID_ZCTA5_20"]][name(r["NAMELSAD_COUSUB_20"], geoid[2:5])] += int(r["AREALAND_PART"])
-    return {z: [n for n, l in sorted(parts.items(), key=lambda p: (p[1], p[0]), reverse=True)
-                if l or not any(parts.values())]
-            for z, parts in sorted(land.items())}
+    name; subdivisions given the same name are one place (a county, in Virginia)."""
+    towns = {}
+    for zip5, parts in sorted(census_zip_land(state_fips).items()):
+        land = defaultdict(int)
+        for (geoid, namelsad), area in parts.items():
+            land[name(namelsad, geoid[2:5])] += area
+        towns[zip5] = largest_first(land)
+    return towns
 
 
 def census_zip_places(geoids):
@@ -125,16 +143,8 @@ def census_zip_places(geoids):
     Census place GEOID ("4549075": Myrtle Beach city), from the Census Bureau's 2020 ZCTA to
     place file. For a city tax set inside a county tax: the city follows the counties in
     zip_towns.csv, so an address gets it when its city names it."""
-    text = urllib.request.urlopen(CENSUS_ZIP_PLACES).read().decode("utf-8-sig")
     out = defaultdict(list)
-    for r in csv.DictReader(io.StringIO(text), delimiter="|"):
-        if r["GEOID_PLACE_20"] in geoids and r["GEOID_ZCTA5_20"] and int(r["AREALAND_PART"]):
-            out[r["GEOID_ZCTA5_20"]].append(r["NAMELSAD_PLACE_20"])
-    return dict(out)
-
-
-def write_csv(path, header, rows):
-    with open(path, "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(header)
-        w.writerows(rows)
+    for state_fips in sorted({g[:2] for g in geoids}):
+        for zip5, parts in census_zip_land(state_fips, places=True).items():
+            out[zip5] += [name for (geoid, name), area in parts.items() if geoid in geoids and area]
+    return {z: cities for z, cities in out.items() if cities}

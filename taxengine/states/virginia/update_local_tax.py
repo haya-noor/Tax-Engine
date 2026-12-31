@@ -11,7 +11,8 @@ taxes (__init__.py), and its grocery rate, LOCAL_RATE alone (58.1-611.1).
 from decimal import Decimal
 
 from ...shared.county_names import county_names
-from ...shared.local_tax import census_zip_towns, write_csv
+from ...shared.local_tax import census_zip_towns
+from ...shared.rate_files import write_csv
 from . import ADDITIONAL, HERE, LOCAL_RATE
 
 LOCALITIES = county_names("51")         # 51: Virginia

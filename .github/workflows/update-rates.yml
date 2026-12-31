@@ -160,6 +160,11 @@ jobs:
             folder: taxengine/states/illinois/
             source: the Illinois Department of Revenue (https://tax.illinois.gov/research/taxrates/machine-readable-file-address-specific.html)
             note: Illinois's files hold one period's rates, used as soon as they are merged, so merge this on the day they start (January 1 or July 1).
+          - state: CA
+            name: California
+            command: python -m taxengine.states.california.update_local_tax
+            folder: taxengine/states/california/
+            source: the California Department of Tax and Fee Administration (https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm)
     steps:
       - uses: actions/checkout@v4
 

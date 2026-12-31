@@ -1,0 +1,544 @@
+town,rate,effective,jurisdiction
+Adelanto,0.005,2026-10-01,Adelanto district taxes
+Agoura Hills,0.03,2026-10-01,Agoura Hills district taxes
+Alameda,0.035,2026-10-01,Alameda district taxes
+Alameda County,0.03,2026-10-01,Alameda County district taxes
+Albany,0.035,2026-10-01,Albany district taxes
+Alhambra,0.0375,2026-10-01,Alhambra district taxes
+Aliso Viejo,0.005,2026-10-01,Aliso Viejo district taxes
+Alpine County,0,2026-10-01,Alpine County district taxes
+Alturas,0,2026-10-01,Alturas district taxes
+Amador City,0.0075,2026-10-01,Amador City district taxes
+Amador County,0.005,2026-10-01,Amador County district taxes
+American Canyon,0.005,2026-10-01,American Canyon district taxes
+Anaheim,0.005,2026-10-01,Anaheim district taxes
+Anderson,0.005,2026-10-01,Anderson district taxes
+Angels Camp,0.015,2026-10-01,Angels Camp district taxes
+Antioch,0.025,2026-10-01,Antioch district taxes
+Apple Valley,0.015,2026-10-01,Apple Valley district taxes
+Arcadia,0.0375,2026-10-01,Arcadia district taxes
+Arcata,0.03,2026-10-01,Arcata district taxes
+Arroyo Grande,0.015,2026-10-01,Arroyo Grande district taxes
+Artesia,0.0375,2026-10-01,Artesia district taxes
+Arvin,0.01,2026-10-01,Arvin district taxes
+Atascadero,0.015,2026-10-01,Atascadero district taxes
+Atherton,0.02125,2026-10-01,Atherton district taxes
+Atwater,0.015,2026-10-01,Atwater district taxes
+Auburn,0,2026-10-01,Auburn district taxes
+Avalon,0.035,2026-10-01,Avalon district taxes
+Avenal,0.01,2026-10-01,Avenal district taxes
+Azusa,0.04,2026-10-01,Azusa district taxes
+Bakersfield,0.01,2026-10-01,Bakersfield district taxes
+Baldwin Park,0.0375,2026-10-01,Baldwin Park district taxes
+Banning,0.005,2026-10-01,Banning district taxes
+Barstow,0.015,2026-10-01,Barstow district taxes
+Beaumont,0.005,2026-10-01,Beaumont district taxes
+Bell,0.03,2026-10-01,Bell district taxes
+Bell,0.04,2027-01-01,Bell district taxes
+Bell Gardens,0.04,2026-10-01,Bell Gardens district taxes
+Bellflower,0.0375,2026-10-01,Bellflower district taxes
+Belmont,0.02625,2026-10-01,Belmont district taxes
+Belvedere,0.01,2026-10-01,Belvedere district taxes
+Benicia,0.02375,2026-10-01,Benicia district taxes
+Berkeley,0.03,2026-10-01,Berkeley district taxes
+Beverly Hills,0.03,2026-10-01,Beverly Hills district taxes
+Big Bear Lake,0.005,2026-10-01,Big Bear Lake district taxes
+Biggs,0.01,2026-10-01,Biggs district taxes
+Bishop,0.015,2026-10-01,Bishop district taxes
+Blue Lake,0.025,2026-10-01,Blue Lake district taxes
+Blythe,0.015,2026-10-01,Blythe district taxes
+Bradbury,0.03,2026-10-01,Bradbury district taxes
+Brawley,0.015,2026-10-01,Brawley district taxes
+Brea,0.005,2026-10-01,Brea district taxes
+Brentwood,0.015,2026-10-01,Brentwood district taxes
+Brisbane,0.02625,2026-10-01,Brisbane district taxes
+Buellton,0.005,2026-10-01,Buellton district taxes
+Buena Park,0.015,2026-10-01,Buena Park district taxes
+Burbank,0.0375,2026-10-01,Burbank district taxes
+Burlingame,0.02375,2026-10-01,Burlingame district taxes
+Butte County,0.01,2026-10-01,Butte County district taxes
+Calabasas,0.04,2026-10-01,Calabasas district taxes
+Calaveras County,0.01,2026-10-01,Calaveras County district taxes
+Calexico,0.01,2026-10-01,Calexico district taxes
+California City,0.01,2026-10-01,California City district taxes
+Calimesa,0.005,2026-10-01,Calimesa district taxes
+Calipatria,0.005,2026-10-01,Calipatria district taxes
+Calistoga,0.005,2026-10-01,Calistoga district taxes
+Camarillo,0,2026-10-01,Camarillo district taxes
+Campbell,0.0325,2026-10-01,Campbell district taxes
+Canyon Lake,0.005,2026-10-01,Canyon Lake district taxes
+Capitola,0.02,2026-10-01,Capitola district taxes
+Carlsbad,0.005,2026-10-01,Carlsbad district taxes
+Carmel-by-the-Sea,0.02,2026-10-01,Carmel-by-the-Sea district taxes
+Carpinteria,0.0175,2026-10-01,Carpinteria district taxes
+Carson,0.0375,2026-10-01,Carson district taxes
+Cathedral City,0.02,2026-10-01,Cathedral City district taxes
+Ceres,0.01125,2026-10-01,Ceres district taxes
+Cerritos,0.03,2026-10-01,Cerritos district taxes
+Chico,0.02,2026-10-01,Chico district taxes
+Chino,0.015,2026-10-01,Chino district taxes
+Chino Hills,0.005,2026-10-01,Chino Hills district taxes
+Chowchilla,0.015,2026-10-01,Chowchilla district taxes
+Chula Vista,0.015,2026-10-01,Chula Vista district taxes
+Citrus Heights,0.005,2026-10-01,Citrus Heights district taxes
+Claremont,0.03,2026-10-01,Claremont district taxes
+Clayton,0.015,2026-10-01,Clayton district taxes
+Clearlake,0.015,2026-10-01,Clearlake district taxes
+Cloverdale,0.0275,2026-10-01,Cloverdale district taxes
+Clovis,0.01725,2026-10-01,Clovis district taxes
+Coachella,0.015,2026-10-01,Coachella district taxes
+Coalinga,0.01725,2026-10-01,Coalinga district taxes
+Colfax,0,2026-10-01,Colfax district taxes
+Colma,0.02625,2026-10-01,Colma district taxes
+Colton,0.015,2026-10-01,Colton district taxes
+Colusa,0.015,2026-10-01,Colusa district taxes
+Colusa County,0.005,2026-10-01,Colusa County district taxes
+Commerce,0.04,2026-10-01,Commerce district taxes
+Compton,0.04,2026-10-01,Compton district taxes
+Concord,0.025,2026-10-01,Concord district taxes
+Contra Costa County,0.015,2026-10-01,Contra Costa County district taxes
+Corcoran,0.01,2026-10-01,Corcoran district taxes
+Corning,0.005,2026-10-01,Corning district taxes
+Corona,0.015,2026-10-01,Corona district taxes
+Coronado,0.005,2026-10-01,Coronado district taxes
+Corte Madera,0.0175,2026-10-01,Corte Madera district taxes
+Costa Mesa,0.005,2026-10-01,Costa Mesa district taxes
+Cotati,0.03,2026-10-01,Cotati district taxes
+Covina,0.04,2026-10-01,Covina district taxes
+Crescent City,0.01,2026-10-01,Crescent City district taxes
+Cudahy,0.0375,2026-10-01,Cudahy district taxes
+Culver City,0.04,2026-10-01,Culver City district taxes
+Cupertino,0.025,2026-10-01,Cupertino district taxes
+Cypress,0.005,2026-10-01,Cypress district taxes
+Daly City,0.02625,2026-10-01,Daly City district taxes
+Dana Point,0.005,2026-10-01,Dana Point district taxes
+Danville,0.015,2026-10-01,Danville district taxes
+Davis,0.02,2026-10-01,Davis district taxes
+Del Mar,0.015,2026-10-01,Del Mar district taxes
+Del Norte County,0.01,2026-10-01,Del Norte County district taxes
+Del Rey Oaks,0.02,2026-10-01,Del Rey Oaks district taxes
+Delano,0.01,2026-10-01,Delano district taxes
+Desert Hot Springs,0.015,2026-10-01,Desert Hot Springs district taxes
+Diamond Bar,0.03,2026-10-01,Diamond Bar district taxes
+Dinuba,0.0125,2026-10-01,Dinuba district taxes
+Dixon,0.01125,2026-10-01,Dixon district taxes
+Dorris,0,2026-10-01,Dorris district taxes
+Dos Palos,0.01,2026-10-01,Dos Palos district taxes
+Downey,0.0375,2026-10-01,Downey district taxes
+Duarte,0.0375,2026-10-01,Duarte district taxes
+Dublin,0.03,2026-10-01,Dublin district taxes
+Dunsmuir,0.01,2026-10-01,Dunsmuir district taxes
+East Palo Alto,0.02625,2026-10-01,East Palo Alto district taxes
+Eastvale,0.005,2026-10-01,Eastvale district taxes
+El Cajon,0.01,2026-10-01,El Cajon district taxes
+El Centro,0.01,2026-10-01,El Centro district taxes
+El Cerrito,0.03,2026-10-01,El Cerrito district taxes
+El Dorado County,0,2026-10-01,El Dorado County district taxes
+El Monte,0.0375,2026-10-01,El Monte district taxes
+El Segundo,0.035,2026-10-01,El Segundo district taxes
+Elk Grove,0.015,2026-10-01,Elk Grove district taxes
+Emeryville,0.0325,2026-10-01,Emeryville district taxes
+Encinitas,0.005,2026-10-01,Encinitas district taxes
+Escalon,0.015,2026-10-01,Escalon district taxes
+Escondido,0.015,2026-10-01,Escondido district taxes
+Etna,0,2026-10-01,Etna district taxes
+Eureka,0.03,2026-10-01,Eureka district taxes
+Exeter,0.015,2026-10-01,Exeter district taxes
+Fairfax,0.0175,2026-10-01,Fairfax district taxes
+Fairfield,0.01125,2026-10-01,Fairfield district taxes
+Farmersville,0.015,2026-10-01,Farmersville district taxes
+Ferndale,0.0225,2026-10-01,Ferndale district taxes
+Fillmore,0,2026-10-01,Fillmore district taxes
+Firebaugh,0.00725,2026-10-01,Firebaugh district taxes
+Folsom,0.005,2026-10-01,Folsom district taxes
+Fontana,0.015,2026-10-01,Fontana district taxes
+Fort Bragg,0.02,2026-10-01,Fort Bragg district taxes
+Fort Jones,0,2026-10-01,Fort Jones district taxes
+Fortuna,0.0225,2026-10-01,Fortuna district taxes
+Foster City,0.02125,2026-10-01,Foster City district taxes
+Fountain Valley,0.015,2026-10-01,Fountain Valley district taxes
+Fowler,0.01725,2026-10-01,Fowler district taxes
+Fremont,0.03,2026-10-01,Fremont district taxes
+Fresno,0.011,2026-10-01,Fresno district taxes
+Fresno County,0.00725,2026-10-01,Fresno County district taxes
+Fullerton,0.005,2026-10-01,Fullerton district taxes
+Galt,0.02,2026-10-01,Galt district taxes
+Garden Grove,0.015,2026-10-01,Garden Grove district taxes
+Gardena,0.04,2026-10-01,Gardena district taxes
+Gilroy,0.025,2026-10-01,Gilroy district taxes
+Glendale,0.0375,2026-10-01,Glendale district taxes
+Glendora,0.04,2026-10-01,Glendora district taxes
+Glenn County,0,2026-10-01,Glenn County district taxes
+Goleta,0.015,2026-10-01,Goleta district taxes
+Gonzales,0.015,2026-10-01,Gonzales district taxes
+Grand Terrace,0.005,2026-10-01,Grand Terrace district taxes
+Grass Valley,0.01625,2026-10-01,Grass Valley district taxes
+Greenfield,0.0225,2026-10-01,Greenfield district taxes
+Gridley,0.01,2026-10-01,Gridley district taxes
+Grover Beach,0.015,2026-10-01,Grover Beach district taxes
+Guadalupe,0.015,2026-10-01,Guadalupe district taxes
+Gustine,0.01,2026-10-01,Gustine district taxes
+Half Moon Bay,0.02625,2026-10-01,Half Moon Bay district taxes
+Hanford,0.01,2026-10-01,Hanford district taxes
+Hawaiian Gardens,0.0375,2026-10-01,Hawaiian Gardens district taxes
+Hawthorne,0.0375,2026-10-01,Hawthorne district taxes
+Hayward,0.035,2026-10-01,Hayward district taxes
+Healdsburg,0.025,2026-10-01,Healdsburg district taxes
+Hemet,0.015,2026-10-01,Hemet district taxes
+Hercules,0.02,2026-10-01,Hercules district taxes
+Hermosa Beach,0.03,2026-10-01,Hermosa Beach district taxes
+Hesperia,0.005,2026-10-01,Hesperia district taxes
+Hidden Hills,0.03,2026-10-01,Hidden Hills district taxes
+Highland,0.005,2026-10-01,Highland district taxes
+Hillsborough,0.02125,2026-10-01,Hillsborough district taxes
+Hollister,0.02,2026-10-01,Hollister district taxes
+Holtville,0.005,2026-10-01,Holtville district taxes
+Hughson,0.00625,2026-10-01,Hughson district taxes
+Humboldt County,0.015,2026-10-01,Humboldt County district taxes
+Huntington Beach,0.005,2026-10-01,Huntington Beach district taxes
+Huntington Park,0.0375,2026-10-01,Huntington Park district taxes
+Huron,0.01725,2026-10-01,Huron district taxes
+Imperial,0.005,2026-10-01,Imperial district taxes
+Imperial Beach,0.015,2026-10-01,Imperial Beach district taxes
+Imperial County,0.005,2026-10-01,Imperial County district taxes
+Indian Wells,0.005,2026-10-01,Indian Wells district taxes
+Indio,0.015,2026-10-01,Indio district taxes
+Industry,0.03,2026-10-01,Industry district taxes
+Inglewood,0.035,2026-10-01,Inglewood district taxes
+Inyo County,0.005,2026-10-01,Inyo County district taxes
+Ione,0.005,2026-10-01,Ione district taxes
+Irvine,0.005,2026-10-01,Irvine district taxes
+Irwindale,0.04,2026-10-01,Irwindale district taxes
+Isleton,0.015,2026-10-01,Isleton district taxes
+Jackson,0.005,2026-10-01,Jackson district taxes
+Jurupa Valley,0.005,2026-10-01,Jurupa Valley district taxes
+Kerman,0.01725,2026-10-01,Kerman district taxes
+Kern County,0.01,2026-10-01,Kern County district taxes
+King City,0.015,2026-10-01,King City district taxes
+Kings County,0,2026-10-01,Kings County district taxes
+Kingsburg,0.01725,2026-10-01,Kingsburg district taxes
+La Cañada Flintridge,0.0375,2026-10-01,La Cañada Flintridge district taxes
+La Habra,0.015,2026-10-01,La Habra district taxes
+La Habra Heights,0.03,2026-10-01,La Habra Heights district taxes
+La Mesa,0.0125,2026-10-01,La Mesa district taxes
+La Mirada,0.03,2026-10-01,La Mirada district taxes
+La Palma,0.015,2026-10-01,La Palma district taxes
+La Puente,0.035,2026-10-01,La Puente district taxes
+La Quinta,0.015,2026-10-01,La Quinta district taxes
+La Verne,0.0375,2026-10-01,La Verne district taxes
+Lafayette,0.02,2026-10-01,Lafayette district taxes
+Laguna Beach,0.005,2026-10-01,Laguna Beach district taxes
+Laguna Hills,0.005,2026-10-01,Laguna Hills district taxes
+Laguna Niguel,0.005,2026-10-01,Laguna Niguel district taxes
+Laguna Woods,0.005,2026-10-01,Laguna Woods district taxes
+Lake County,0,2026-10-01,Lake County district taxes
+Lake Elsinore,0.015,2026-10-01,Lake Elsinore district taxes
+Lake Forest,0.005,2026-10-01,Lake Forest district taxes
+Lakeport,0.015,2026-10-01,Lakeport district taxes
+Lakewood,0.0375,2026-10-01,Lakewood district taxes
+Lancaster,0.045,2026-10-01,Lancaster district taxes
+Larkspur,0.02,2026-10-01,Larkspur district taxes
+Lassen County,0,2026-10-01,Lassen County district taxes
+Lathrop,0.015,2026-10-01,Lathrop district taxes
+Lawndale,0.0375,2026-10-01,Lawndale district taxes
+Lemon Grove,0.015,2026-10-01,Lemon Grove district taxes
+Lemoore,0.01,2026-10-01,Lemoore district taxes
+Lincoln,0,2026-10-01,Lincoln district taxes
+Lindsay,0.015,2026-10-01,Lindsay district taxes
+Live Oak,0,2026-10-01,Live Oak district taxes
+Livermore,0.03,2026-10-01,Livermore district taxes
+Livingston,0.015,2026-10-01,Livingston district taxes
+Lodi,0.01,2026-10-01,Lodi district taxes
+Loma Linda,0.005,2026-10-01,Loma Linda district taxes
+Lomita,0.0375,2026-10-01,Lomita district taxes
+Lomita,0.04,2027-01-01,Lomita district taxes
+Lompoc,0.015,2026-10-01,Lompoc district taxes
+Long Beach,0.0375,2026-10-01,Long Beach district taxes
+Loomis,0.0025,2026-10-01,Loomis district taxes
+Los Alamitos,0.02,2026-10-01,Los Alamitos district taxes
+Los Altos,0.025,2026-10-01,Los Altos district taxes
+Los Altos Hills,0.025,2026-10-01,Los Altos Hills district taxes
+Los Angeles,0.03,2026-10-01,Los Angeles district taxes
+Los Angeles County,0.03,2026-10-01,Los Angeles County district taxes
+Los Banos,0.015,2026-10-01,Los Banos district taxes
+Los Gatos,0.02625,2026-10-01,Los Gatos district taxes
+Loyalton,0,2026-10-01,Loyalton district taxes
+Lynwood,0.04,2026-10-01,Lynwood district taxes
+Madera,0.01,2026-10-01,Madera district taxes
+Madera County,0.005,2026-10-01,Madera County district taxes
+Malibu,0.035,2026-10-01,Malibu district taxes
+Mammoth Lakes,0.005,2026-10-01,Mammoth Lakes district taxes
+Manhattan Beach,0.035,2026-10-01,Manhattan Beach district taxes
+Manteca,0.0175,2026-10-01,Manteca district taxes
+Maricopa,0.01,2026-10-01,Maricopa district taxes
+Marin County,0.01,2026-10-01,Marin County district taxes
+Marina,0.02,2026-10-01,Marina district taxes
+Mariposa County,0.01,2026-10-01,Mariposa County district taxes
+Martinez,0.025,2026-10-01,Martinez district taxes
+Marysville,0.01,2026-10-01,Marysville district taxes
+Maywood,0.03,2026-10-01,Maywood district taxes
+McFarland,0.02,2026-10-01,McFarland district taxes
+Mendocino County,0.00625,2026-10-01,Mendocino County district taxes
+Mendota,0.01975,2026-10-01,Mendota district taxes
+Menifee,0.015,2026-10-01,Menifee district taxes
+Menlo Park,0.02125,2026-10-01,Menlo Park district taxes
+Merced,0.01,2026-10-01,Merced district taxes
+Merced County,0.005,2026-10-01,Merced County district taxes
+Mill Valley,0.02,2026-10-01,Mill Valley district taxes
+Millbrae,0.02125,2026-10-01,Millbrae district taxes
+Milpitas,0.0275,2026-10-01,Milpitas district taxes
+Mission Viejo,0.005,2026-10-01,Mission Viejo district taxes
+Modesto,0.01625,2026-10-01,Modesto district taxes
+Modoc County,0,2026-10-01,Modoc County district taxes
+Mono County,0,2026-10-01,Mono County district taxes
+Monrovia,0.0375,2026-10-01,Monrovia district taxes
+Montague,0,2026-10-01,Montague district taxes
+Montclair,0.0175,2026-10-01,Montclair district taxes
+Monte Sereno,0.025,2026-10-01,Monte Sereno district taxes
+Montebello,0.0375,2026-10-01,Montebello district taxes
+Monterey,0.02,2026-10-01,Monterey district taxes
+Monterey County,0.015,2026-10-01,Monterey County district taxes
+Monterey Park,0.0375,2026-10-01,Monterey Park district taxes
+Moorpark,0,2026-10-01,Moorpark district taxes
+Moraga,0.025,2026-10-01,Moraga district taxes
+Moreno Valley,0.015,2026-10-01,Moreno Valley district taxes
+Morgan Hill,0.025,2026-10-01,Morgan Hill district taxes
+Morro Bay,0.015,2026-10-01,Morro Bay district taxes
+Mount Shasta,0.0025,2026-10-01,Mount Shasta district taxes
+Mountain House,0.005,2026-10-01,Mountain House district taxes
+Mountain View,0.025,2026-10-01,Mountain View district taxes
+Murrieta,0.015,2026-10-01,Murrieta district taxes
+Napa,0.015,2026-10-01,Napa district taxes
+Napa County,0.005,2026-10-01,Napa County district taxes
+National City,0.015,2026-10-01,National City district taxes
+Needles,0.005,2026-10-01,Needles district taxes
+Nevada City,0.01625,2026-10-01,Nevada City district taxes
+Nevada County,0.0025,2026-10-01,Nevada County district taxes
+Newark,0.035,2026-10-01,Newark district taxes
+Newman,0.00625,2026-10-01,Newman district taxes
+Newport Beach,0.005,2026-10-01,Newport Beach district taxes
+Norco,0.015,2026-10-01,Norco district taxes
+Norwalk,0.0375,2026-10-01,Norwalk district taxes
+Novato,0.02,2026-10-01,Novato district taxes
+Oakdale,0.01125,2026-10-01,Oakdale district taxes
+Oakland,0.035,2026-10-01,Oakland district taxes
+Oakley,0.015,2026-10-01,Oakley district taxes
+Oceanside,0.01,2026-10-01,Oceanside district taxes
+Ojai,0,2026-10-01,Ojai district taxes
+Ontario,0.015,2026-10-01,Ontario district taxes
+Orange,0.005,2026-10-01,Orange district taxes
+Orange County,0.005,2026-10-01,Orange County district taxes
+Orange Cove,0.00725,2026-10-01,Orange Cove district taxes
+Orinda,0.025,2026-10-01,Orinda district taxes
+Orland,0.01,2026-10-01,Orland district taxes
+Oroville,0.02,2026-10-01,Oroville district taxes
+Oxnard,0.02,2026-10-01,Oxnard district taxes
+Pacific Grove,0.02,2026-10-01,Pacific Grove district taxes
+Pacifica,0.02625,2026-10-01,Pacifica district taxes
+Palm Desert,0.015,2026-10-01,Palm Desert district taxes
+Palm Springs,0.02,2026-10-01,Palm Springs district taxes
+Palmdale,0.045,2026-10-01,Palmdale district taxes
+Palo Alto,0.025,2026-10-01,Palo Alto district taxes
+Palos Verdes Estates,0.03,2026-10-01,Palos Verdes Estates district taxes
+Paradise,0.015,2026-10-01,Paradise district taxes
+Paramount,0.0375,2026-10-01,Paramount district taxes
+Parlier,0.01725,2026-10-01,Parlier district taxes
+Pasadena,0.0375,2026-10-01,Pasadena district taxes
+Paso Robles,0.015,2026-10-01,Paso Robles district taxes
+Patterson,0.00625,2026-10-01,Patterson district taxes
+Perris,0.015,2026-10-01,Perris district taxes
+Petaluma,0.03,2026-10-01,Petaluma district taxes
+Pico Rivera,0.04,2026-10-01,Pico Rivera district taxes
+Piedmont,0.03,2026-10-01,Piedmont district taxes
+Pinole,0.03,2026-10-01,Pinole district taxes
+Pismo Beach,0.01,2026-10-01,Pismo Beach district taxes
+Pittsburg,0.02,2026-10-01,Pittsburg district taxes
+Placentia,0.015,2026-10-01,Placentia district taxes
+Placer County,0,2026-10-01,Placer County district taxes
+Placerville,0.01,2026-10-01,Placerville district taxes
+Pleasant Hill,0.02,2026-10-01,Pleasant Hill district taxes
+Pleasanton,0.03,2026-10-01,Pleasanton district taxes
+Plumas County,0,2026-10-01,Plumas County district taxes
+Plymouth,0.005,2026-10-01,Plymouth district taxes
+Point Arena,0.02,2026-10-01,Point Arena district taxes
+Pomona,0.0375,2026-10-01,Pomona district taxes
+Port Hueneme,0.015,2026-10-01,Port Hueneme district taxes
+Porterville,0.02,2026-10-01,Porterville district taxes
+Portola,0,2026-10-01,Portola district taxes
+Portola Valley,0.02125,2026-10-01,Portola Valley district taxes
+Poway,0.005,2026-10-01,Poway district taxes
+Rancho Cordova,0.015,2026-10-01,Rancho Cordova district taxes
+Rancho Cucamonga,0.005,2026-10-01,Rancho Cucamonga district taxes
+Rancho Mirage,0.005,2026-10-01,Rancho Mirage district taxes
+Rancho Palos Verdes,0.03,2026-10-01,Rancho Palos Verdes district taxes
+Rancho Santa Margarita,0.005,2026-10-01,Rancho Santa Margarita district taxes
+Red Bluff,0.0125,2026-10-01,Red Bluff district taxes
+Redding,0,2026-10-01,Redding district taxes
+Redlands,0.015,2026-10-01,Redlands district taxes
+Redondo Beach,0.03,2026-10-01,Redondo Beach district taxes
+Redwood City,0.02625,2026-10-01,Redwood City district taxes
+Reedley,0.01975,2026-10-01,Reedley district taxes
+Rialto,0.005,2026-10-01,Rialto district taxes
+Richmond,0.025,2026-10-01,Richmond district taxes
+Ridgecrest,0.02,2026-10-01,Ridgecrest district taxes
+Rio Dell,0.0225,2026-10-01,Rio Dell district taxes
+Rio Vista,0.01875,2026-10-01,Rio Vista district taxes
+Ripon,0.005,2026-10-01,Ripon district taxes
+Riverbank,0.00625,2026-10-01,Riverbank district taxes
+Riverside,0.015,2026-10-01,Riverside district taxes
+Riverside County,0.005,2026-10-01,Riverside County district taxes
+Rocklin,0,2026-10-01,Rocklin district taxes
+Rohnert Park,0.025,2026-10-01,Rohnert Park district taxes
+Rolling Hills,0.03,2026-10-01,Rolling Hills district taxes
+Rolling Hills Estates,0.03,2026-10-01,Rolling Hills Estates district taxes
+Rosemead,0.03,2026-10-01,Rosemead district taxes
+Roseville,0.005,2026-10-01,Roseville district taxes
+Ross,0.01,2026-10-01,Ross district taxes
+Sacramento,0.015,2026-10-01,Sacramento district taxes
+Sacramento County,0.005,2026-10-01,Sacramento County district taxes
+Salinas,0.02,2026-10-01,Salinas district taxes
+San Anselmo,0.02,2026-10-01,San Anselmo district taxes
+San Benito County,0.01,2026-10-01,San Benito County district taxes
+San Bernardino,0.015,2026-10-01,San Bernardino district taxes
+San Bernardino County,0.005,2026-10-01,San Bernardino County district taxes
+San Bruno,0.02625,2026-10-01,San Bruno district taxes
+San Carlos,0.02125,2026-10-01,San Carlos district taxes
+San Clemente,0.005,2026-10-01,San Clemente district taxes
+San Diego,0.005,2026-10-01,San Diego district taxes
+San Diego County,0.005,2026-10-01,San Diego County district taxes
+San Dimas,0.03,2026-10-01,San Dimas district taxes
+San Fernando,0.0375,2026-10-01,San Fernando district taxes
+San Francisco,0.01375,2026-10-01,San Francisco district taxes
+San Francisco County,0.01375,2026-10-01,San Francisco County district taxes
+San Gabriel,0.0375,2026-10-01,San Gabriel district taxes
+San Jacinto,0.015,2026-10-01,San Jacinto district taxes
+San Joaquin,0.00725,2026-10-01,San Joaquin district taxes
+San Joaquin County,0.005,2026-10-01,San Joaquin County district taxes
+San Jose,0.0275,2026-10-01,San Jose district taxes
+San Juan Bautista,0.0175,2026-10-01,San Juan Bautista district taxes
+San Juan Capistrano,0.005,2026-10-01,San Juan Capistrano district taxes
+San Leandro,0.035,2026-10-01,San Leandro district taxes
+San Luis Obispo,0.015,2026-10-01,San Luis Obispo district taxes
+San Luis Obispo County,0,2026-10-01,San Luis Obispo County district taxes
+San Marcos,0.015,2026-10-01,San Marcos district taxes
+San Marino,0.04,2026-10-01,San Marino district taxes
+San Mateo,0.02375,2026-10-01,San Mateo district taxes
+San Mateo County,0.02125,2026-10-01,San Mateo County district taxes
+San Pablo,0.0225,2026-10-01,San Pablo district taxes
+San Rafael,0.02,2026-10-01,San Rafael district taxes
+San Ramon,0.025,2026-10-01,San Ramon district taxes
+Sand City,0.02,2026-10-01,Sand City district taxes
+Sanger,0.01475,2026-10-01,Sanger district taxes
+Santa Ana,0.02,2026-10-01,Santa Ana district taxes
+Santa Barbara,0.02,2026-10-01,Santa Barbara district taxes
+Santa Barbara County,0.005,2026-10-01,Santa Barbara County district taxes
+Santa Clara,0.025,2026-10-01,Santa Clara district taxes
+Santa Clara County,0.025,2026-10-01,Santa Clara County district taxes
+Santa Clarita,0.03,2026-10-01,Santa Clarita district taxes
+Santa Cruz,0.025,2026-10-01,Santa Cruz district taxes
+Santa Cruz County,0.0225,2026-10-01,Santa Cruz County district taxes
+Santa Fe Springs,0.0425,2026-10-01,Santa Fe Springs district taxes
+Santa Maria,0.015,2026-10-01,Santa Maria district taxes
+Santa Monica,0.04,2026-10-01,Santa Monica district taxes
+Santa Paula,0.02,2026-10-01,Santa Paula district taxes
+Santa Rosa,0.0275,2026-10-01,Santa Rosa district taxes
+Santee,0.005,2026-10-01,Santee district taxes
+Saratoga,0.025,2026-10-01,Saratoga district taxes
+Sausalito,0.02,2026-10-01,Sausalito district taxes
+Scotts Valley,0.025,2026-10-01,Scotts Valley district taxes
+Seal Beach,0.02,2026-10-01,Seal Beach district taxes
+Seaside,0.02,2026-10-01,Seaside district taxes
+Sebastopol,0.0325,2026-10-01,Sebastopol district taxes
+Selma,0.01225,2026-10-01,Selma district taxes
+Shafter,0,2026-10-01,Shafter district taxes
+Shasta County,0,2026-10-01,Shasta County district taxes
+Shasta Lake,0,2026-10-01,Shasta Lake district taxes
+Sierra County,0,2026-10-01,Sierra County district taxes
+Sierra Madre,0.0375,2026-10-01,Sierra Madre district taxes
+Signal Hill,0.0375,2026-10-01,Signal Hill district taxes
+Simi Valley,0,2026-10-01,Simi Valley district taxes
+Siskiyou County,0,2026-10-01,Siskiyou County district taxes
+Solana Beach,0.015,2026-10-01,Solana Beach district taxes
+Solano County,0.00125,2026-10-01,Solano County district taxes
+Soledad,0.02,2026-10-01,Soledad district taxes
+Solvang,0.015,2026-10-01,Solvang district taxes
+Sonoma,0.03,2026-10-01,Sonoma district taxes
+Sonoma County,0.02,2026-10-01,Sonoma County district taxes
+Sonora,0.015,2026-10-01,Sonora district taxes
+South El Monte,0.04,2026-10-01,South El Monte district taxes
+South Gate,0.04,2026-10-01,South Gate district taxes
+South Lake Tahoe,0.015,2026-10-01,South Lake Tahoe district taxes
+South Pasadena,0.0375,2026-10-01,South Pasadena district taxes
+South San Francisco,0.02625,2026-10-01,South San Francisco district taxes
+St. Helena,0.01,2026-10-01,St. Helena district taxes
+Stanislaus County,0.00625,2026-10-01,Stanislaus County district taxes
+Stanton,0.015,2026-10-01,Stanton district taxes
+Stockton,0.0175,2026-10-01,Stockton district taxes
+Suisun City,0.01875,2026-10-01,Suisun City district taxes
+Sunnyvale,0.025,2026-10-01,Sunnyvale district taxes
+Susanville,0.01,2026-10-01,Susanville district taxes
+Sutter County,0,2026-10-01,Sutter County district taxes
+Sutter Creek,0.015,2026-10-01,Sutter Creek district taxes
+Taft,0.01,2026-10-01,Taft district taxes
+Tehachapi,0.01,2026-10-01,Tehachapi district taxes
+Tehama,0,2026-10-01,Tehama district taxes
+Tehama County,0,2026-10-01,Tehama County district taxes
+Temecula,0.015,2026-10-01,Temecula district taxes
+Temple City,0.0375,2026-10-01,Temple City district taxes
+Thousand Oaks,0,2026-10-01,Thousand Oaks district taxes
+Tiburon,0.01,2026-10-01,Tiburon district taxes
+Torrance,0.035,2026-10-01,Torrance district taxes
+Tracy,0.01,2026-10-01,Tracy district taxes
+Trinidad,0.0225,2026-10-01,Trinidad district taxes
+Trinity County,0,2026-10-01,Trinity County district taxes
+Truckee,0.0175,2026-10-01,Truckee district taxes
+Tulare,0.01,2026-10-01,Tulare district taxes
+Tulare County,0.005,2026-10-01,Tulare County district taxes
+Tulelake,0,2026-10-01,Tulelake district taxes
+Tuolumne County,0,2026-10-01,Tuolumne County district taxes
+Turlock,0.01375,2026-10-01,Turlock district taxes
+Tustin,0.005,2026-10-01,Tustin district taxes
+Twentynine Palms,0.005,2026-10-01,Twentynine Palms district taxes
+Ukiah,0.01625,2026-10-01,Ukiah district taxes
+Union City,0.035,2026-10-01,Union City district taxes
+Upland,0.005,2026-10-01,Upland district taxes
+Vacaville,0.00875,2026-10-01,Vacaville district taxes
+Vallejo,0.02,2026-10-01,Vallejo district taxes
+Ventura,0.005,2026-10-01,Ventura district taxes
+Ventura County,0,2026-10-01,Ventura County district taxes
+Vernon,0.0375,2026-10-01,Vernon district taxes
+Victorville,0.015,2026-10-01,Victorville district taxes
+Villa Park,0.005,2026-10-01,Villa Park district taxes
+Visalia,0.0125,2026-10-01,Visalia district taxes
+Vista,0.01,2026-10-01,Vista district taxes
+Walnut,0.03,2026-10-01,Walnut district taxes
+Walnut Creek,0.02,2026-10-01,Walnut Creek district taxes
+Wasco,0.01,2026-10-01,Wasco district taxes
+Waterford,0.00625,2026-10-01,Waterford district taxes
+Watsonville,0.025,2026-10-01,Watsonville district taxes
+Weed,0.0025,2026-10-01,Weed district taxes
+West Covina,0.03,2026-10-01,West Covina district taxes
+West Hollywood,0.0375,2026-10-01,West Hollywood district taxes
+West Sacramento,0.02,2026-10-01,West Sacramento district taxes
+Westlake Village,0.03,2026-10-01,Westlake Village district taxes
+Westminster,0.02,2026-10-01,Westminster district taxes
+Westmorland,0.005,2026-10-01,Westmorland district taxes
+Wheatland,0.005,2026-10-01,Wheatland district taxes
+Whittier,0.0375,2026-10-01,Whittier district taxes
+Wildomar,0.015,2026-10-01,Wildomar district taxes
+Williams,0.01,2026-10-01,Williams district taxes
+Willits,0.01875,2026-10-01,Willits district taxes
+Willows,0.015,2026-10-01,Willows district taxes
+Windsor,0.02,2026-10-01,Windsor district taxes
+Winters,0.01,2026-10-01,Winters district taxes
+Woodlake,0.015,2026-10-01,Woodlake district taxes
+Woodland,0.0075,2026-10-01,Woodland district taxes
+Woodside,0.02125,2026-10-01,Woodside district taxes
+Yolo County,0,2026-10-01,Yolo County district taxes
+Yorba Linda,0.005,2026-10-01,Yorba Linda district taxes
+Yountville,0.005,2026-10-01,Yountville district taxes
+Yreka,0.015,2026-10-01,Yreka district taxes
+Yuba City,0,2026-10-01,Yuba City district taxes
+Yuba County,0.01,2026-10-01,Yuba County district taxes
+Yucaipa,0.015,2026-10-01,Yucaipa district taxes
+Yucca Valley,0.015,2026-10-01,Yucca Valley district taxes

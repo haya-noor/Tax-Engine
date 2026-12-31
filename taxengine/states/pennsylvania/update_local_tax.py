@@ -10,7 +10,8 @@ local_tax.csv: every one of those places in a county with a local sales tax
 """
 
 from ...shared.county_names import county_names
-from ...shared.local_tax import census_zip_towns, write_csv
+from ...shared.local_tax import census_zip_towns
+from ...shared.rate_files import write_csv
 from . import COUNTY_RATES, HERE
 
 COUNTIES = county_names("42")       # 42: Pennsylvania
