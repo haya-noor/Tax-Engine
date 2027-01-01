@@ -1,0 +1,25 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category): 6%",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed,https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+clothing_accessories,sst,20020,yes,"Handbags, luggage, umbrellas, wallets and watches are taxed",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed,https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+food_and_food_ingredients,sst,40030,yes,"Groceries are taxed at the full rate; Idaho gives residents an income tax credit for it instead",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+candy,sst,40010,yes,Candy is taxed,https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+soft_drinks,sst,40050,yes,Soft drinks are taxed,https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+bottled_water,sst,40060,yes,Bottled water is taxed,https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+dietary_supplements,sst,40020,yes,Dietary supplements are taxed,https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+prepared_food,sst,41000,yes,"Food, meals and drinks are taxed",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+prescription_drugs,sst,51020,no,"Drugs bought with a practitioner's prescription are exempt (Idaho Code 63-3622N)",https://tax.idaho.gov/taxes/sales-use/exemptions/medical-products/introduction/
+over_the_counter_drugs,sst,51130,yes,Medicines sold without a prescription are taxed,https://tax.idaho.gov/taxes/sales-use/exemptions/medical-products/introduction/
+digital_audio_visual_works,sst,31040,yes,"Downloaded movies and shows the buyer keeps for good are tangible property and taxed; streams and rentals are not (Idaho Code 63-3616)",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+digital_audio_works,sst,31070,yes,"Downloaded music the buyer keeps for good is tangible property and taxed; streams are not (Idaho Code 63-3616)",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+digital_books,sst,31100,yes,"E-books the buyer keeps for good are tangible property and taxed (Idaho Code 63-3616)",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+prewritten_software,sst,30040,yes,"Software on a disc, drive or other medium left with the buyer is taxed (Rule 027)",https://www.law.cornell.edu/regulations/idaho/IDAPA-35.01.02.027
+prewritten_software_electronic,sst,30050,no,"Software delivered electronically, with nothing physical left with the buyer, is not tangible property and not taxed (Idaho Code 63-3616(b), Rule 027)",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+software_as_a_service,stripe,txcd_10103001,no,"Software used online is not taxed (Idaho Code 63-3616(b), Rule 027)",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+software_as_a_service_business,stripe,txcd_10103001,no,"Software used online is not taxed (Idaho Code 63-3616(b), Rule 027)",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+software_as_a_service_personal,stripe,txcd_10103000,no,"Software used online is not taxed (Idaho Code 63-3616(b), Rule 027)",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+digital_newspapers,stripe,txcd_10304000,no,"News read online by subscription isn't kept for good, so it is not tangible property and not taxed (Idaho Code 63-3616)",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+printed_newspapers,state_law,Idaho Code 63-3612,yes,"Newspapers and magazines, by subscription or off the shelf, are taxed; only free-distribution newspapers are exempt (63-3622T)",https://tax.idaho.gov/taxes/sales-use/guides-for-certain-groups/retailers/collecting/
+delivery_charges,sst,11010,no,"Shipping and handling to the buyer, billed separately, is not taxed",https://tax.idaho.gov/taxes/sales-use/online-guide/

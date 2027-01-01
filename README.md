@@ -12,7 +12,7 @@ sales tax for each line, broken down by state, county, city and special district
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
   (SST) definitions, so they mean the same in every state. Washington, Ohio,
   Georgia, North Carolina, Indiana, Michigan, New Jersey, Wisconsin,
-  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine, Maryland, Massachusetts, Pennsylvania, Virginia, South Carolina, Florida, Missouri, Mississippi, Illinois, New York, Texas, California, Alabama, Arizona and the District of Columbia have rules so far.
+  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine, Maryland, Massachusetts, Pennsylvania, Virginia, South Carolina, Florida, Missouri, Mississippi, Illinois, New York, Texas, California, Alabama, Arizona, Idaho and the District of Columbia have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -157,11 +157,12 @@ North Carolina, Wisconsin, Minnesota, Utah, Arkansas, Tennessee, Nevada, Wyoming
 [taxengine/states/north_carolina/README.md](taxengine/states/north_carolina/README.md)).
 Indiana, Michigan, New Jersey, Rhode Island and Kentucky have one rate everywhere, so only their SST rate files are kept
 (`flat=True`; see [taxengine/states/indiana/README.md](taxengine/states/indiana/README.md)).
-Connecticut, Maine, Maryland, Massachusetts, Mississippi, Texas, Alabama and DC are not SST members: each has one rate set in statute and no local
+Connecticut, Maine, Maryland, Massachusetts, Mississippi, Texas, Alabama, Idaho and DC are not SST members: each has one rate set in statute and no local
 taxes, so the rate is in its `__init__.py` with the law it comes from (`taxengine/shared/flat_state.py`;
 see [taxengine/states/connecticut/README.md](taxengine/states/connecticut/README.md); Texas adds the 1.75% single local
 use tax rate a remote seller can elect, see [taxengine/states/texas/README.md](taxengine/states/texas/README.md); Alabama
-uses the flat 8% its remote sellers' program charges, see [taxengine/states/alabama/README.md](taxengine/states/alabama/README.md)). Pennsylvania,
+uses the flat 8% its remote sellers' program charges, see [taxengine/states/alabama/README.md](taxengine/states/alabama/README.md);
+Idaho leaves out its resort cities' taxes, which each city runs itself, see [taxengine/states/idaho/README.md](taxengine/states/idaho/README.md)). Pennsylvania,
 Virginia, South Carolina, Florida, New York, California and Arizona work the same way, plus a local sales tax by county or city, and Massachusetts
 a local meals excise by town; each keeps its places and their rates in its folder
 (`taxengine/shared/local_tax.py`; see [taxengine/states/pennsylvania/README.md](taxengine/states/pennsylvania/README.md),
@@ -292,6 +293,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         alabama/                  AL only: like connecticut/, the flat 8% Simplified Sellers Use Tax for remote sellers
         california/               CA only: like new_york/, district taxes by city or unincorporated county, updated quarterly
         arizona/                  AZ only: like california/, county and city taxes, food at the city's food rate
+        idaho/                    ID only: like connecticut/, 6% everywhere (resort city taxes are run by the cities)
     adapters/                 connections to other systems
       stripe_invoice_tax.py     puts the engine's tax on Stripe invoices
       stripe_monthly_report.py  totals the taxed Stripe invoices for a month

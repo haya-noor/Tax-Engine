@@ -1,7 +1,7 @@
 """A state whose sales tax rate is set in statute, with no rate files to read.
 
-Connecticut, Maine, Maryland, Massachusetts, Mississippi, Texas and Alabama (for remote sellers)
-and DC set their rate in statute and have no county or city sales taxes, so the rate lives
+Connecticut, Maine, Maryland, Massachusetts, Mississippi, Texas, Alabama (for remote sellers),
+Idaho and DC set their rate in statute and have no county or city sales taxes the state collects, so the rate lives
 in the state's __init__.py with the law it comes from, and the only lookup is whether a ZIP code is in the state:
 
     from pathlib import Path
