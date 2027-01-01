@@ -1,0 +1,25 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category): the flat 8% Simplified Sellers Use Tax",https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed (outside the July sales tax holiday),https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/
+clothing_accessories,sst,20020,yes,"Handbags, luggage, umbrellas, wallets and watches are taxed",https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed,https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/
+food_and_food_ingredients,sst,40030,yes,"Groceries are taxed: the state's lower food rate (2%) doesn't apply to the Simplified Sellers Use Tax, which stays 8% on all sales",https://www.avalara.com/blog/en/north-america/2023/09/lowering-alabama-food-sales-tax-wacky-tax-wednesday.html
+candy,sst,40010,yes,Candy is taxed,https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/
+soft_drinks,sst,40050,yes,Soft drinks are taxed,https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/
+bottled_water,sst,40060,yes,Bottled water is taxed,https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/
+dietary_supplements,sst,40020,yes,Dietary supplements are taxed,https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/
+prepared_food,sst,41000,yes,Prepared food is taxed,https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/
+prescription_drugs,sst,51020,no,"Medicines prescribed by a physician are exempt (Code of Ala. 1975 40-23-4.1)",https://law.justia.com/codes/alabama/title-40/chapter-23/article-1/division-1/section-40-23-4-1/
+over_the_counter_drugs,sst,51130,yes,Medicines sold without a prescription are taxed,https://www.revenue.alabama.gov/sales-use/simplified-sellers-use-tax-ssut/
+digital_audio_visual_works,sst,31040,yes,"Downloaded movies and shows are taxed: the Department of Revenue treats digital media as tangible property",https://www.numeral.com/blog/saas-sales-tax-alabama
+digital_audio_works,sst,31070,yes,"Downloaded music is taxed: the Department of Revenue treats digital media as tangible property",https://www.numeral.com/blog/saas-sales-tax-alabama
+digital_books,sst,31100,yes,"E-books are taxed: the Department of Revenue treats digital media as tangible property",https://www.numeral.com/blog/saas-sales-tax-alabama
+prewritten_software,sst,30040,yes,"Software is tangible property, taxed however it is delivered (Rule 810-6-1-.37)",https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-6-1-.37-.pdf
+prewritten_software_electronic,sst,30050,yes,"Software is tangible property, taxed however it is delivered (Rule 810-6-1-.37)",https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-6-1-.37-.pdf
+software_as_a_service,stripe,txcd_10103001,no,"Software used online, with nothing downloaded, is not taxed",https://www.numeral.com/blog/saas-sales-tax-alabama
+software_as_a_service_business,stripe,txcd_10103001,no,"Software used online, with nothing downloaded, is not taxed",https://www.numeral.com/blog/saas-sales-tax-alabama
+software_as_a_service_personal,stripe,txcd_10103000,no,"Software used online, with nothing downloaded, is not taxed",https://www.numeral.com/blog/saas-sales-tax-alabama
+digital_newspapers,stripe,txcd_10304000,yes,"Taxed as digital media: the newspaper exemption (Rule 810-6-1-.110) is for printed newspapers",https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-6-1-.110.pdf
+printed_newspapers,state_law,Rule 810-6-1-.110,no,"Newspapers are exempt (Rule 810-6-1-.110)",https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-6-1-.110.pdf
+delivery_charges,sst,11010,no,"Shipping by common carrier or the Postal Service, billed separately, is not taxed; delivery in the seller's own vehicles, and ""shipping and handling"" charged as one amount, are taxed (Rule 810-6-1-.178)",https://www.revenue.alabama.gov/wp-content/uploads/2021/12/810-6-1-.178.pdf
