@@ -14,12 +14,11 @@ subdivision) less the land of its cities there.
 
 import io
 import re
-from collections import defaultdict
 from datetime import date
 from decimal import Decimal
 
 from ...shared.county_names import county_names
-from ...shared.local_tax import census_zip_land, largest_first
+from ...shared.local_tax import census_zip_cities
 from ...shared.rate_files import fetch, write_csv, xlsx_rows
 from . import HERE, RATES_SOURCE, STATE_RATE
 
@@ -63,24 +62,6 @@ def city_name(namelsad):
     return None
 
 
-def zip_towns(places):
-    """{ZIP: [place, ...]}, largest land area first; places maps each city to its county."""
-    city_land = census_zip_land("06", places=True)
-    towns = {}
-    for zip5, parts in sorted(census_zip_land("06").items()):
-        land = defaultdict(int)
-        for (geoid, _), area in parts.items():
-            land[COUNTIES[geoid[2:5]]] += area
-        for (_, namelsad), area in city_land.get(zip5, {}).items():
-            city = city_name(namelsad)
-            if city is not None and area:
-                land[city] += area
-                county = f"{places[city]} County"
-                land[county] = max(land[county] - area, 0)
-        towns[zip5] = largest_first(land)
-    return towns
-
-
 def main():
     page = fetch(RATES_SOURCE).decode("utf-8", "replace")
     by_table = [(effective, rates(fetch(url))) for effective, url in tables(page)]
@@ -89,7 +70,7 @@ def main():
     if counties != set(COUNTIES.values()):
         raise SystemExit(f"The CDTFA's counties do not match the Census's: {sorted(counties ^ set(COUNTIES.values()))}")
     places = {name: county for name, (_, county) in latest.items() if name not in counties}
-    towns = zip_towns(places)
+    towns = census_zip_cities("06", city_name, county_of=lambda city: f"{places[city]} County")
     found = {t for ts in towns.values() for t in ts} - counties
     if found != set(places):
         raise SystemExit(f"Cities not matched between the CDTFA and the Census: {sorted(found ^ set(places))}")
