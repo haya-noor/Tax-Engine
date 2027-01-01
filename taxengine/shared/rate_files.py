@@ -66,14 +66,15 @@ def dict_rows(source, columns, header_marker):
             yield dict(zip(keys, (c.strip() for c in row)))
 
 
-def xlsx_rows(path):
-    """The first sheet's rows as lists of strings (no spreadsheet library needed)."""
+def xlsx_rows(path, sheet=None):
+    """A sheet's rows as lists of strings (no spreadsheet library needed): the sheet named
+    sheet, or the first. Dates come as Excel day numbers (see xlsx_date)."""
     with zipfile.ZipFile(path) as z:
         strings = []
         if "xl/sharedStrings.xml" in z.namelist():
             for si in ElementTree.fromstring(z.read("xl/sharedStrings.xml")).findall("x:si", XLSX):
                 strings.append("".join(t.text or "" for t in si.iter(f"{{{XLSX['x']}}}t")))
-        sheet = ElementTree.fromstring(z.read("xl/worksheets/sheet1.xml"))
+        sheet = ElementTree.fromstring(z.read(_sheet_file(z, sheet)))
     for row in sheet.iter(f"{{{XLSX['x']}}}row"):
         cells = {}
         for c in row.findall("x:c", XLSX):
@@ -83,6 +84,32 @@ def xlsx_rows(path):
             text = c.findtext("x:is/x:t", "", XLSX) if c.get("t") == "inlineStr" else (v.text if v is not None else "")
             cells[index] = strings[int(text)] if c.get("t") == "s" else text or ""
         yield [cells.get(i, "") for i in range(max(cells, default=-1) + 1)]
+
+
+def _sheet_file(z, name):
+    """The file in an open xlsx zip that holds the sheet called name (None: the first sheet)."""
+    if name is None:
+        return "xl/worksheets/sheet1.xml"
+    rel = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id"
+    sheets = {s.get("name").strip(): s.get(rel) for s in
+              ElementTree.fromstring(z.read("xl/workbook.xml")).iter(f"{{{XLSX['x']}}}sheet")}
+    if name not in sheets:
+        raise KeyError(f"no sheet {name!r}; the sheets are {', '.join(sheets)}")
+    rels = ElementTree.fromstring(z.read("xl/_rels/workbook.xml.rels"))
+    target = next(r.get("Target") for r in rels if r.get("Id") == sheets[name])
+    return "xl/" + target.lstrip("/").removeprefix("xl/")
+
+
+def xlsx_date(value):
+    """A spreadsheet date, as an Excel day number ("46023") or written out ("3/1/2024"), as a
+    date; None for an empty cell."""
+    value = value.strip()
+    if not value:
+        return None
+    if re.fullmatch(r"\d+(\.\d+)?", value):
+        return date.fromordinal(date(1899, 12, 30).toordinal() + int(float(value)))
+    month, day, year = (int(n) for n in value.split("/"))
+    return date(year, month, day)
 
 
 def open_text(path, mode="r"):

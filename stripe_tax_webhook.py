@@ -160,7 +160,7 @@ def from_env():
     if live_key and not live_secrets:
         raise ValueError("Live mode needs the live endpoints' signing secrets: STRIPE_LIVE_CONNECT_WEBHOOK_SECRET"
                          " (and STRIPE_LIVE_WEBHOOK_SECRET for the platform's own live endpoint).")
-    # Rates by street address where a state has its own source (Washington: DOR).
+    # Rates by street address where a state has its own source (Washington: DOR; Alaska: the commission lookup).
     # TAXENGINE_DOR_LOOKUP=0 turns the web lookups off and uses the files and ZIP tables only.
     resolvers = address_resolvers(use_web_lookup=env("TAXENGINE_DOR_LOOKUP") != "0")
     engine = TaxEngine(collect_in=parse_states(env("TAXENGINE_COLLECT_IN")), resolvers=resolvers)

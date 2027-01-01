@@ -23,7 +23,8 @@ NONTAXABLE = "nontaxable"
 SHIPPING = "delivery_charges"
 BASES = ("sst", "stripe", "state_law")
 KINDS = ("meals", "drugs")     # products with a rate of their own at each place (RateRow.meals, .drugs)
-TAXABLE_VALUES = ("yes", "no", "reduced", "proportional", "majority", "with taxed goods") + KINDS
+BY_PLACE = "by place"       # each city or borough decides (RateRow.categories: Alaska)
+TAXABLE_VALUES = ("yes", "no", "reduced", "proportional", "majority", "with taxed goods", BY_PLACE) + KINDS
 EXEMPT_UP_TO = re.compile(r"above (\d+(?:\.\d+)?)")   # "above 250": only the part of each item's price over $250
 AT_RATE = re.compile(r"at (\d+(?:\.\d+)?)%(?: over (\d+(?:\.\d+)?))?")
 # "at 7.35%": taxed at a rate of its own; "at 7.75% over 1000": the whole price of an item
@@ -59,7 +60,9 @@ class Rule:
                         # (taxed in full when any of the goods are: New York), or "reduced under
                         # <amount>" (the reduced rate for an item priced under amount, e.g.
                         # clothing under $110 in New York), or "on <percent>%" (the full rate on
-                        # that share of the price, e.g. information services on 80% in Texas)
+                        # that share of the price, e.g. information services on 80% in Texas),
+                        # or "by place" (taxed as the city or borough the address is in
+                        # decides: Alaska, where each sets its own exemptions)
     description: str
     source: str
     basis: str = ""     # where the category is defined: sst, stripe or state_law

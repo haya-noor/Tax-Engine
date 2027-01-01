@@ -1,0 +1,25 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,by place,"Physical goods: taxed by every member city and borough (the commission's Code taxes all sales of goods and services delivered there)",https://arsstc.org/about/code/
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,by place,"Clothing is taxed as goods; no member exempts it",https://arsstc.org/about/code/
+clothing_accessories,sst,20020,by place,"Handbags, luggage, umbrellas, wallets and watches are taxed as goods",https://arsstc.org/about/code/
+jewelry,stripe,txcd_30060007,by place,Jewelry is taxed as goods,https://arsstc.org/about/code/
+food_and_food_ingredients,sst,40030,by place,"Groceries are taxed, except in Juneau (essential food, as the Food and Nutrition Act defines food); other members' grocery exemptions are only for stores in the food stamp program",https://arsstc.org/exemption-summaries/
+candy,sst,40010,by place,"Candy is taxed like groceries: exempt in Juneau, whose essential food takes in all food for home use",https://arsstc.org/exemption-summaries/
+soft_drinks,sst,40050,by place,"Soft drinks are taxed like groceries: exempt in Juneau",https://arsstc.org/exemption-summaries/
+bottled_water,sst,40060,by place,"Bottled water is taxed like groceries: exempt in Juneau",https://arsstc.org/exemption-summaries/
+dietary_supplements,sst,40020,by place,"Dietary supplements are taxed as goods (they are not food under the Food and Nutrition Act)",https://arsstc.org/about/code/
+prepared_food,sst,41000,by place,Prepared food is taxed,https://arsstc.org/exemption-summaries/
+prescription_drugs,sst,51020,by place,"Prescription drugs are exempt in most members and taxed in the few with no exemption (exemptions.csv)",https://arsstc.org/exemption-summaries/
+over_the_counter_drugs,sst,51130,by place,"Medicines sold without a prescription are taxed, except where a member exempts them (Houston)",https://arsstc.org/exemption-summaries/
+digital_audio_visual_works,sst,31040,by place,"Digital movies and shows are taxed: the Code's sales take in digital goods",https://arsstc.org/about/code/
+digital_audio_works,sst,31070,by place,"Digital music is taxed: the Code's sales take in digital goods",https://arsstc.org/about/code/
+digital_books,sst,31100,by place,"E-books are taxed: the Code's sales take in digital goods",https://arsstc.org/about/code/
+prewritten_software,sst,30040,by place,Software on a disc or other media is taxed as goods,https://arsstc.org/about/code/
+prewritten_software_electronic,sst,30050,by place,"Downloaded software is taxed: the Code's sales take in digital goods",https://arsstc.org/about/code/
+software_as_a_service,stripe,txcd_10103001,by place,"Software used online is taxed: the Code's services take in digital services",https://arsstc.org/about/code/
+software_as_a_service_business,stripe,txcd_10103001,by place,"Software used online is taxed: the Code's services take in digital services",https://arsstc.org/about/code/
+software_as_a_service_personal,stripe,txcd_10103000,by place,"Software used online is taxed: the Code's services take in digital services",https://arsstc.org/about/code/
+digital_newspapers,stripe,txcd_10304000,by place,"Newspapers are exempt where a member exempts their sales and subscriptions, and taxed elsewhere",https://arsstc.org/exemption-summaries/
+printed_newspapers,state_law,AS 29.45.650,by place,"Newspapers are exempt where a member exempts their sales and subscriptions, and taxed elsewhere",https://arsstc.org/exemption-summaries/
+delivery_charges,sst,11010,proportional,"Shipping is part of the sales price (the Code allows no deduction for delivery charges), so it is taxed with the taxed goods, in their share of the order",https://arsstc.org/about/code/

@@ -12,7 +12,7 @@ sales tax for each line, broken down by state, county, city and special district
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
   (SST) definitions, so they mean the same in every state. Washington, Ohio,
   Georgia, North Carolina, Indiana, Michigan, New Jersey, Wisconsin,
-  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine, Maryland, Massachusetts, Pennsylvania, Virginia, South Carolina, Florida, Missouri, Mississippi, Illinois, New York, Texas, California, Alabama, Arizona, Idaho, Hawaii, New Mexico and the District of Columbia have rules so far.
+  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine, Maryland, Massachusetts, Pennsylvania, Virginia, South Carolina, Florida, Missouri, Mississippi, Illinois, New York, Texas, California, Alabama, Arizona, Idaho, Hawaii, New Mexico, Alaska and the District of Columbia have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -177,7 +177,11 @@ a local meals excise by town; each keeps its places and their rates in its folde
 [taxengine/states/new_mexico/README.md](taxengine/states/new_mexico/README.md)
 and [taxengine/states/massachusetts/README.md](taxengine/states/massachusetts/README.md)). Illinois
 rates come by street address from its Department of Revenue's address file, made small by
-its `update_rates.py` (see [taxengine/states/illinois/README.md](taxengine/states/illinois/README.md)). The SST
+its `update_rates.py` (see [taxengine/states/illinois/README.md](taxengine/states/illinois/README.md)). Alaska
+has no state tax: each member city and borough of its Remote Seller Sales Tax Commission
+taxes at its own rate, with its own exemptions and tax caps, found by street address
+through the commission's lookup or by ZIP code and city (see
+[taxengine/states/alaska/README.md](taxengine/states/alaska/README.md)). The SST
 reader is shared, so another SST member state is a folder with a one-line
 `__init__.py` (`taxengine/shared/sst_state.py`) and its `taxability.csv`. There is
 no other rate table in the repo. For

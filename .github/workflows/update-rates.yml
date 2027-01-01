@@ -177,6 +177,12 @@ jobs:
             folder: taxengine/states/new_mexico/
             source: the New Mexico Taxation and Revenue Department (https://www.tax.newmexico.gov/all-nm-taxes/gross-receipts-tax-rates/)
             note: New Mexico's schedule runs July 1 to June 30 and its rates apply from its first day, so merge this on or soon after July 1.
+          - state: AK
+            name: Alaska
+            command: python -m taxengine.states.alaska.update_rates
+            folder: taxengine/states/alaska/
+            source: the Alaska Remote Seller Sales Tax Commission (https://arsstc.org/business-sellers/tax-rates/)
+            note: The commission posts a new rate sheet each month with the rates in effect on its day, so merge this soon after it opens.
     steps:
       - uses: actions/checkout@v4
 

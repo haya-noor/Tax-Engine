@@ -1,7 +1,8 @@
 """Tax for a whole cart: several lines, quantities, discounts, categories and shipping.
 
 Each line is taxed on its own and rounded to the cent (per-line rounding), so
-the cart total is the sum of the lines. Product categories decide whether a
+the cart total is the sum of the lines. A local tax capped per sale (Alaska) is used up
+by the lines in order, then shipping. Product categories decide whether a
 line is taxed (see product_taxability.py); shipping follows the state's shipping rule.
 """
 
@@ -9,7 +10,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 from .tax_calculator import money, normalize_zip, untaxed
-from .product_taxability import GENERAL, KINDS, SHIPPING, rule_for
+from .product_taxability import BY_PLACE, GENERAL, KINDS, SHIPPING, rule_for
 
 
 @dataclass(frozen=True)
@@ -65,14 +66,16 @@ def calculate_cart(engine, zip_code, state, lines, shipping=0, address=None):
     """
     state = state.upper()
     zip_code = normalize_zip(zip_code)
+    allowance = {}      # the untaxed part of each local tax cap per sale, used up line by line (Alaska)
     results = [_tax_line(engine, zip_code, state, line.id, line.net, line.category, address,
-                         line.articles or line.quantity) for line in lines]
+                         line.articles or line.quantity, allowance) for line in lines]
 
     shipping_tax = None
     shipping = money(shipping)
     if shipping:
         prices = [line.net for line in lines]       # shipping follows the goods by price, not taxed amount
-        shipping_tax = _tax_shipping(engine, zip_code, state, shipping, list(zip(prices, results)), address)
+        shipping_tax = _tax_shipping(engine, zip_code, state, shipping, list(zip(prices, results)), address,
+                                     allowance)
 
     all_taxes = results + ([shipping_tax] if shipping_tax else [])
     return CartResult(
@@ -85,8 +88,17 @@ def calculate_cart(engine, zip_code, state, lines, shipping=0, address=None):
     )
 
 
-def _tax_line(engine, zip_code, state, line_id, amount, category, address=None, articles=None):
+def _tax_line(engine, zip_code, state, line_id, amount, category, address=None, articles=None, allowance=None):
     rule = rule_for(engine.taxability, state, category)
+    if rule.taxable == BY_PLACE:
+        # The place's own rates for the category; each city and borough may exempt it.
+        tax = engine.calculate(zip_code, amount, state=state, address=address, category=rule.category,
+                               articles=articles, service=engine.is_service(state, rule.category),
+                               allowance=allowance)
+        if not tax.total_tax and not tax.combined_rate:
+            reason = f"exempt: {rule.category} in {tax.region}"
+            return LineTax(line_id, rule.category, False, untaxed(zip_code, state, amount, engine.rate_version, reason))
+        return LineTax(line_id, rule.category, True, tax)
     threshold = rule.exempt_up_to
     if threshold is not None:
         # Only the part of each item's price over the threshold is taxed (Rhode Island clothing).
@@ -110,17 +122,18 @@ def _tax_line(engine, zip_code, state, line_id, amount, category, address=None, 
         reduced = rule.taxable == "reduced" or (rule.reduced_under is not None
                                                 and amount / (articles or 1) < rule.reduced_under)
         cap = engine.single_article(state)
-        if not cap or rule.category in cap.uncapped:
+        if cap and rule.category in cap.uncapped:
             articles = None         # local rates on the whole amount (shipping, services, digital goods)
         tax = engine.calculate(zip_code, amount, state=state, address=address, reduced=reduced,
                                kind=rule.taxable if rule.taxable in KINDS else None,
-                               articles=articles)
+                               articles=articles, service=engine.is_service(state, rule.category),
+                               allowance=allowance)
         return LineTax(line_id, rule.category, True, tax)
     reason = f"exempt: {rule.category}"
     return LineTax(line_id, rule.category, False, untaxed(zip_code, state, amount, engine.rate_version, reason))
 
 
-def _tax_shipping(engine, zip_code, state, shipping, results, address):
+def _tax_shipping(engine, zip_code, state, shipping, results, address, allowance=None):
     """results: (price, LineTax) for each line."""
     rule = rule_for(engine.taxability, state, SHIPPING)
     if rule.taxable == "majority":
@@ -131,9 +144,10 @@ def _tax_shipping(engine, zip_code, state, shipping, results, address):
         reason = "exempt: shipping for exempt goods"
         return LineTax(SHIPPING, SHIPPING, False, untaxed(zip_code, state, shipping, engine.rate_version, reason))
     if rule.taxable == "with taxed goods":
-        return LineTax(SHIPPING, SHIPPING, True, engine.calculate(zip_code, shipping, state=state, address=address))
+        return LineTax(SHIPPING, SHIPPING, True, engine.calculate(zip_code, shipping, state=state, address=address,
+                                                                  allowance=allowance))
     if rule.taxable != "proportional":
-        return _tax_line(engine, zip_code, state, SHIPPING, shipping, SHIPPING, address)
+        return _tax_line(engine, zip_code, state, SHIPPING, shipping, SHIPPING, address, allowance=allowance)
     # Taxed in the same share as the goods, by price, at the full rate (goods at a
     # reduced rate count as taxed, so shipping is never under-taxed).
     goods = sum((price for price, _ in results), money(0))
@@ -143,7 +157,8 @@ def _tax_shipping(engine, zip_code, state, shipping, results, address):
     if not taxable_part:
         reason = "exempt: shipping for exempt goods"
         return LineTax(SHIPPING, SHIPPING, False, untaxed(zip_code, state, shipping, engine.rate_version, reason))
-    return LineTax(SHIPPING, SHIPPING, True, engine.calculate(zip_code, taxable_part, state=state, address=address))
+    return LineTax(SHIPPING, SHIPPING, True, engine.calculate(zip_code, taxable_part, state=state, address=address,
+                                                              allowance=allowance))
 
 
 def _tax_shipping_by_majority(engine, zip_code, state, shipping, results, address):
