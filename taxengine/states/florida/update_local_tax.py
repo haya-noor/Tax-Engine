@@ -12,7 +12,8 @@ from datetime import date, timedelta
 from decimal import Decimal
 
 from ...shared.county_names import county_names
-from ...shared.local_tax import census_zip_towns, write_csv
+from ...shared.local_tax import census_zip_towns
+from ...shared.rate_files import write_csv
 from . import COUNTY_SURTAXES, HERE
 
 COUNTIES = county_names("12")         # 12: Florida

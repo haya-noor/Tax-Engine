@@ -289,7 +289,7 @@ class SettingsApiTest(unittest.TestCase):
         self.assertEqual(self.call("/settings/get", {"user_id": "u", "account_id": "acct_9"})[0], 404)
 
     def test_only_supported_states_can_be_saved(self):
-        body = {"collect_in": ["CA"], "user_id": "usr_1", "account_id": "acct_1"}
+        body = {"collect_in": ["PR"], "user_id": "usr_1", "account_id": "acct_1"}
         self.assertEqual(self.call("/settings/save", body, ("collect_in",))[0], 400)
 
     def test_account_collecting_nowhere_gets_no_tax(self):

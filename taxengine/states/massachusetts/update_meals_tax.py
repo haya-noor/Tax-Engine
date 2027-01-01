@@ -13,7 +13,8 @@ import http.cookiejar
 import re
 import urllib.request
 
-from ...shared.local_tax import census_zip_towns, write_csv
+from ...shared.local_tax import census_zip_towns
+from ...shared.rate_files import write_csv
 from . import HERE, MEALS_TAX_SOURCE
 
 DOR_NAMES = {"Manchester By The Sea": "Manchester-by-the-Sea"}     # the Census spelling

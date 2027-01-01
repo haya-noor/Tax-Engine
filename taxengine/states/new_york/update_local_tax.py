@@ -13,7 +13,8 @@ COUNTY_RATES and CITY_RATES (__init__.py).
 from decimal import Decimal
 
 from ...shared.county_names import county_names
-from ...shared.local_tax import census_zip_towns, write_csv
+from ...shared.local_tax import census_zip_towns
+from ...shared.rate_files import write_csv
 from . import CITY_RATES, COUNTY_RATES, HERE, NEW_YORK_CITY
 
 COUNTIES = {fips: name.removesuffix(" County") for fips, name in county_names("36").items()}   # 36: New York

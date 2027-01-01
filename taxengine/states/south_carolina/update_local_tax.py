@@ -12,7 +12,8 @@ COUNTY_TAXES and CITY_TAXES (__init__.py).
 from decimal import Decimal
 
 from ...shared.county_names import county_names
-from ...shared.local_tax import census_zip_places, census_zip_towns, write_csv
+from ...shared.local_tax import census_zip_places, census_zip_towns
+from ...shared.rate_files import write_csv
 from . import CITY_TAXES, COUNTY_TAXES, HERE
 
 COUNTIES = county_names("45")         # 45: South Carolina
