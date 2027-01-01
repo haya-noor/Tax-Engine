@@ -15,7 +15,7 @@ a local tax by place where it has one (see pennsylvania/);
 a state with its own source looks like washington/ or illinois/.
 """
 
-from . import alabama, arizona, arkansas, california, connecticut, district_of_columbia, florida, georgia, hawaii, idaho, illinois, indiana, iowa, kansas, kentucky, maine, maryland, massachusetts, michigan, minnesota, mississippi, missouri, nebraska, nevada, new_jersey, new_york, north_carolina, north_dakota, ohio, oklahoma, pennsylvania, rhode_island, south_carolina, south_dakota, tennessee, texas, utah, vermont, virginia, washington, west_virginia, wisconsin, wyoming
+from . import alabama, arizona, arkansas, california, connecticut, district_of_columbia, florida, georgia, hawaii, idaho, illinois, indiana, iowa, kansas, kentucky, maine, maryland, massachusetts, michigan, minnesota, mississippi, missouri, nebraska, nevada, new_jersey, new_mexico, new_york, north_carolina, north_dakota, ohio, oklahoma, pennsylvania, rhode_island, south_carolina, south_dakota, tennessee, texas, utah, vermont, virginia, washington, west_virginia, wisconsin, wyoming
 
 # State code -> its setup: an object with STATE, NAME, TAXABILITY_FILE and optionally
 # address_resolver(use_web_lookup) and rates_ready().
@@ -26,7 +26,7 @@ STATES = {s.STATE: s for s in (washington, illinois, ohio.SETUP, georgia.SETUP, 
                                west_virginia.SETUP, vermont.SETUP, north_dakota.SETUP, south_dakota.SETUP, kansas.SETUP, oklahoma.SETUP, nebraska.SETUP, iowa.SETUP,
                                connecticut.SETUP, maine.SETUP, maryland.SETUP, massachusetts.SETUP,
                                district_of_columbia.SETUP, pennsylvania.SETUP, virginia.SETUP, south_carolina.SETUP, florida.SETUP, missouri.SETUP, mississippi.SETUP, new_york.SETUP, texas.SETUP,
-                               california.SETUP, alabama.SETUP, arizona.SETUP, idaho.SETUP, hawaii.SETUP)}
+                               california.SETUP, alabama.SETUP, arizona.SETUP, idaho.SETUP, hawaii.SETUP, new_mexico.SETUP)}
 
 
 def taxability_files():

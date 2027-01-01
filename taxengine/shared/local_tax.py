@@ -1,7 +1,7 @@
 """A local tax set by place, in a state whose rate is otherwise the same everywhere:
 Massachusetts towns' 0.75% meals excise, Pennsylvania's 1% in Allegheny County and 2% in
 Philadelphia, the county and city taxes of Virginia, South Carolina, Florida, New York,
-California and Arizona, and Hawaii's county surcharges.
+California, Arizona and New Mexico, and Hawaii's county surcharges.
 
 The state's folder holds two files (the rates file's name is given to LocalTax):
 
@@ -28,6 +28,7 @@ the highest rate, so the tax is never under-collected by guessing.
 import csv
 import io
 import re
+import unicodedata
 import urllib.request
 import zipfile
 from collections import defaultdict
@@ -43,8 +44,10 @@ CENSUS_BLOCK_PLACES = "https://www2.census.gov/geo/docs/maps-data/data/baf2020/B
 
 
 def _match_name(place):
-    """How an address's city would name the place: "Elizabeth township, Allegheny County" -> "elizabeth"."""
-    return re.sub(r" (township|borough|city|town)$", "", place.split(",")[0]).strip().lower()
+    """How an address's city would name the place: "Elizabeth township, Allegheny County" -> "elizabeth",
+    "Española" -> "espanola"."""
+    name = unicodedata.normalize("NFKD", place.split(",")[0]).encode("ascii", "ignore").decode()
+    return re.sub(r" (township|borough|city|town)$", "", name).strip().lower()
 
 
 class LocalTax:

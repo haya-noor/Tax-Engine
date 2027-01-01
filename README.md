@@ -12,7 +12,7 @@ sales tax for each line, broken down by state, county, city and special district
   is exempt and clothing is taxed). Categories use the Streamlined Sales Tax
   (SST) definitions, so they mean the same in every state. Washington, Ohio,
   Georgia, North Carolina, Indiana, Michigan, New Jersey, Wisconsin,
-  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine, Maryland, Massachusetts, Pennsylvania, Virginia, South Carolina, Florida, Missouri, Mississippi, Illinois, New York, Texas, California, Alabama, Arizona, Idaho, Hawaii and the District of Columbia have rules so far.
+  Minnesota, Utah, Arkansas, Tennessee, Rhode Island, Kentucky, Nevada, Wyoming, West Virginia, Vermont, North Dakota, South Dakota, Kansas, Oklahoma, Nebraska, Iowa, Connecticut, Maine, Maryland, Massachusetts, Pennsylvania, Virginia, South Carolina, Florida, Missouri, Mississippi, Illinois, New York, Texas, California, Alabama, Arizona, Idaho, Hawaii, New Mexico and the District of Columbia have rules so far.
 - Rounds money to the cent, half up, per line, using exact decimals (never floats).
 - Records which rate table version was used, so every result can be traced.
 
@@ -163,7 +163,7 @@ see [taxengine/states/connecticut/README.md](taxengine/states/connecticut/README
 use tax rate a remote seller can elect, see [taxengine/states/texas/README.md](taxengine/states/texas/README.md); Alabama
 uses the flat 8% its remote sellers' program charges, see [taxengine/states/alabama/README.md](taxengine/states/alabama/README.md);
 Idaho leaves out its resort cities' taxes, which each city runs itself, see [taxengine/states/idaho/README.md](taxengine/states/idaho/README.md)). Pennsylvania,
-Virginia, South Carolina, Florida, New York, California and Arizona work the same way, plus a local sales tax by county or city, Hawaii
+Virginia, South Carolina, Florida, New York, California, Arizona and New Mexico work the same way, plus a local sales tax by county or city, Hawaii
 its general excise tax with a surcharge by county, and Massachusetts
 a local meals excise by town; each keeps its places and their rates in its folder
 (`taxengine/shared/local_tax.py`; see [taxengine/states/pennsylvania/README.md](taxengine/states/pennsylvania/README.md),
@@ -173,7 +173,8 @@ a local meals excise by town; each keeps its places and their rates in its folde
 [taxengine/states/new_york/README.md](taxengine/states/new_york/README.md),
 [taxengine/states/california/README.md](taxengine/states/california/README.md),
 [taxengine/states/arizona/README.md](taxengine/states/arizona/README.md),
-[taxengine/states/hawaii/README.md](taxengine/states/hawaii/README.md)
+[taxengine/states/hawaii/README.md](taxengine/states/hawaii/README.md),
+[taxengine/states/new_mexico/README.md](taxengine/states/new_mexico/README.md)
 and [taxengine/states/massachusetts/README.md](taxengine/states/massachusetts/README.md)). Illinois
 rates come by street address from its Department of Revenue's address file, made small by
 its `update_rates.py` (see [taxengine/states/illinois/README.md](taxengine/states/illinois/README.md)). The SST
@@ -296,6 +297,7 @@ The engine needs no extra libraries (Python 3.10+); the Stripe parts need
         california/               CA only: like new_york/, district taxes by city or unincorporated county, updated quarterly
         arizona/                  AZ only: like california/, county and city taxes, food at the city's food rate
         hawaii/                   HI only: like south_carolina/, general excise tax plus county surcharges, at the pass-on rates
+        new_mexico/               NM only: like arizona/, gross receipts tax by city or county area, from a yearly schedule
         idaho/                    ID only: like connecticut/, 6% everywhere (resort city taxes are run by the cities)
     adapters/                 connections to other systems
       stripe_invoice_tax.py     puts the engine's tax on Stripe invoices
