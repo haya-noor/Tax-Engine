@@ -171,6 +171,12 @@ jobs:
             folder: taxengine/states/arizona/
             source: the Arizona Department of Revenue (https://azdor.gov/business/transaction-privilege-tax/tax-rate-table)
             note: Arizona's monthly table holds the rates in effect on its day, so merge this soon after it opens.
+          - state: NM
+            name: New Mexico
+            command: python -m taxengine.states.new_mexico.update_local_tax
+            folder: taxengine/states/new_mexico/
+            source: the New Mexico Taxation and Revenue Department (https://www.tax.newmexico.gov/all-nm-taxes/gross-receipts-tax-rates/)
+            note: New Mexico's schedule runs July 1 to June 30 and its rates apply from its first day, so merge this on or soon after July 1.
     steps:
       - uses: actions/checkout@v4
 

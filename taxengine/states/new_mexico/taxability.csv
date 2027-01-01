@@ -1,0 +1,25 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category): the 4.875% state gross receipts tax plus the place's local option taxes",https://realfile.tax.newmexico.gov/FYI-105.pdf
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,"Clothing is taxed (outside the August back-to-school tax holiday)",https://realfile.tax.newmexico.gov/FYI-105.pdf
+clothing_accessories,sst,20020,yes,"Handbags, luggage, umbrellas, wallets and watches are taxed",https://realfile.tax.newmexico.gov/FYI-105.pdf
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed,https://realfile.tax.newmexico.gov/FYI-105.pdf
+food_and_food_ingredients,sst,40030,yes,"Groceries are taxed when sold online: only retail food stores that qualify for SNAP may deduct their food sales (NMSA 7-9-92)",https://realfile.tax.newmexico.gov/FYI-105.pdf
+candy,sst,40010,yes,Candy is taxed,https://realfile.tax.newmexico.gov/FYI-105.pdf
+soft_drinks,sst,40050,yes,Soft drinks are taxed,https://realfile.tax.newmexico.gov/FYI-105.pdf
+bottled_water,sst,40060,yes,Bottled water is taxed,https://realfile.tax.newmexico.gov/FYI-105.pdf
+dietary_supplements,sst,40020,yes,Dietary supplements are taxed,https://realfile.tax.newmexico.gov/FYI-105.pdf
+prepared_food,sst,41000,yes,Prepared food is taxed,https://realfile.tax.newmexico.gov/FYI-105.pdf
+prescription_drugs,sst,51020,no,"Prescription drugs are deductible (NMSA 7-9-73.2)",https://realfile.tax.newmexico.gov/FYI-105.pdf
+over_the_counter_drugs,sst,51130,yes,Medicines sold without a prescription are taxed,https://realfile.tax.newmexico.gov/FYI-105.pdf
+digital_audio_visual_works,sst,31040,yes,"Digital movies and shows are taxed: the tax reaches licenses to use digital goods",https://realfile.tax.newmexico.gov/FYI-105.pdf
+digital_audio_works,sst,31070,yes,"Digital music is taxed: the tax reaches licenses to use digital goods",https://realfile.tax.newmexico.gov/FYI-105.pdf
+digital_books,sst,31100,yes,"E-books are taxed: the tax reaches licenses to use digital goods",https://realfile.tax.newmexico.gov/FYI-105.pdf
+prewritten_software,sst,30040,yes,Software is taxed however it is delivered,https://realfile.tax.newmexico.gov/FYI-105.pdf
+prewritten_software_electronic,sst,30050,yes,"Software is taxed however it is delivered: the tax reaches licenses",https://realfile.tax.newmexico.gov/FYI-105.pdf
+software_as_a_service,stripe,txcd_10103001,yes,"Software used online is taxed as a service delivered in New Mexico",https://realfile.tax.newmexico.gov/FYI-105.pdf
+software_as_a_service_business,stripe,txcd_10103001,yes,"Software used online is taxed as a service delivered in New Mexico",https://realfile.tax.newmexico.gov/FYI-105.pdf
+software_as_a_service_personal,stripe,txcd_10103000,yes,"Software used online is taxed as a service delivered in New Mexico",https://realfile.tax.newmexico.gov/FYI-105.pdf
+digital_newspapers,stripe,txcd_10304000,no,"Receipts from publishing newspapers, other than for advertising, are deductible (NMSA 7-9-63)",https://realfile.tax.newmexico.gov/FYI-105.pdf
+printed_newspapers,state_law,NMSA 7-9-64,no,"Receipts from selling newspapers are deductible (NMSA 7-9-64)",https://realfile.tax.newmexico.gov/FYI-105.pdf
+delivery_charges,sst,11010,yes,"Shipping and handling is part of the seller's gross receipts and taxed",https://realfile.tax.newmexico.gov/FYI-105.pdf

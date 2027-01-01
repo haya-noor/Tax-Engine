@@ -1,0 +1,2 @@
+State,ZipCode,TaxRegionName,StateRate,EstimatedCombinedRate,EstimatedCountyRate,EstimatedCityRate,EstimatedSpecialRate,RiskLevel
+CO,80202,DENVER,0.029000,0.065625,0.000000,0.036625,0.000000,0
