@@ -1,0 +1,25 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category): the 4% general excise tax plus the county's 0.5% surcharge, passed on at 4.166% or 4.712%",https://files.hawaii.gov/tax/legal/taxfacts/tf2015-37-1.pdf
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,"Clothing is taxed: the general excise tax reaches nearly every sale",https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+clothing_accessories,sst,20020,yes,"Handbags, luggage, umbrellas, wallets and watches are taxed",https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed,https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+food_and_food_ingredients,sst,40030,yes,"Groceries are taxed; only food paid for with SNAP or WIC is exempt (HRS 237-24.3(5)), which the engine doesn't see",https://files.hawaii.gov/tax/geninfo/info/EDvsAct2023_06-13-25.xlsx
+candy,sst,40010,yes,Candy is taxed,https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+soft_drinks,sst,40050,yes,Soft drinks are taxed,https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+bottled_water,sst,40060,yes,Bottled water is taxed,https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+dietary_supplements,sst,40020,yes,Dietary supplements are taxed,https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+prepared_food,sst,41000,yes,Prepared food is taxed,https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+prescription_drugs,sst,51020,no,"Prescription drugs are exempt (HRS 237-24.3(6))",https://files.hawaii.gov/tax/geninfo/info/EDvsAct2023_06-13-25.xlsx
+over_the_counter_drugs,sst,51130,yes,Medicines sold without a prescription are taxed,https://files.hawaii.gov/tax/geninfo/info/EDvsAct2023_06-13-25.xlsx
+digital_audio_visual_works,sst,31040,yes,"Digital movies and shows are taxed: the tax reaches intangibles and services as well as goods",https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+digital_audio_works,sst,31070,yes,"Digital music is taxed: the tax reaches intangibles and services as well as goods",https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+digital_books,sst,31100,yes,"E-books are taxed: the tax reaches intangibles and services as well as goods",https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+prewritten_software,sst,30040,yes,Software is taxed however it is delivered,https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+prewritten_software_electronic,sst,30050,yes,Software is taxed however it is delivered,https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+software_as_a_service,stripe,txcd_10103001,yes,"Software used online is taxed as a service used in Hawaii",https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+software_as_a_service_business,stripe,txcd_10103001,yes,"Software used online is taxed as a service used in Hawaii",https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+software_as_a_service_personal,stripe,txcd_10103000,yes,"Software used online is taxed as a service used in Hawaii",https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+digital_newspapers,stripe,txcd_10304000,yes,News read online is taxed,https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
+printed_newspapers,state_law,HRS 237-13,yes,"Newspapers are taxed: Hawaii has no newspaper exemption",https://files.hawaii.gov/tax/geninfo/info/EDvsAct2023_06-13-25.xlsx
+delivery_charges,sst,11010,yes,"Shipping and handling is part of the seller's gross receipts and taxed, billed separately or not",https://files.hawaii.gov/tax/legal/brochures/GE_brochure-25.pdf
