@@ -1,7 +1,7 @@
 """A local tax set by place, in a state whose rate is otherwise the same everywhere:
 Massachusetts towns' 0.75% meals excise, Pennsylvania's 1% in Allegheny County and 2% in
-Philadelphia, and the county and city taxes of Virginia, South Carolina, Florida, New York and
-California.
+Philadelphia, and the county and city taxes of Virginia, South Carolina, Florida, New York,
+California and Arizona.
 
 The state's folder holds two files (the rates file's name is given to LocalTax):
 
@@ -29,13 +29,17 @@ import csv
 import io
 import re
 import urllib.request
+import zipfile
 from collections import defaultdict
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
+from .county_names import county_names
+
 CENSUS_ZIP_TOWNS = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_cousub20_natl.txt"
 CENSUS_ZIP_PLACES = "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt"
+CENSUS_BLOCK_PLACES = "https://www2.census.gov/geo/docs/maps-data/data/baf2020/BlockAssign_ST{fips}_{state}.zip"
 
 
 def _match_name(place):
@@ -136,6 +140,48 @@ def census_zip_towns(state_fips, name=lambda namelsad, county_fips: namelsad):
             land[name(namelsad, geoid[2:5])] += area
         towns[zip5] = largest_first(land)
     return towns
+
+
+def census_zip_cities(state_fips, city_name, county_of=None, town=lambda city, county: city):
+    """{ZIP: [place, ...]}, largest land area first, where a place is a city or a county's
+    unincorporated part: a city's part is its land in the ZIP (ZCTA to place file), a
+    county's is its land in the ZIP (ZCTA to county subdivision file) less the land of its
+    cities there. city_name(NAMELSAD) names a Census place as a city, or gives None for one
+    that isn't a city (a CDP is unincorporated). county_of(city) is a city's county, by
+    default the ZIP's county with the most land; town(city, county) names a city's part."""
+    counties = county_names(state_fips)
+    city_land = census_zip_land(state_fips, places=True)
+    towns = {}
+    for zip5, parts in sorted(census_zip_land(state_fips).items()):
+        land = defaultdict(int)
+        for (geoid, _), area in parts.items():
+            land[counties[geoid[2:5]]] += area
+        main_county = max(land, key=lambda c: (land[c], c))
+        for (_, namelsad), area in city_land.get(zip5, {}).items():
+            city = city_name(namelsad)
+            if city is not None and area:
+                county = county_of(city) if county_of else main_county
+                land[town(city, county)] += area
+                land[county] = max(land[county] - area, 0)
+        towns[zip5] = largest_first(land)
+    return towns
+
+
+def census_place_counties(state_fips, state):
+    """{Census place name: the county most of its blocks are in} for one state ("04", "AZ"),
+    from the Census Bureau's 2020 block assignment file: for a city that reaches into two
+    counties, the county its part of a ZIP most likely lies in."""
+    names = {geoid: name for parts in census_zip_land(state_fips, places=True).values() for geoid, name in parts}
+    raw = urllib.request.urlopen(CENSUS_BLOCK_PLACES.format(fips=state_fips, state=state)).read()
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        text = z.read(f"BlockAssign_ST{state_fips}_{state}_INCPLACE_CDP.txt").decode("utf-8-sig")
+    blocks = defaultdict(lambda: defaultdict(int))
+    for r in csv.DictReader(io.StringIO(text), delimiter="|"):
+        if r["PLACEFP"]:
+            blocks[state_fips + r["PLACEFP"]][r["BLOCKID"][2:5]] += 1
+    counties = county_names(state_fips)
+    return {names[geoid]: counties[max(by_county, key=lambda c: (by_county[c], c))]
+            for geoid, by_county in blocks.items() if geoid in names}
 
 
 def census_zip_places(geoids):

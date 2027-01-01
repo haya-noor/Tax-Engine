@@ -1,0 +1,25 @@
+category,basis,ref,taxable,description,source
+general,stripe,txcd_99999999,yes,"Physical goods with no exemption (the default category): the 5.6% state rate plus the county's and city's rates on remote retail sales",https://azdor.gov/business/transaction-privilege-tax/tax-rate-table
+nontaxable,stripe,txcd_00000000,no,"Items the seller has marked with Stripe's ""Nontaxable"" code",https://docs.stripe.com/tax/tax-codes
+clothing,sst,20010,yes,Clothing and shoes are taxed,https://azdor.gov/business/transaction-privilege-tax/tax-rate-table
+clothing_accessories,sst,20020,yes,"Handbags, luggage, umbrellas, wallets and watches are taxed",https://azdor.gov/business/transaction-privilege-tax/tax-rate-table
+jewelry,stripe,txcd_30060007,yes,Jewelry is taxed,https://azdor.gov/business/transaction-privilege-tax/tax-rate-table
+food_and_food_ingredients,sst,40030,reduced,"Food for home consumption pays no state or county tax (A.R.S. 42-5061(A)(15)), only the city's food rate where the city taxes food",https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R15-5-1860
+candy,sst,40010,reduced,"Candy is food for home consumption (R15-5-1860): only the city's food rate",https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R15-5-1860
+soft_drinks,sst,40050,reduced,"Soft drinks are food for home consumption (R15-5-1860): only the city's food rate",https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R15-5-1860
+bottled_water,sst,40060,reduced,"Bottled water, still or carbonated, is food for home consumption (R15-5-1860): only the city's food rate",https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R15-5-1860
+dietary_supplements,sst,40020,yes,"Vitamins and other dietary supplements are not food (R15-5-1860), so they are taxed",https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R15-5-1860
+prepared_food,sst,41000,yes,Prepared food is taxed,https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R15-5-1860
+prescription_drugs,sst,51020,no,"Prescription drugs are exempt (A.R.S. 42-5061(A)(8))",https://www.azleg.gov/ars/42/05061.htm
+over_the_counter_drugs,sst,51130,yes,Medicines sold without a prescription are taxed,https://www.azleg.gov/ars/42/05061.htm
+digital_audio_visual_works,sst,31040,yes,"Arizona has no rule for digital goods; its courts treat digital content as tangible property, so the engine taxes downloads",https://www.swlaw.com/publication/saas-remains-subject-to-tpt-in-arizona/
+digital_audio_works,sst,31070,yes,"Arizona has no rule for digital goods; its courts treat digital content as tangible property, so the engine taxes downloads",https://www.swlaw.com/publication/saas-remains-subject-to-tpt-in-arizona/
+digital_books,sst,31100,yes,"Arizona has no rule for digital goods; its courts treat digital content as tangible property, so the engine taxes downloads",https://www.swlaw.com/publication/saas-remains-subject-to-tpt-in-arizona/
+prewritten_software,sst,30040,yes,Prewritten software is taxed,https://www.swlaw.com/publication/saas-remains-subject-to-tpt-in-arizona/
+prewritten_software_electronic,sst,30050,yes,"Prewritten software is taxed however it is delivered",https://www.swlaw.com/publication/saas-remains-subject-to-tpt-in-arizona/
+software_as_a_service,stripe,txcd_10103001,yes,"SaaS is a taxable rental of tangible property (ADP v. Arizona Department of Revenue, 2023)",https://www.swlaw.com/publication/saas-remains-subject-to-tpt-in-arizona/
+software_as_a_service_business,stripe,txcd_10103001,yes,"SaaS is a taxable rental of tangible property (ADP v. Arizona Department of Revenue, 2023)",https://www.swlaw.com/publication/saas-remains-subject-to-tpt-in-arizona/
+software_as_a_service_personal,stripe,txcd_10103000,yes,"SaaS is a taxable rental of tangible property (ADP v. Arizona Department of Revenue, 2023)",https://www.swlaw.com/publication/saas-remains-subject-to-tpt-in-arizona/
+digital_newspapers,stripe,txcd_10304000,yes,"Newspapers and periodicals are taxed (the publication classification, A.R.S. 42-5066)",https://www.azleg.gov/ars/42/05066.htm
+printed_newspapers,state_law,A.R.S. 42-5066,yes,"Newspapers and periodicals are taxed (the publication classification, A.R.S. 42-5066)",https://www.azleg.gov/ars/42/05066.htm
+delivery_charges,sst,11010,no,"Shipping charges stated separately on the invoice are not taxed (R15-5-133)",https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R15-5-133

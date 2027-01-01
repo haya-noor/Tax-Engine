@@ -1,0 +1,108 @@
+town,rate,reduced,effective,jurisdiction
+Apache County,0.005,0,,Apache County
+"Apache Junction, Pinal County",0.035,0.024,,Apache Junction and Pinal County
+"Avondale, Maricopa County",0.032,0.025,,Avondale and Maricopa County
+"Benson, Cochise County",0.045,0.035,,Benson and Cochise County
+"Bisbee, Cochise County",0.045,0.035,,Bisbee and Cochise County
+"Buckeye, Maricopa County",0.037,0.03,,Buckeye and Maricopa County
+"Bullhead City, Mohave County",0.02,0,,Bullhead City and Mohave County
+"Camp Verde, Yavapai County",0.044,0,,Camp Verde and Yavapai County
+"Carefree, Maricopa County",0.037,0.02,,Carefree and Maricopa County
+"Casa Grande, Pinal County",0.031,0.02,,Casa Grande and Pinal County
+"Cave Creek, Maricopa County",0.037,0.03,,Cave Creek and Maricopa County
+"Chandler, Maricopa County",0.022,0.015,,Chandler and Maricopa County
+"Chino Valley, Yavapai County",0.0475,0.04,,Chino Valley and Yavapai County
+"Clarkdale, Yavapai County",0.0425,0.03,,Clarkdale and Yavapai County
+"Clifton, Greenlee County",0.035,0.03,,Clifton and Greenlee County
+Cochise County,0.01,0,,Cochise County
+Coconino County,0.013,0,,Coconino County
+"Colorado City, Mohave County",0.03,0.03,,Colorado City and Mohave County
+"Coolidge, Pinal County",0.041,0.03,,Coolidge and Pinal County
+"Cottonwood, Yavapai County",0.0425,0.035,,Cottonwood and Yavapai County
+"Dewey-Humboldt, Yavapai County",0.0275,0.02,,Dewey-Humboldt and Yavapai County
+"Douglas, Cochise County",0.048,0.038,,Douglas and Cochise County
+"Duncan, Greenlee County",0.025,0.02,,Duncan and Greenlee County
+"Eagar, Apache County",0.035,0.03,,Eagar and Apache County
+"El Mirage, Maricopa County",0.037,0.03,,El Mirage and Maricopa County
+"Eloy, Pinal County",0.041,0.02,,Eloy and Pinal County
+"Flagstaff, Coconino County",0.03786,0,,Flagstaff and Coconino County
+"Florence, Pinal County",0.046,0.02,,Florence and Pinal County
+"Fountain Hills, Maricopa County",0.036,0.029,,Fountain Hills and Maricopa County
+"Fredonia, Coconino County",0.053,0.04,,Fredonia and Coconino County
+"Gila Bend, Maricopa County",0.042,0.035,,Gila Bend and Maricopa County
+Gila County,0.01,0,,Gila County
+"Gilbert, Maricopa County",0.027,0.02,,Gilbert and Maricopa County
+"Glendale, Maricopa County",0.036,0.025,,Glendale and Maricopa County
+"Globe, Gila County",0.043,0.023,,Globe and Gila County
+"Goodyear, Maricopa County",0.032,0.02,,Goodyear and Maricopa County
+Graham County,0.01,0,,Graham County
+Greenlee County,0.005,0,,Greenlee County
+"Guadalupe, Maricopa County",0.047,0.04,,Guadalupe and Maricopa County
+"Hayden, Gila County",0.04,0.03,,Hayden and Gila County
+"Holbrook, Navajo County",0.0383,0.03,,Holbrook and Navajo County
+"Huachuca City, Cochise County",0.039,0.019,,Huachuca City and Cochise County
+"Jerome, Yavapai County",0.0425,0,,Jerome and Yavapai County
+"Kearny, Pinal County",0.051,0.04,,Kearny and Pinal County
+"Kingman, Mohave County",0.03,0,,Kingman and Mohave County
+La Paz County,0.01,0,,La Paz County
+"Lake Havasu City, Mohave County",0.02,0,,Lake Havasu City and Mohave County
+"Litchfield Park, Maricopa County",0.035,0.028,,Litchfield Park and Maricopa County
+"Mammoth, Pinal County",0.051,0.04,,Mammoth and Pinal County
+"Marana, Pima County",0.03,0,,Marana and Pima County
+Maricopa County,0.007,0,,Maricopa County
+"Maricopa, Pinal County",0.036,0.02,,Maricopa and Pinal County
+"Mesa, Maricopa County",0.027,0,,Mesa and Maricopa County
+"Miami, Gila County",0.035,0.025,,Miami and Gila County
+Mohave County,0,0,,Mohave County
+Navajo County,0.0083,0,,Navajo County
+"Nogales, Santa Cruz County",0.03,0.02,,Nogales and Santa Cruz County
+"Oro Valley, Pima County",0.03,0,,Oro Valley and Pima County
+"Page, Coconino County",0.043,0.03,,Page and Coconino County
+"Paradise Valley, Maricopa County",0.032,0.025,,Paradise Valley and Maricopa County
+"Parker, La Paz County",0.03,0,,Parker and La Paz County
+"Patagonia, Santa Cruz County",0.04,0.025,,Patagonia and Santa Cruz County
+"Payson, Gila County",0.0488,0.0388,,Payson and Gila County
+"Peoria, Maricopa County",0.025,0.016,,Peoria and Maricopa County
+"Phoenix, Maricopa County",0.035,0,,Phoenix and Maricopa County
+Pima County,0.005,0,,Pima County
+"Pima, Graham County",0.03,0.02,,Pima and Graham County
+Pinal County,0.011,0,,Pinal County
+"Pinetop-Lakeside, Navajo County",0.0383,0.03,,Pinetop-Lakeside and Navajo County
+"Prescott Valley, Yavapai County",0.0358,0.0283,,Prescott Valley and Yavapai County
+"Prescott, Yavapai County",0.037,0.0295,,Prescott and Yavapai County
+"Quartzsite, La Paz County",0.035,0,,Quartzsite and La Paz County
+"Queen Creek, Maricopa County",0.0295,0.0225,,Queen Creek and Maricopa County
+"Safford, Graham County",0.035,0.025,,Safford and Graham County
+"Sahuarita, Pima County",0.025,0,,Sahuarita and Pima County
+"San Luis, Yuma County",0.05112,0.04,,San Luis and Yuma County
+"San Tan Valley, Pinal County",0.0335,0,,San Tan Valley and Pinal County
+Santa Cruz County,0.01,0,,Santa Cruz County
+"Scottsdale, Maricopa County",0.024,0.017,,Scottsdale and Maricopa County
+"Sedona, Yavapai County",0.0425,0,,Sedona and Yavapai County
+"Show Low, Navajo County",0.0283,0.02,,Show Low and Navajo County
+"Sierra Vista, Cochise County",0.0295,0.0195,,Sierra Vista and Cochise County
+"Snowflake, Navajo County",0.0383,0.03,,Snowflake and Navajo County
+"Somerton, Yuma County",0.04412,0.033,,Somerton and Yuma County
+"South Tucson, Pima County",0.055,0,,South Tucson and Pima County
+"Springerville, Apache County",0.035,0.03,,Springerville and Apache County
+"St Johns, Apache County",0.035,0.03,,St Johns and Apache County
+"Star Valley, Gila County",0.03,0.02,,Star Valley and Gila County
+"Superior, Pinal County",0.051,0,,Superior and Pinal County
+"Surprise, Maricopa County",0.035,0,,Surprise and Maricopa County
+"Taylor, Navajo County",0.0383,0.03,,Taylor and Navajo County
+"Tempe, Maricopa County",0.025,0.018,,Tempe and Maricopa County
+"Thatcher, Graham County",0.035,0.025,,Thatcher and Graham County
+"Tolleson, Maricopa County",0.032,0.025,,Tolleson and Maricopa County
+"Tombstone, Cochise County",0.045,0,,Tombstone and Cochise County
+"Tucson, Pima County",0.031,0,,Tucson and Pima County
+"Tusayan, Coconino County",0.053,0,,Tusayan and Coconino County
+"Wellton, Yuma County",0.04612,0.035,,Wellton and Yuma County
+"Wickenburg, Maricopa County",0.029,0.022,,Wickenburg and Maricopa County
+"Willcox, Cochise County",0.04,0.03,,Willcox and Cochise County
+"Williams, Coconino County",0.048,0,,Williams and Coconino County
+"Winkelman, Gila County",0.045,0.035,,Winkelman and Gila County
+"Winslow, Navajo County",0.0283,0.02,,Winslow and Navajo County
+Yavapai County,0.0075,0,,Yavapai County
+"Youngtown, Maricopa County",0.037,0.03,,Youngtown and Maricopa County
+Yuma County,0.01112,0,,Yuma County
+"Yuma, Yuma County",0.02812,0.017,,Yuma and Yuma County
