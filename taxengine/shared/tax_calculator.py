@@ -45,6 +45,19 @@ class SingleArticleCap:
     uncapped: frozenset = frozenset()
 
 
+@dataclass(frozen=True)
+class TaxCap:
+    """A local tax charged on only the first part of a sale (Alaska's tax caps, see the
+    commission's Tax Cap Guidance): layer and jurisdiction name the tax; item is the taxed
+    part of each item's price, service of each service's, and transaction of the whole
+    sale (one invoice). None where the jurisdiction has no such cap."""
+    layer: str
+    jurisdiction: str
+    item: object = None             # Decimal or None
+    service: object = None
+    transaction: object = None
+
+
 class NoReducedRateError(LookupError):
     """A product rule asks for the reduced rate, but the rate source has none."""
 
@@ -94,6 +107,12 @@ class RateRow:
     # The same place's rate for drugs and medical appliances, where they have a rate of
     # their own with local taxes on it (Illinois), as a RateRow; None where the source has none.
     drugs: object = None
+    # The same place's rates for product categories its jurisdictions tax in their own way
+    # (a product rule of "by place": Alaska's cities and boroughs), as (category, RateRow)
+    # pairs; a category left out has the place's general rates.
+    categories: tuple = ()
+    # TaxCaps on the place's local taxes (Alaska), each on one of the row's layers.
+    caps: tuple = ()
 
 
 @dataclass(frozen=True)
@@ -290,8 +309,13 @@ class TaxEngine:
         """The state's SingleArticleCap (Tennessee, Florida), or None."""
         return getattr(self.resolvers.get((state or "").upper()), "single_article", None)
 
+    def is_service(self, state, category):
+        """Whether a category is a service where local taxes cap each service on its own
+        (the state resolver's services: Alaska's digital services)."""
+        return category in getattr(self.resolvers.get((state or "").upper()), "services", ())
+
     def calculate(self, zip_code, amount, state=None, address=None, reduced=False, articles=None, rate=None,
-                  kind=None):
+                  kind=None, category=None, service=False, allowance=None):
         """Tax on amount. Pass address (an Address) to use the street address where
         a resolver for that state is set up. reduced: use the place's reduced rate
         (a product rule of "reduced", e.g. groceries in Georgia). articles: how many
@@ -300,7 +324,12 @@ class TaxEngine:
         own in place of the general one (a product rule of "at 7.35%", e.g. meals in
         Connecticut), for states with no local taxes. kind: "meals" or "drugs", to use the
         place's own rate for that kind of product (a product rule of "meals" or "drugs":
-        the state rate plus the town's meals tax in Massachusetts, Illinois's drug rate)."""
+        the state rate plus the town's meals tax in Massachusetts, Illinois's drug rate).
+        category: the product category, for a product rule of "by place" (the place's own
+        rates for it, RateRow.categories). Where the place caps its tax (RateRow.caps),
+        articles counts the items for a cap per item, service says amount is for services
+        (a cap per service), and allowance is {jurisdiction: untaxed part of its cap per
+        sale}, shared by the lines of one sale and used up by each (None: amount is the whole sale)."""
         amount = money(amount)
         if state and not self.collects_in(state):
             return untaxed(normalize_zip(zip_code), state.upper(), amount, self.rate_version)
@@ -318,6 +347,8 @@ class TaxEngine:
             if row.reduced is None:
                 raise NoReducedRateError(f"{row.state} has no reduced rate for ZIP {row.zip_code} in its rate source")
             row = row.reduced
+        if category:
+            row = dict(row.categories).get(category, row)
         if row.source == "zip5" or row.layered:
             names = dict(row.jurisdictions)
             layers = [
@@ -328,6 +359,12 @@ class TaxEngine:
             cap = self.single_article(row.state) if articles else None
             if cap:
                 return self._single_article(row, amount, layers, cap, articles)
+            if row.caps:
+                layers = _tax_capped(amount, layers, row.caps, articles or 1, service, allowance)
+                return TaxResult(
+                    zip_code=row.zip_code, state=row.state, region=row.region, amount=amount,
+                    combined_rate=row.combined, total_tax=sum((l.tax for l in layers), money(0)), layers=layers,
+                    rate_version=row.version or self.rate_version, source=row.source)
         else:
             local = row.combined - row.state_rate
             layers = [
@@ -359,6 +396,30 @@ def _capped_layers(amount, layers, cap, articles):
            LayerTax(l.layer, l.rate, money(local_base * l.rate), l.jurisdiction, local_base) for l in layers]
     if band and cap.band_rate:
         out.append(LayerTax("state", cap.band_rate, money(band * cap.band_rate), "", band, single_article=True))
+    return out
+
+
+def _tax_capped(amount, layers, caps, articles, service, allowance):
+    """Layers where local taxes are capped: a capped layer taxes only the first cap.item (or
+    cap.service) of each item's price, and of what is left, no more than the rest of its
+    cap per sale (allowance, which this sale's lines use up in turn)."""
+    allowance = {} if allowance is None else allowance      # None: amount is the whole sale
+    by_layer = {cap.layer: cap for cap in caps}
+    out = []
+    for l in layers:
+        cap = by_layer.get(l.layer)
+        if cap is None or not l.rate:
+            out.append(l)
+            continue
+        base = amount
+        per_item = cap.service if service else cap.item
+        if per_item is not None:
+            base = money(min(amount / articles, per_item) * articles)
+        if cap.transaction is not None:
+            left = allowance.setdefault(cap.jurisdiction, cap.transaction)
+            base = min(base, left)
+            allowance[cap.jurisdiction] = left - base
+        out.append(l if base == amount else LayerTax(l.layer, l.rate, money(base * l.rate), l.jurisdiction, base))
     return out
 
 
